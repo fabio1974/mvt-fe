@@ -37,6 +37,9 @@ type HeroStat = { icon: LucideIcon; value: string; label: string };
 
 type HeroContent = {
   image: string;
+  /** Enquadramento da foto no cartão do celular (zoom e foco no veículo) */
+  mobileImageSize: string;
+  mobileImagePosition: string;
   badgeIcon: LucideIcon;
   badge: string;
   /** Título em 3 linhas: antes do destaque / destaque em degradê / depois do destaque / última linha */
@@ -53,6 +56,8 @@ type HeroContent = {
 const HERO_CONTENT: Record<LandingMode, HeroContent> = {
   corridas: {
     image: rideHeroImage,
+    mobileImageSize: "190%",
+    mobileImagePosition: "74% 64%",
     badgeIcon: Car,
     badge: "Corridas de carro ou moto",
     titleBefore: "Mobilidade que",
@@ -71,6 +76,8 @@ const HERO_CONTENT: Record<LandingMode, HeroContent> = {
   },
   entregas: {
     image: deliveryHeroImage,
+    mobileImageSize: "cover",
+    mobileImagePosition: "center",
     badgeIcon: Zap,
     badge: "Entrega em até 10 minutos",
     titleBefore: "Velocidade que",
@@ -185,8 +192,18 @@ const Hero = ({ mode, onModeChange }: HeroProps) => {
       right: 0,
       bottom: 0,
       left: 0,
-      background:
-        "linear-gradient(to right, rgba(0, 0, 0, 0.8) 20%, rgba(0, 0, 0, 0.3) 70%, transparent)",
+      background: isMobile
+        ? "linear-gradient(to bottom, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.88))"
+        : "linear-gradient(to right, rgba(0, 0, 0, 0.8) 20%, rgba(0, 0, 0, 0.3) 70%, transparent)",
+    },
+    mobileImage: {
+      width: "100%",
+      aspectRatio: "16 / 10",
+      borderRadius: "1rem",
+      marginBottom: "2rem",
+      backgroundRepeat: "no-repeat",
+      border: "1px solid rgba(255, 255, 255, 0.12)",
+      boxShadow: "0 20px 40px rgba(0, 0, 0, 0.5)",
     },
     container: {
       position: "relative",
@@ -567,6 +584,19 @@ const Hero = ({ mode, onModeChange }: HeroProps) => {
             <p style={styles.paragraph}>
               {content.paragraphBefore} <BrandName onDark /> {content.paragraphAfter}
             </p>
+
+            {isMobile && (
+              <div
+                role="img"
+                aria-label={mode === "corridas" ? "Carro com adesivo Zapi10 Mobilidade" : "Entregador Zapi10"}
+                style={{
+                  ...styles.mobileImage,
+                  backgroundImage: `url(${content.image})`,
+                  backgroundSize: content.mobileImageSize,
+                  backgroundPosition: content.mobileImagePosition,
+                }}
+              />
+            )}
 
             <div style={styles.buttonContainer}>
               <button
