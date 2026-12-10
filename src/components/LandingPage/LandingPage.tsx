@@ -37,7 +37,7 @@ const LandingPage = () => {
           }
         `}
       </style>
-      <PromoRibbon />
+      <PromoRibbon mode={mode} />
       <div
         className="zapi10-landing"
         style={{

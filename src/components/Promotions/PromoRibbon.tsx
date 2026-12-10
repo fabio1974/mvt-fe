@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { getPublicPromo, promoDiscountLabel, type PublicPromoCoupon } from "../Food/foodApi";
+import type { LandingMode } from "../LandingPage/landingMode";
 import "./PromoRibbon.css";
 
 /**
@@ -13,7 +14,7 @@ import "./PromoRibbon.css";
  * Enquanto montada (e com promo), marca o <body> com `has-promo-ribbon` pra abrir
  * espaço à direita do header (senão a faixa cobre o botão "Entrar").
  */
-export default function PromoRibbon() {
+export default function PromoRibbon({ mode }: { mode?: LandingMode }) {
   const [promo, setPromo] = useState<PublicPromoCoupon | null>(null);
 
   useEffect(() => {
@@ -35,16 +36,17 @@ export default function PromoRibbon() {
   if (!promo) return null;
 
   const label = promoDiscountLabel(promo);
+  const target = mode === "corridas" ? "corrida" : mode === "entregas" ? "entrega" : "compra";
 
   return (
     <div className="promo-ribbon-wrap">
       <Link
         to="/promocoes"
         className="promo-ribbon"
-        aria-label={`Promoção: ${label} na primeira compra — ver promoções`}
+        aria-label={`Promoção: ${label} na primeira ${target} — ver promoções`}
       >
         <span className="promo-ribbon-l1">{label}</span>
-        <span className="promo-ribbon-l2">1ª compra →</span>
+        <span className="promo-ribbon-l2">1ª {target} →</span>
       </Link>
     </div>
   );
