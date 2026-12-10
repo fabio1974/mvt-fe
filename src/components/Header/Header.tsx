@@ -4,7 +4,7 @@ import { FiSettings, FiChevronUp, FiMessageSquare } from "react-icons/fi";
 import { getUserName, getUserRole, getAvatarUrl, isAdmin } from "../../utils/auth";
 import { useDarkMode } from "../../hooks/useDarkMode";
 import { supportService } from "../../services/supportService";
-import LOGO_PATH from "../../config/logo";
+import LOGO_PATH from "../../assets/icon-car-dark.png";
 import BrandMark from "../Brand/BrandMark";
 import "./Header.css";
 

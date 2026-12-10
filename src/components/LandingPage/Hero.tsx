@@ -1,8 +1,11 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import BrandName from "../Brand/BrandName";
-import { Zap, Clock, MapPin, X } from "lucide-react";
-import heroImage from "../../assets/hero-delivery.jpg";
+import { Zap, Clock, MapPin, X, Car, Package, QrCode } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+import deliveryHeroImage from "../../assets/hero-delivery.jpg";
+import rideHeroImage from "../../assets/hero-ride.jpg";
+import type { LandingMode } from "./landingMode";
 
 // Tipos de usuário para o wizard
 type UserTypeOption = {
@@ -12,11 +15,14 @@ type UserTypeOption = {
   icon: string;
 };
 
-const USER_TYPE_OPTIONS: UserTypeOption[] = [
+const getUserTypeOptions = (mode: LandingMode): UserTypeOption[] => [
   {
     value: "CUSTOMER",
     label: "Cliente Pessoa Física",
-    description: "Quero solicitar entregas para uso pessoal",
+    description:
+      mode === "corridas"
+        ? "Quero pedir corridas e entregas para uso pessoal"
+        : "Quero solicitar entregas para uso pessoal",
     icon: "👤",
   },
   {
@@ -27,7 +33,75 @@ const USER_TYPE_OPTIONS: UserTypeOption[] = [
   },
 ];
 
-const Hero = () => {
+type HeroStat = { icon: LucideIcon; value: string; label: string };
+
+type HeroContent = {
+  image: string;
+  badgeIcon: LucideIcon;
+  badge: string;
+  /** Título em 3 linhas: antes do destaque / destaque em degradê / depois do destaque / última linha */
+  titleBefore: string;
+  titleHighlight: string;
+  titleAfter: string;
+  titleLast: string;
+  paragraphBefore: string;
+  paragraphAfter: string;
+  primaryCta: string;
+  stats: HeroStat[];
+};
+
+const HERO_CONTENT: Record<LandingMode, HeroContent> = {
+  corridas: {
+    image: rideHeroImage,
+    badgeIcon: Car,
+    badge: "Corridas de carro ou moto",
+    titleBefore: "Mobilidade que",
+    titleHighlight: "aproxima",
+    titleAfter: "você",
+    titleLast: "do destino",
+    paragraphBefore: "Peça sua corrida pelo",
+    paragraphAfter:
+      "e um motorista da sua cidade vai até você. De carro ou de moto, com o trajeto acompanhado no mapa do início ao fim.",
+    primaryCta: "Pedir Corrida",
+    stats: [
+      { icon: Clock, value: "Minutos", label: "Motorista até você" },
+      { icon: Zap, value: "24/7", label: "Disponível" },
+      { icon: QrCode, value: "Pix", label: "Pagamento pelo app" },
+    ],
+  },
+  entregas: {
+    image: deliveryHeroImage,
+    badgeIcon: Zap,
+    badge: "Entrega em até 10 minutos",
+    titleBefore: "Velocidade que",
+    titleHighlight: "transforma",
+    titleAfter: "sua",
+    titleLast: "entrega",
+    paragraphBefore: "Conectamos você ao destino com a velocidade e segurança que só o",
+    paragraphAfter: "oferece. Entregas rápidas via moto em toda a cidade.",
+    primaryCta: "Solicitar Entrega",
+    stats: [
+      { icon: Clock, value: "10min", label: "Entrega média" },
+      { icon: Zap, value: "24/7", label: "Disponível" },
+      { icon: MapPin, value: "100%", label: "Cobertura" },
+    ],
+  },
+};
+
+const MODE_TABS: { value: LandingMode; label: string; icon: LucideIcon }[] = [
+  { value: "corridas", label: "Corridas", icon: Car },
+  { value: "entregas", label: "Entregas", icon: Package },
+];
+
+type HeroProps = {
+  mode: LandingMode;
+  onModeChange: (mode: LandingMode) => void;
+};
+
+const Hero = ({ mode, onModeChange }: HeroProps) => {
+  const content = HERO_CONTENT[mode];
+  const BadgeIcon = content.badgeIcon;
+  const userTypeOptions = getUserTypeOptions(mode);
   const navigate = useNavigate();
   const [isPrimaryHovered, setIsPrimaryHovered] = useState(false);
   const [isSecondaryHovered, setIsSecondaryHovered] = useState(false);
@@ -63,10 +137,47 @@ const Hero = () => {
       right: 0,
       bottom: 0,
       left: 0,
+    },
+    backgroundLayer: {
+      position: "absolute",
+      top: 0,
+      right: 0,
+      bottom: 0,
+      left: 0,
       backgroundSize: "cover",
       backgroundPosition: "center",
-      backgroundImage: `url(${heroImage})`,
       filter: "brightness(1.2)",
+      transition: "opacity 0.7s ease-in-out",
+    },
+    modeSwitch: {
+      display: "inline-flex",
+      gap: "0.25rem",
+      padding: "0.375rem",
+      marginBottom: "2rem",
+      backgroundColor: "rgba(17, 24, 39, 0.6)",
+      border: "1px solid rgba(255, 255, 255, 0.15)",
+      borderRadius: "9999px",
+      backdropFilter: "blur(10px)",
+      boxShadow: "0 10px 30px rgba(0, 0, 0, 0.35)",
+    },
+    modeButton: {
+      display: "inline-flex",
+      alignItems: "center",
+      gap: "0.5rem",
+      padding: isMobile ? "0.625rem 1.25rem" : "0.75rem 1.75rem",
+      borderRadius: "9999px",
+      border: "none",
+      cursor: "pointer",
+      fontSize: isMobile ? "1rem" : "1.0625rem",
+      fontWeight: 600,
+      color: "#d1d5db",
+      background: "transparent",
+      transition: "background 0.3s, color 0.3s, box-shadow 0.3s",
+    },
+    modeButtonActive: {
+      color: "#ffffff",
+      background: "linear-gradient(to right, #3b82f6, #f59e0b)",
+      boxShadow: "0 0 20px rgba(59, 130, 246, 0.45)",
     },
     overlay: {
       position: "absolute",
@@ -405,73 +516,92 @@ const Hero = () => {
   return (
     <section style={styles.section}>
       <div style={styles.background}>
+        {(Object.keys(HERO_CONTENT) as LandingMode[]).map((m) => (
+          <div
+            key={m}
+            aria-hidden="true"
+            style={{
+              ...styles.backgroundLayer,
+              backgroundImage: `url(${HERO_CONTENT[m].image})`,
+              opacity: m === mode ? 1 : 0,
+            }}
+          />
+        ))}
         <div style={styles.overlay} />
       </div>
 
       <div style={styles.container}>
         <div style={styles.content}>
-          <div style={styles.badge}>
-            <Zap width={16} height={16} color="#60a5fa" />
-            <span style={styles.badgeText}>Entrega em até 10 minutos</span>
+          <div role="tablist" aria-label="Escolha o serviço" style={styles.modeSwitch}>
+            {MODE_TABS.map((tab) => {
+              const active = tab.value === mode;
+              const TabIcon = tab.icon;
+              return (
+                <button
+                  key={tab.value}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  style={{ ...styles.modeButton, ...(active ? styles.modeButtonActive : {}) }}
+                  onClick={() => onModeChange(tab.value)}
+                >
+                  <TabIcon width={18} height={18} />
+                  {tab.label}
+                </button>
+              );
+            })}
           </div>
 
-          <h1 style={styles.title}>
-            Velocidade que <br />
-            <span style={styles.titleSpan}>transforma</span> sua <br />
-            entrega
-          </h1>
-
-          <p style={styles.paragraph}>
-            Conectamos você ao destino com a velocidade e segurança que só o{" "}
-            <BrandName onDark /> oferece. Entregas rápidas via moto em toda a cidade.
-          </p>
-
-          <div style={styles.buttonContainer}>
-            <button
-              style={primaryButtonStyle}
-              onMouseEnter={() => setIsPrimaryHovered(true)}
-              onMouseLeave={() => setIsPrimaryHovered(false)}
-              onClick={() => openModal("delivery")}
-            >
-              Solicitar Entrega
-            </button>
-            <button
-              style={secondaryButtonStyle}
-              onMouseEnter={() => setIsSecondaryHovered(true)}
-              onMouseLeave={() => setIsSecondaryHovered(false)}
-              onClick={() => window.open("/apresentacao-gerentes.html", "_blank")}
-            >
-              Seja um Parceiro
-            </button>
-          </div>
-
-          <div style={styles.statsContainer}>
-            <div style={styles.statItem}>
-              <div style={styles.statIconContainer}>
-                <Clock width={24} height={24} color="#60a5fa" />
-              </div>
-              <div style={styles.statTextContainer}>
-                <div style={styles.statValue}>10min</div>
-                <div style={styles.statLabel}>Entrega média</div>
-              </div>
+          <div key={mode} style={{ animation: "fadeIn 0.5s ease-out" }}>
+            <div style={styles.badge}>
+              <BadgeIcon width={16} height={16} color="#60a5fa" />
+              <span style={styles.badgeText}>{content.badge}</span>
             </div>
-            <div style={styles.statItem}>
-              <div style={styles.statIconContainer}>
-                <Zap width={24} height={24} color="#60a5fa" />
-              </div>
-              <div style={styles.statTextContainer}>
-                <div style={styles.statValue}>24/7</div>
-                <div style={styles.statLabel}>Disponível</div>
-              </div>
+
+            <h1 style={styles.title}>
+              {content.titleBefore} <br />
+              <span style={styles.titleSpan}>{content.titleHighlight}</span> {content.titleAfter} <br />
+              {content.titleLast}
+            </h1>
+
+            <p style={styles.paragraph}>
+              {content.paragraphBefore} <BrandName onDark /> {content.paragraphAfter}
+            </p>
+
+            <div style={styles.buttonContainer}>
+              <button
+                style={primaryButtonStyle}
+                onMouseEnter={() => setIsPrimaryHovered(true)}
+                onMouseLeave={() => setIsPrimaryHovered(false)}
+                onClick={() => openModal("delivery")}
+              >
+                {content.primaryCta}
+              </button>
+              <button
+                style={secondaryButtonStyle}
+                onMouseEnter={() => setIsSecondaryHovered(true)}
+                onMouseLeave={() => setIsSecondaryHovered(false)}
+                onClick={() => window.open("/apresentacao-gerentes.html", "_blank")}
+              >
+                Seja um Parceiro
+              </button>
             </div>
-            <div style={styles.statItem}>
-              <div style={styles.statIconContainer}>
-                <MapPin width={24} height={24} color="#60a5fa" />
-              </div>
-              <div style={styles.statTextContainer}>
-                <div style={styles.statValue}>100%</div>
-                <div style={styles.statLabel}>Cobertura</div>
-              </div>
+
+            <div style={styles.statsContainer}>
+              {content.stats.map((stat) => {
+                const StatIcon = stat.icon;
+                return (
+                  <div key={stat.label} style={styles.statItem}>
+                    <div style={styles.statIconContainer}>
+                      <StatIcon width={24} height={24} color="#60a5fa" />
+                    </div>
+                    <div style={styles.statTextContainer}>
+                      <div style={styles.statValue}>{stat.value}</div>
+                      <div style={styles.statLabel}>{stat.label}</div>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -526,7 +656,7 @@ const Hero = () => {
                 <>
                   <p style={modalStyles.question}>Selecione a opção que melhor descreve você:</p>
                   <div style={modalStyles.optionsList}>
-                    {USER_TYPE_OPTIONS.map((option) => (
+                    {userTypeOptions.map((option) => (
                       <button
                         key={option.value}
                         style={{

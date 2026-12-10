@@ -7,8 +7,11 @@ import Franchise from "./Franchise";
 import CTA from "./CTA";
 import LandingFooter from "./LandingFooter";
 import PromoRibbon from "../Promotions/PromoRibbon";
+import { useLandingMode } from "./landingMode";
 
 const LandingPage = () => {
+  const [mode, setMode] = useLandingMode();
+
   return (
     <>
       <style>
@@ -48,13 +51,13 @@ const LandingPage = () => {
           overflow: "hidden",
         }}
       >
-        <Hero />
-        <Benefits />
-        <Impact />
-        <HowItWorks />
+        <Hero mode={mode} onModeChange={setMode} />
+        <Benefits mode={mode} />
+        <Impact mode={mode} />
+        <HowItWorks mode={mode} />
         <Restaurants />
         <Franchise />
-        <CTA />
+        <CTA mode={mode} />
         <LandingFooter />
       </div>
     </>
