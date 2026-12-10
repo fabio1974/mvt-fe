@@ -1,8 +1,10 @@
 import { useState, useEffect } from "react";
 import { Button } from "../ui/button";
 import { ArrowRight } from "lucide-react";
+import type { LandingMode } from "./landingMode";
 
-const CTA = () => {
+const CTA = ({ mode = "entregas" }: { mode?: LandingMode }) => {
+  const isRide = mode === "corridas";
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
 
   useEffect(() => {
@@ -76,7 +78,7 @@ const CTA = () => {
               color: "hsl(0, 0%, 100%)",
             }}
           >
-            Pronto para Entregas com Propósito?
+            {isRide ? "Pronto para Corridas com Propósito?" : "Pronto para Entregas com Propósito?"}
           </h2>
           <p
             style={{
@@ -89,8 +91,10 @@ const CTA = () => {
           >
             Junte-se a uma plataforma que combina{" "}
             <strong>velocidade, justiça social</strong> e
-            <strong> transparência</strong>. Cada entrega fortalece a economia
-            local e dignifica o trabalho dos motoboys.
+            <strong> transparência</strong>.{" "}
+            {isRide
+              ? "Cada corrida fortalece a economia local e dignifica o trabalho dos motoristas."
+              : "Cada entrega fortalece a economia local e dignifica o trabalho dos motoboys."}
           </p>
           <div
             style={{

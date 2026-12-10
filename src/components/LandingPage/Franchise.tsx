@@ -63,7 +63,7 @@ const Franchise = () => {
             margin: "0 auto",
             lineHeight: 1.7,
           }}>
-            Coordene motoboys e estabelecimentos na sua região.
+            Coordene motoristas, entregadores e estabelecimentos na sua região.
             Ganhe <strong style={{ color: "#4ade80" }}>automaticamente</strong> em cada operação — sem limite de ganhos.
           </p>
         </div>
@@ -76,9 +76,9 @@ const Franchise = () => {
           marginBottom: isMobile ? "2rem" : "3rem",
         }}>
           {[
-            { icon: "🍕", title: "Zapi-Food", desc: "4% de cada pedido de delivery do seu grupo", highlight: "4% do total" },
-            { icon: "📦", title: "Corridas Avulsas", desc: "5% de cada corrida de entrega dos estabelecimentos", highlight: "5% do frete" },
-            { icon: "🍽️", title: "Serviço de Mesa", desc: "35% da fatura mensal de cada estabelecimento", highlight: "35% da fatura" },
+            { icon: "🍕", title: "Zapi-Food", desc: "Ganhos em cada pedido de delivery do seu grupo", highlight: "Repasse automático" },
+            { icon: "🚗", title: "Corridas e Entregas", desc: "Ganhos em cada corrida e entrega feita pelos motoristas do seu grupo", highlight: "Repasse automático" },
+            { icon: "🍽️", title: "Serviço de Mesa", desc: "Ganhos sobre a fatura mensal de cada estabelecimento", highlight: "Repasse automático" },
           ].map((item, i) => (
             <div key={i} style={{
               background: "rgba(255,255,255,0.05)",

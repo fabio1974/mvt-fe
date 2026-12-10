@@ -1,9 +1,43 @@
 import { useState, useEffect } from "react";
 import { Card, CardContent } from "../ui/card";
-import { Zap, Shield, MapPin, Clock, Building2 } from "lucide-react";
+import { Zap, Shield, MapPin, Clock, Building2, QrCode, BadgeDollarSign } from "lucide-react";
 import BrandName from "../Brand/BrandName";
+import type { LandingMode } from "./landingMode";
 
-const benefits = [
+const rideBenefits = [
+  {
+    icon: Zap,
+    title: "Motorista em Minutos",
+    description:
+      "Peça sua corrida e o motorista mais próximo é acionado na hora, de carro ou de moto.",
+  },
+  {
+    icon: MapPin,
+    title: "Acompanhe no Mapa",
+    description:
+      "Veja o motorista chegando e acompanhe todo o trajeto em tempo real até o destino.",
+  },
+  {
+    icon: Shield,
+    title: "Motoristas Verificados",
+    description:
+      "Motoristas cadastrados e verificados pela plataforma, para você viajar com tranquilidade.",
+  },
+  {
+    icon: QrCode,
+    title: "Pagamento por Pix",
+    description:
+      "Pague pelo app com Pix, de forma rápida e segura, sem precisar de dinheiro trocado.",
+  },
+  {
+    icon: BadgeDollarSign,
+    title: "Preço Justo e Transparente",
+    description:
+      "Você vê o valor da corrida antes de confirmar, sem surpresas no final.",
+  },
+];
+
+const deliveryBenefits = [
   {
     icon: Zap,
     title: "Velocidade Extrema",
@@ -36,7 +70,9 @@ const benefits = [
   },
 ];
 
-const Benefits = () => {
+const Benefits = ({ mode = "entregas" }: { mode?: LandingMode }) => {
+  const isRide = mode === "corridas";
+  const benefits = isRide ? rideBenefits : deliveryBenefits;
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
 
   useEffect(() => {
@@ -88,8 +124,9 @@ const Benefits = () => {
               margin: "0 auto",
             }}
           >
-            Combinamos tecnologia de ponta com profissionais experientes para
-            entregar o melhor serviço.
+            {isRide
+              ? "Tecnologia e motoristas da sua cidade para levar você aonde precisa, com segurança e preço justo."
+              : "Combinamos tecnologia de ponta com profissionais experientes para entregar o melhor serviço."}
           </p>
         </div>
 
@@ -104,7 +141,7 @@ const Benefits = () => {
         >
           {benefits.map((benefit, index) => (
             <Card
-              key={index}
+              key={`${mode}-${index}`}
               style={{
                 background: "hsl(220 20% 15%)",
                 border: "1px solid hsl(220 15% 25%)",

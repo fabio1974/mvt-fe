@@ -1,13 +1,14 @@
 import { useState, useEffect } from "react";
-import { Users, Heart, Building, TrendingUp } from "lucide-react";
+import { Users, Heart, Building, Zap } from "lucide-react";
 import BrandName from "../Brand/BrandName";
+import type { LandingMode } from "./landingMode";
 
 const impactStats = [
   {
-    icon: TrendingUp,
-    value: "87%",
-    label: "Vai direto para o motoboy",
-    description: "Vs. 70-75% dos concorrentes",
+    icon: Zap,
+    value: "Hoje",
+    label: "Repasse no mesmo dia",
+    description: "Automático, sem burocracia",
     color: "#22c55e",
   },
   {
@@ -26,14 +27,14 @@ const impactStats = [
   },
   {
     icon: Heart,
-    value: "R$ 714k",
-    label: "Repassado aos motoboys",
-    description: "Por mês em média",
+    value: "Pix",
+    label: "Direto na conta",
+    description: "Para todos os parceiros",
     color: "#ef4444",
   },
 ];
 
-const Impact = () => {
+const Impact = ({ mode = "entregas" }: { mode?: LandingMode }) => {
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
 
   useEffect(() => {
@@ -115,7 +116,7 @@ const Impact = () => {
               lineHeight: 1.6,
             }}
           >
-            Mais que entregas rápidas, promovemos justiça social e autonomia
+            Mais que {mode === "corridas" ? "corridas" : "entregas"} rápidas, promovemos justiça social e autonomia
             econômica para trabalhadores locais em parceria com o poder público.
           </p>
         </div>
@@ -224,59 +225,20 @@ const Impact = () => {
               marginBottom: "1rem",
             }}
           >
-            💰 Transparência Total nos Repasses
+            💰 Repasses no mesmo dia, de forma automática
           </h3>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: isMobile ? "1fr" : "85fr 5fr 10fr",
-              gap: "1rem",
-              alignItems: "center",
-              marginBottom: "1rem",
-            }}
-          >
-            <div
-              style={{
-                background: "#22c55e",
-                borderRadius: "0.5rem",
-                padding: "1rem",
-                color: "white",
-                fontWeight: "bold",
-              }}
-            >
-              87% Motoboy
-            </div>
-            <div
-              style={{
-                background: "#f59e0b",
-                borderRadius: "0.5rem",
-                padding: "1rem",
-                color: "white",
-                fontWeight: "bold",
-              }}
-            >
-              5% ADM
-            </div>
-            <div
-              style={{
-                background: "#3b82f6",
-                borderRadius: "0.5rem",
-                padding: "1rem",
-                color: "white",
-                fontWeight: "bold",
-              }}
-            >
-              8% Plataforma
-            </div>
-          </div>
           <p
             style={{
               color: "hsl(0, 0%, 70%)",
               fontSize: isMobile ? "0.875rem" : "1rem",
+              maxWidth: "42rem",
+              margin: "0 auto",
+              lineHeight: 1.6,
             }}
           >
-            Enquanto grandes apps ficam com 25-30%, no <BrandName onDark /> o trabalhador
-            fica com a maior parte! 🚀
+            No <BrandName onDark />, todos os parceiros — motoristas, entregadores, gerentes e
+            estabelecimentos — recebem seus repasses rapidamente, no mesmo dia, de forma
+            automática. Sem espera e sem burocracia. 🚀
           </p>
         </div>
       </div>

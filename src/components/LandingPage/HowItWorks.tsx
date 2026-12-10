@@ -1,7 +1,32 @@
 import { useState, useEffect } from "react";
-import { Package, MapPin, CheckCircle } from "lucide-react";
+import { Package, MapPin, CheckCircle, Navigation, Car } from "lucide-react";
+import type { LandingMode } from "./landingMode";
 
-const steps = [
+const rideSteps = [
+  {
+    icon: Navigation,
+    title: "Informe o Destino",
+    description:
+      "Diga onde você está e para onde vai, escolha carro ou moto e veja o valor antes de confirmar.",
+    number: "01",
+  },
+  {
+    icon: Car,
+    title: "Motorista a Caminho",
+    description:
+      "Um motorista aceita sua corrida e você acompanha a chegada dele em tempo real no mapa.",
+    number: "02",
+  },
+  {
+    icon: CheckCircle,
+    title: "Chegue, Pague e Avalie",
+    description:
+      "Ao chegar ao destino, pague pelo app e avalie a viagem. Simples, rápido e seguro.",
+    number: "03",
+  },
+];
+
+const deliverySteps = [
   {
     icon: Package,
     title: "Solicite sua Entrega",
@@ -25,7 +50,9 @@ const steps = [
   },
 ];
 
-const HowItWorks = () => {
+const HowItWorks = ({ mode = "entregas" }: { mode?: LandingMode }) => {
+  const isRide = mode === "corridas";
+  const steps = isRide ? rideSteps : deliverySteps;
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
 
   useEffect(() => {
@@ -75,7 +102,9 @@ const HowItWorks = () => {
               margin: "0 auto",
             }}
           >
-            Em apenas 3 passos simples, sua entrega está a caminho.
+            {isRide
+              ? "Em apenas 3 passos simples, você está a caminho."
+              : "Em apenas 3 passos simples, sua entrega está a caminho."}
           </p>
         </div>
 
@@ -92,7 +121,7 @@ const HowItWorks = () => {
         >
           {steps.map((step, index) => (
             <div
-              key={index}
+              key={`${mode}-${index}`}
               style={{
                 position: "relative",
                 animation: `fadeUp 0.8s ease-out ${index * 0.15}s backwards`,
