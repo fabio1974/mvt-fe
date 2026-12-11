@@ -2,6 +2,7 @@ import { ArrowDown, Car, UtensilsCrossed } from "lucide-react";
 import BrandName from "../Brand/BrandName";
 import FoodBrandName from "../Brand/FoodBrandName";
 import StoreButtons from "./StoreButtons";
+import { FOOD_APP_STORE_URL, FOOD_PLAY_STORE_URL } from "../PublicMenu/platform";
 import carIcon from "../../assets/icon-car.png";
 import motoIcon from "../../assets/icon-moto.png";
 
@@ -59,7 +60,7 @@ const Hero = () => {
           </article>
 
           <article className="zl-app-card zl-app-card-food">
-            <span className="zl-soon-ribbon">Em breve</span>
+            <span className="zl-soon-ribbon">Já no Android</span>
             <div className="zl-app-card-head">
               <span className="zl-app-icon">
                 <img src={motoIcon} alt="Ícone do app Zapi10 Food" />
@@ -77,7 +78,13 @@ const Hero = () => {
               Peça em restaurantes, lanchonetes, farmácias e mercados, com entrega por motoboy ou
               retirada no balcão.
             </p>
-            <StoreButtons available={false} appName="Zapi10 Food" />
+            <StoreButtons
+              available={false}
+              androidAvailable
+              playStoreUrl={FOOD_PLAY_STORE_URL}
+              appStoreUrl={FOOD_APP_STORE_URL}
+              appName="Zapi10 Food"
+            />
             <button type="button" className="zl-link-button" onClick={() => scrollTo("zapi10-food")}>
               Conhecer o <FoodBrandName onDark inline /> <ArrowDown size={16} />
             </button>

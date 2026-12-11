@@ -20,6 +20,7 @@ import {
 import BrandName from "../Brand/BrandName";
 import FoodBrandName from "../Brand/FoodBrandName";
 import StoreButtons from "./StoreButtons";
+import { FOOD_APP_STORE_URL, FOOD_PLAY_STORE_URL } from "../PublicMenu/platform";
 import carIcon from "../../assets/icon-car.png";
 import motoIcon from "../../assets/icon-moto.png";
 import rideImage from "../../assets/hero-ride.jpg";
@@ -243,7 +244,7 @@ export function FoodSection() {
     <AppSection
       id="zapi10-food"
       variant="food"
-      eyebrow="Comida e delivery · Em breve"
+      eyebrow="Comida e delivery · Já no Android"
       icon={motoIcon}
       iconAlt="Ícone do app Zapi10 Food: moto dentro de um balão"
       brand={<FoodBrandName onDark />}
@@ -256,15 +257,21 @@ export function FoodSection() {
       lead={
         <>
           O <FoodBrandName onDark inline /> é o app de comida: você pede em restaurantes,
-          lanchonetes, farmácias e mercados e escolhe receber por motoboy ou retirar no balcão. Ele
-          ainda não está nas lojas, chega em breve.
+          lanchonetes, farmácias e mercados e escolhe receber por motoboy ou retirar no balcão. Já está no
+          Google Play e chega em breve à App Store.
         </>
       }
       image={deliveryImage}
       imageAlt="Motoboy fazendo uma entrega"
       features={foodFeatures}
       audience={["Clientes", "Restaurantes", "Lanchonetes", "Farmácias", "Mercados", "Garçons"]}
-      stores={<StoreButtons available={false} appName="Zapi10 Food" />}
+      stores={<StoreButtons
+              available={false}
+              androidAvailable
+              playStoreUrl={FOOD_PLAY_STORE_URL}
+              appStoreUrl={FOOD_APP_STORE_URL}
+              appName="Zapi10 Food"
+            />}
       extra={<FoodStoresBlock />}
     />
   );

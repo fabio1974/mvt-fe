@@ -13,6 +13,11 @@ export const PLAY_STORE_URL =
   "https://play.google.com/store/apps/details?id=com.mvt.mobile.zapi10";
 export const APP_STORE_URL = "https://apps.apple.com/br/app/id6759847860";
 
+/** Zapi10 Food (app separado; no Android o pacote é com.moveltrack.zapi10food). */
+export const FOOD_PLAY_STORE_URL =
+  "https://play.google.com/store/apps/details?id=com.moveltrack.zapi10food";
+export const FOOD_APP_STORE_URL = "https://apps.apple.com/br/app/id6846129209";
+
 export function detectPlatform(): Platform {
   if (typeof navigator === "undefined") return "desktop";
   const ua = navigator.userAgent || (navigator as unknown as { vendor?: string }).vendor || "";
