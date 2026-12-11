@@ -224,7 +224,7 @@ const PlatformEarningsPage: React.FC = () => {
                   <div className="pe-card">
                     <span>Taxa PIX-in ({Number(data.pixInFeePercentage)}%)</span>
                     <strong>{fmtBRL(data.totals.pixInFee)}</strong>
-                    <small>Pagar.me (absorvida)</small>
+                    <small>Stone (absorvida)</small>
                   </div>
                   <div className="pe-card highlight">
                     <span>Líquido da plataforma</span>

@@ -123,7 +123,7 @@ const CouponUsageModal: React.FC<Props> = ({ couponId, couponCode, onClose }) =>
               <Row
                 label="Custo líquido real"
                 value={brl(data.financialRealized.netCostRealized)}
-                hint="já com taxa Pagar.me e margem absorvida"
+                hint="já com taxa Stone e margem absorvida"
                 emphasized
               />
               <Row label="CAC real por cliente" value={brl(data.financialRealized.realizedCacPerClient)} />

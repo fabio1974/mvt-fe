@@ -98,7 +98,7 @@ const CourierWalletPage: React.FC = () => {
                 <FiCreditCard size={20} color="#6366f1" />
               </div>
               <div>
-                <p className="wallet-detail-title">Saldo Pagar.me</p>
+                <p className="wallet-detail-title">Saldo Stone</p>
                 {balance?.recipientId && (
                   <p className="wallet-detail-subtitle">ID: {balance.recipientId}</p>
                 )}

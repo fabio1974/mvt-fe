@@ -92,7 +92,7 @@ const CouponProjectionModal: React.FC<Props> = ({ couponId, couponCode, onClose 
               <Row label="Quantidade de cupons" value={`${data.clients}`} />
               <Row label="Ticket médio assumido (pedido mínimo)" value={brl(data.assumedAvgOrderValue)} />
               <Row label="Margem da plataforma" value={pct(data.platformMarginPct)} hint="absorve parte do desconto" />
-              <Row label="Taxa do gateway (Pagar.me)" value={pct(data.gatewayFeePct)} hint="custo sobre o valor cobrado" />
+              <Row label="Taxa do gateway (Stone)" value={pct(data.gatewayFeePct)} hint="custo sobre o valor cobrado" />
             </Section>
 
             <Section title="Por cliente">
@@ -110,12 +110,12 @@ const CouponProjectionModal: React.FC<Props> = ({ couponId, couponCode, onClose 
               <Row label="Faturamento bruto (todos os pedidos)" value={brl(data.ordersGrossTotal)} />
               <Row label="Valor total cobrado" value={brl(data.chargedTotal)} />
               <Row label="Orçamento (desconto bruto distribuído)" value={brl(data.grossCostTotal)} hint="gasto bruto = qtd cupons × desconto máx" emphasized />
-              <Row label="Taxa do gateway (Pagar.me)" value={brl(data.gatewayFeeTotal)} />
+              <Row label="Taxa do gateway (Stone)" value={brl(data.gatewayFeeTotal)} />
               <Row label="Margem da plataforma absorvida" value={`− ${brl(data.platformMarginTotal)}`} />
               <Row
                 label="Custo líquido da campanha"
                 value={brl(data.netCostTotal)}
-                hint="gasto líquido (já com taxa Pagar.me e margem)"
+                hint="gasto líquido (já com taxa Stone e margem)"
                 emphasized
               />
               <Row
