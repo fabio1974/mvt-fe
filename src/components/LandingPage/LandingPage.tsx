@@ -1,17 +1,16 @@
 import Hero from "./Hero";
-import Benefits from "./Benefits";
-import Impact from "./Impact";
-import HowItWorks from "./HowItWorks";
-import Restaurants from "./Restaurants";
+import { RidesSection, FoodSection } from "./AppSections";
 import Franchise from "./Franchise";
-import CTA from "./CTA";
 import LandingFooter from "./LandingFooter";
 import PromoRibbon from "../Promotions/PromoRibbon";
-import { useLandingMode } from "./landingMode";
+import "./AppsLanding.css";
 
+/**
+ * Landing pública com os dois apps que usam o mesmo backend:
+ *  - Zapi10 (corridas de passageiro e entregas de encomendas)
+ *  - Zapi10 Food (pedidos de comida, farmácia e mercado)
+ */
 const LandingPage = () => {
-  const [mode, setMode] = useLandingMode();
-
   return (
     <>
       <style>
@@ -26,7 +25,7 @@ const LandingPage = () => {
               transform: translateY(0);
             }
           }
-          
+
           @keyframes fadeIn {
             from {
               opacity: 0;
@@ -37,7 +36,7 @@ const LandingPage = () => {
           }
         `}
       </style>
-      <PromoRibbon mode={mode} />
+      <PromoRibbon />
       <div
         className="zapi10-landing"
         style={{
@@ -51,13 +50,10 @@ const LandingPage = () => {
           overflow: "hidden",
         }}
       >
-        <Hero mode={mode} onModeChange={setMode} />
-        <Benefits mode={mode} />
-        <Impact mode={mode} />
-        <HowItWorks mode={mode} />
-        <Restaurants />
+        <Hero />
+        <RidesSection />
+        <FoodSection />
         <Franchise />
-        <CTA mode={mode} />
         <LandingFooter />
       </div>
     </>

@@ -22,3 +22,29 @@
   -webkit-text-fill-color: #fb7600;
   color: #fb7600;
 }
+
+/* Marca "Zapi10 Food": "Zapi10" e, embaixo, "Food" menor em laranja, alinhado
+   à direita sob o "10" (mesma regra do app zapi10-food). */
+.zapi-brand-food {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1;
+  vertical-align: middle;
+}
+.zapi-brand-food-tag {
+  font-size: 0.45em;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  margin-top: 0.02em;
+  color: #fb7600;
+}
+/* Variante em texto corrido: "Food" na mesma linha, também laranja. */
+.zapi-brand-food-inline {
+  white-space: nowrap;
+}
+.zapi-brand-food-inline .zapi-brand-food-word {
+  font-weight: 800;
+  color: #fb7600;
+}

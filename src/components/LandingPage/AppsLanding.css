@@ -1,0 +1,555 @@
+/* Landing com os dois apps (Zapi10 e Zapi10 Food).
+   Mesma paleta das seções da landing: fundo hsl(220 25% 10%), cartões hsl(220 20% 15%),
+   azul #3b82f6/#60a5fa, âmbar #f59e0b e o laranja da marca #fb7600. */
+
+.zl-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+.zl-highlight {
+  background: linear-gradient(to right, #3b82f6, #60a5fa, #eab308, #f97316);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.zl-highlight-food {
+  background: linear-gradient(to right, #f59e0b, #fb7600, #f97316);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ---------- Hero ---------- */
+.zl-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 5rem 0 5rem;
+  background: linear-gradient(135deg, hsl(220 25% 10%) 0%, hsl(225 30% 14%) 55%, hsl(30 40% 12%) 100%);
+}
+.zl-glow {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.18;
+}
+.zl-glow-blue {
+  top: -8rem;
+  left: -6rem;
+  width: 28rem;
+  height: 28rem;
+  background: #3b82f6;
+  filter: blur(120px);
+}
+.zl-glow-orange {
+  bottom: -8rem;
+  right: -6rem;
+  width: 26rem;
+  height: 26rem;
+  background: #fb7600;
+  filter: blur(120px);
+}
+.zl-hero-inner {
+  animation: fadeUp 0.9s ease-out;
+}
+.zl-hero-copy {
+  max-width: 46rem;
+  margin: 0 auto 3rem;
+  text-align: center;
+}
+.zl-badge {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  background: rgba(59, 130, 246, 0.15);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  color: #60a5fa;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+.zl-hero-title {
+  font-size: 3.25rem;
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 1.5rem;
+  color: #fff;
+}
+.zl-hero-text {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: #d1d5db;
+  margin: 0;
+}
+
+.zl-hero-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+.zl-app-card {
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 2rem;
+  border-radius: 1.25rem;
+  background: hsl(220 20% 15% / 0.85);
+  border: 1px solid hsl(220 15% 25%);
+  backdrop-filter: blur(10px);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.zl-app-card:hover {
+  transform: translateY(-4px);
+}
+.zl-app-card-rides:hover {
+  border-color: hsl(217 91% 60% / 0.5);
+  box-shadow: 0 0 40px hsl(217 91% 60% / 0.25);
+}
+.zl-app-card-food:hover {
+  border-color: rgba(251, 118, 0, 0.5);
+  box-shadow: 0 0 40px rgba(251, 118, 0, 0.22);
+}
+.zl-app-card-head {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+.zl-app-card-brand {
+  font-size: 2.25rem;
+  line-height: 1.05;
+}
+.zl-app-card-kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #9ca3af;
+}
+.zl-app-card-text {
+  margin: 0;
+  color: #d1d5db;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  flex: 1;
+}
+.zl-soon-ribbon {
+  position: absolute;
+  top: 1.1rem;
+  right: 1.1rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 9999px;
+  background: rgba(251, 118, 0, 0.18);
+  border: 1px solid rgba(251, 118, 0, 0.45);
+  color: #fdba74;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Ícone do app: o PNG tem miolo transparente, então vai num "azulejo" branco
+   arredondado, como o ícone nas lojas. */
+.zl-app-icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+.zl-app-icon img {
+  width: 86%;
+  height: 86%;
+  object-fit: contain;
+}
+.zl-app-icon-lg {
+  width: 96px;
+  height: 96px;
+  border-radius: 24px;
+}
+
+.zl-link-button {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #e5e7eb;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.zl-link-button:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* ---------- Selos de loja ---------- */
+.zl-stores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.zl-store {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 10.5rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: 0.75rem;
+  background: #000;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #fff;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+a.zl-store:hover {
+  transform: scale(1.04);
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.45);
+}
+.zl-store-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  text-align: left;
+}
+.zl-store-sub {
+  font-size: 0.7rem;
+  opacity: 0.85;
+}
+.zl-store-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.zl-store-soon {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px dashed rgba(251, 118, 0, 0.6);
+  color: #d1d5db;
+  cursor: default;
+}
+.zl-store-soon .zl-store-sub {
+  color: #fdba74;
+  opacity: 1;
+  font-weight: 600;
+}
+
+/* ---------- Seções dos apps ---------- */
+.zl-app-section {
+  position: relative;
+  overflow: hidden;
+  padding: 5rem 0;
+}
+.zl-app-section-rides {
+  background: hsl(220 20% 15% / 0.5);
+}
+.zl-app-section-food {
+  background: linear-gradient(135deg, hsl(30 60% 13%) 0%, hsl(220 25% 10%) 55%, hsl(220 25% 12%) 100%);
+}
+.zl-app-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 3rem;
+  align-items: center;
+  margin-bottom: 3.5rem;
+}
+.zl-app-intro-copy {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.zl-eyebrow {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+.zl-eyebrow-rides {
+  background: rgba(59, 130, 246, 0.18);
+  color: #60a5fa;
+}
+.zl-eyebrow-food {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fbbf24;
+}
+.zl-app-identity {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+.zl-app-identity-brand {
+  font-size: 3rem;
+  line-height: 1;
+}
+.zl-section-title {
+  font-size: 2.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #fff;
+  margin: 0 0 1rem;
+}
+.zl-section-lead {
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: hsl(0 0% 75%);
+  margin: 0 0 2rem;
+}
+.zl-app-photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 1.25rem;
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+}
+
+.zl-features {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+.zl-feature {
+  text-align: left;
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  background: hsl(220 20% 15%);
+  border: 1px solid hsl(220 15% 25%);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.zl-app-section-rides .zl-feature:hover {
+  transform: translateY(-5px);
+  border-color: hsl(217 91% 60% / 0.5);
+  box-shadow: 0 0 40px hsl(217 91% 60% / 0.3);
+}
+.zl-app-section-food .zl-feature:hover {
+  transform: translateY(-5px);
+  border-color: rgba(245, 158, 11, 0.45);
+  box-shadow: 0 0 40px rgba(245, 158, 11, 0.22);
+}
+.zl-feature-icon {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+.zl-feature-icon-rides {
+  background: hsl(217 91% 60% / 0.1);
+  color: hsl(217 91% 60%);
+}
+.zl-feature-icon-food {
+  background: rgba(251, 118, 0, 0.12);
+  color: #fb923c;
+}
+.zl-feature-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 0.6rem;
+}
+.zl-feature-text {
+  color: hsl(0 0% 70%);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.zl-audience {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+.zl-audience-label {
+  color: #9ca3af;
+  font-weight: 600;
+  margin-right: 0.25rem;
+}
+.zl-chip {
+  padding: 0.35rem 0.9rem;
+  border-radius: 9999px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.zl-chip-rides {
+  background: rgba(59, 130, 246, 0.12);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  color: #bfdbfe;
+}
+.zl-chip-food {
+  background: rgba(251, 118, 0, 0.12);
+  border: 1px solid rgba(251, 118, 0, 0.35);
+  color: #fed7aa;
+}
+
+/* Bloco "Para estabelecimentos" (Food) */
+.zl-stores-block {
+  text-align: left;
+  margin-top: 3rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: center;
+  padding: 2rem;
+  border-radius: 1.25rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.zl-stores-block-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 0.75rem;
+}
+.zl-stores-block-text {
+  color: hsl(0 0% 75%);
+  line-height: 1.7;
+  margin: 0 0 0.75rem;
+}
+.zl-stores-block-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #fbbf24;
+  font-weight: 600;
+  margin: 0 0 1.5rem;
+}
+.zl-outline-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.75rem;
+  background: linear-gradient(90deg, #f59e0b, #3b82f6);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 4px 20px rgba(245, 158, 11, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.zl-outline-button:hover {
+  transform: scale(1.04);
+  box-shadow: 0 8px 30px rgba(245, 158, 11, 0.55);
+  color: #fff;
+}
+.zl-tools {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.zl-tool {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 0.5rem;
+  border-radius: 0.75rem;
+  background: hsl(220 20% 15%);
+  border: 1px solid hsl(220 15% 25%);
+  color: #fdba74;
+  font-weight: 600;
+}
+.zl-tool span {
+  color: #e5e7eb;
+  font-size: 0.95rem;
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 1024px) {
+  .zl-features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .zl-hero-cards,
+  .zl-app-intro,
+  .zl-stores-block {
+    grid-template-columns: 1fr;
+  }
+  .zl-app-photo {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (max-width: 767px) {
+  .zl-container {
+    padding: 0 1.25rem;
+  }
+  .zl-hero {
+    padding: 3.5rem 0 3.5rem;
+  }
+  .zl-hero-copy {
+    margin-bottom: 2rem;
+  }
+  .zl-hero-title {
+    font-size: 2.2rem;
+  }
+  .zl-hero-text {
+    font-size: 1rem;
+  }
+  .zl-app-card {
+    padding: 1.5rem;
+  }
+  .zl-app-card-brand {
+    font-size: 1.9rem;
+  }
+  .zl-app-icon {
+    width: 68px;
+    height: 68px;
+    border-radius: 18px;
+  }
+  .zl-app-icon-lg {
+    width: 76px;
+    height: 76px;
+    border-radius: 20px;
+  }
+  .zl-app-section {
+    padding: 3.5rem 0;
+  }
+  .zl-app-intro {
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+  }
+  .zl-app-identity-brand {
+    font-size: 2.4rem;
+  }
+  .zl-section-title {
+    font-size: 2rem;
+  }
+  .zl-section-lead {
+    font-size: 1rem;
+  }
+  .zl-features {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .zl-stores-block {
+    padding: 1.5rem;
+  }
+  .zl-store {
+    flex: 1 1 9.5rem;
+    min-width: 0;
+  }
+}

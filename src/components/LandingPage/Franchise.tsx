@@ -76,7 +76,7 @@ const Franchise = () => {
           marginBottom: isMobile ? "2rem" : "3rem",
         }}>
           {[
-            { icon: "🍕", title: "Zapi-Food", desc: "Ganhos em cada pedido de delivery do seu grupo", highlight: "Repasse automático" },
+            { icon: "🍕", title: "Zapi10 Food", desc: "Ganhos em cada pedido de delivery do seu grupo", highlight: "Repasse automático" },
             { icon: "🚗", title: "Corridas e Entregas", desc: "Ganhos em cada corrida e entrega feita pelos motoristas do seu grupo", highlight: "Repasse automático" },
             { icon: "🍽️", title: "Serviço de Mesa", desc: "Ganhos sobre a fatura mensal de cada estabelecimento", highlight: "Repasse automático" },
           ].map((item, i) => (
