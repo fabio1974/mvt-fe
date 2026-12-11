@@ -3,7 +3,7 @@ import React, { useState, useEffect } from "react";
 import { getUserRole, getUserId } from "../../utils/auth";
 import { api } from "../../services/api";
 import { useNewOrderAlert } from "../../hooks/useNewOrderAlert";
-import LOGO_PATH from "../../config/logo";
+import LOGO_PATH, { LOGO_PATH_DARK } from "../../config/logo";
 import {
   FiSettings,
   FiBriefcase,
@@ -475,7 +475,8 @@ export default function Sidebar({
         }`}
       >
         <div className="sidebar-header">
-          <img src={LOGO_PATH} alt="Logo" className="sidebar-logo" />
+          <img src={LOGO_PATH} alt="Logo" className="sidebar-logo sidebar-logo--on-light" />
+          <img src={LOGO_PATH_DARK} alt="" aria-hidden="true" className="sidebar-logo sidebar-logo--on-dark" />
         </div>
         <nav className="sidebar-nav">
           {menuStructure.map((item) => {
