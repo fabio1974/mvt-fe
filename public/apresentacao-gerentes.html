@@ -316,305 +316,300 @@
     td { padding: 6px; }
     .flow-step { font-size: 0.85rem; padding: 8px 10px; }
   }
+
+  .note { font-size: 0.85rem; color: #64748b; margin-top: 12px; }
+  .example {
+    background: rgba(59,130,246,0.08);
+    border: 1px solid rgba(59,130,246,0.25);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-top: 16px;
+    font-size: 1rem;
+    color: #cbd5e1;
+    line-height: 1.7;
+  }
+  .example strong { color: #f1f5f9; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 0.9rem; color: #94a3b8; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .slide-content h2 { font-size: 1.2rem; color: #f1f5f9; margin: 8px 0 6px; }
+  .load-error { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); background: rgba(239,68,68,0.2); border: 1px solid rgba(239,68,68,0.5); color: #fecaca; padding: 8px 16px; border-radius: 10px; font-size: 0.9rem; z-index: 200; display: none; }
+  @media (max-width: 768px) {
+    .example { font-size: 0.9rem; padding: 10px 12px; }
+    .slide-content h2 { font-size: 1rem; }
+  }
 </style>
 </head>
 <body>
 
+<div class="load-error" id="load-error">Não foi possível carregar os valores atuais. Tente recarregar a página.</div>
+
 <!-- SLIDE 1: Capa -->
 <div class="slide slide-cover active" id="slide-1">
   <div class="logo">Zapi10</div>
-  <div class="subtitle">Seu Aplicativo de Comida, Corridas e Entregas</div>
-  <div class="title">Seu Modelo de Negócio</div>
-  <div class="desc">Como você ganha com a plataforma</div>
+  <div class="subtitle">Corridas, Entregas e Comida</div>
+  <div class="title">Seu Negócio como Gerente</div>
+  <div class="desc">Como você ganha com os apps Zapi10 e Zapi10 Food</div>
 </div>
 
-<!-- SLIDE 2: O que é -->
+<!-- SLIDE 2: Dois apps -->
 <div class="slide slide-content" id="slide-2">
-  <h1>O que é o Zapi10?</h1>
-  <p>Uma <span class="highlight">plataforma de mobilidade e food service</span> que conecta estabelecimentos, motoboys e clientes na <span class="blue">sua região</span>.</p>
-  <p>Como gerente, você <span class="green">coordena motoboys e estabelecimentos</span> e ganha uma participação em cada operação do seu grupo.</p>
+  <h1>Dois apps, uma rede</h1>
+  <p>O Zapi10 conecta <span class="highlight">passageiros, clientes, lojas, motoristas e motoboys</span> da <span class="blue">sua região</span>.</p>
+  <p>Como gerente, você <span class="green">monta seu grupo</span> de motoristas, motoboys e lojas. E ganha uma parte de cada operação do seu grupo.</p>
   <div class="cards" style="margin-top: 24px;">
     <div class="card">
+      <div class="card-icon">🚗</div>
+      <h3>App Zapi10</h3>
+      <p>Corridas de passageiro (carro e moto), entregas de objetos e entregas avulsas pedidas por lojas.</p>
+    </div>
+    <div class="card">
       <div class="card-icon">🍔</div>
-      <h3>Zapi-Food</h3>
-      <p>Delivery de comida e atendimento de mesa para restaurantes e bares</p>
+      <h3>App Zapi10 Food</h3>
+      <p>Pedidos de comida, farmácia e mercado. Delivery, retirada no balcão e serviço de mesa.</p>
     </div>
     <div class="card">
       <div class="card-icon">🏍️</div>
-      <h3>Corridas de Entrega</h3>
-      <p>Motoboys do seu grupo realizando entregas para estabelecimentos</p>
-    </div>
-    <div class="card">
-      <div class="card-icon">💰</div>
-      <h3>Receita Passiva</h3>
-      <p>Você ganha automaticamente em cada operação, sem precisar estar presente</p>
+      <h3>Quem entrega</h3>
+      <p>Motoristas e motoboys usam o app Zapi10. Eles atendem as corridas e as entregas do Food.</p>
     </div>
   </div>
 </div>
 
-<!-- SLIDE 3: Seus 3 produtos -->
+<!-- SLIDE 3: Onde você ganha -->
 <div class="slide slide-content" id="slide-3">
-  <h1>Seus 3 Produtos</h1>
-  <p>Estes são os serviços nos quais você <span class="green">participa da receita</span>:</p>
-  <div class="cards" style="margin-top: 16px;">
+  <h1>Onde você ganha</h1>
+  <p>Você ganha em <span class="green">quatro tipos de operação</span>. Cada uma tem uma regra simples:</p>
+  <div class="cards" style="margin-top: 8px;">
+    <div class="card">
+      <div class="card-icon">🚗</div>
+      <h3>Corridas de passageiro e entregas de objeto</h3>
+      <p>Pedidas por pessoas no app Zapi10. Feitas por <strong>motorista do seu grupo</strong>.</p>
+      <p style="margin-top: 8px;"><span class="badge badge-purple"><span data-v="rideOrg">—</span> do lucro (≈ <span data-v="rideOrgOfFare">—</span> da corrida)</span></p>
+    </div>
     <div class="card">
       <div class="card-icon">🍕</div>
-      <h3>Zapi-Food (Delivery)</h3>
-      <p>Cliente pede comida pelo app, restaurante prepara, motoboy do seu grupo entrega</p>
-      <p style="margin-top: 8px;"><span class="badge badge-purple">Você ganha 4% da comida + 5% do frete</span></p>
+      <h3>Comida do Food</h3>
+      <p>Pedidos de <strong>lojas em que você é o gerente</strong>. Vale com qualquer motoboy e também na retirada.</p>
+      <p style="margin-top: 8px;"><span class="badge badge-purple"><span data-v="foodOrg">—</span> da comida</span></p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🛵</div>
+      <h3>Frete do Food</h3>
+      <p>Quando o motoboy é de um <strong>grupo em comum com a loja</strong>.</p>
+      <p style="margin-top: 8px;"><span class="badge badge-purple"><span data-v="delOrg">—</span> do frete</span></p>
     </div>
     <div class="card">
       <div class="card-icon">📦</div>
-      <h3>Corrida Avulsa</h3>
-      <p>Estabelecimento recebe pedido externo e gera corrida de entrega no Zapi10</p>
-      <p style="margin-top: 8px;"><span class="badge badge-purple">Você ganha 5% do frete</span></p>
-    </div>
-    <div class="card">
-      <div class="card-icon">🍽️</div>
-      <h3>Serviço de Mesa</h3>
-      <p>Garçom atende mesas no estabelecimento com o sistema Zapi10</p>
-      <p style="margin-top: 8px;"><span class="badge badge-green">Você ganha 35% da fatura mensal</span></p>
+      <h3>Entrega avulsa de loja</h3>
+      <p>A loja chama um motoboy para um pedido de fora do app. Motoboy de <strong>grupo em comum com a loja</strong>.</p>
+      <p style="margin-top: 8px;"><span class="badge badge-purple"><span data-v="delOrg">—</span> do frete</span></p>
     </div>
   </div>
 </div>
 
-<!-- SLIDE 4: Zapi-Food -->
+<!-- SLIDE 4: Corrida de passageiro -->
 <div class="slide slide-content" id="slide-4">
-  <h1>Zapi-Food (Food Delivery)</h1>
-  <p>O cliente pede comida pelo app e paga <span class="highlight">comida + frete</span> numa única cobrança.</p>
+  <h1>Corrida de passageiro</h1>
+  <p>O <span class="highlight">principal produto</span> do Zapi10. O passageiro chama carro ou moto e paga como preferir.</p>
   <div class="flow">
-    <div class="flow-step">Cliente pede no app</div>
+    <div class="flow-step">Passageiro chama no app</div>
     <div class="flow-arrow">→</div>
-    <div class="flow-step">Paga tudo (PIX/Cartão)</div>
+    <div class="flow-step">Paga por Pix, cartão ou dinheiro</div>
     <div class="flow-arrow">→</div>
-    <div class="flow-step">Restaurante prepara</div>
+    <div class="flow-step">Motorista faz a corrida</div>
     <div class="flow-arrow">→</div>
-    <div class="flow-step">Motoboy entrega</div>
+    <div class="flow-step">Repasse por Pix</div>
   </div>
-  <div class="two-cols" style="margin-top: 32px;">
-    <div>
-      <p style="font-size: 1rem; color: #94a3b8; margin-bottom: 8px;">Valor da <strong>comida</strong>:</p>
-      <div class="split-bar">
-        <div style="width: 90%; background: linear-gradient(90deg, #10b981, #059669);">90% Estabelecimento</div>
-        <div style="width: 4%; background: #8b5cf6; font-size: 0.75rem;">4%</div>
-        <div style="width: 6%; background: #f59e0b; font-size: 0.75rem;">6%</div>
-      </div>
-    </div>
-    <div>
-      <p style="font-size: 1rem; color: #94a3b8; margin-bottom: 8px;">Valor do <strong>frete</strong>:</p>
-      <div class="split-bar">
-        <div style="width: 87%; background: linear-gradient(90deg, #3b82f6, #2563eb);">87% Motoboy</div>
-        <div style="width: 5%; background: #8b5cf6; font-size: 0.75rem;">5%</div>
-        <div style="width: 8%; background: #f59e0b; font-size: 0.75rem;">8%</div>
-      </div>
-    </div>
-  </div>
-  <p style="margin-top: 16px; font-size: 1.1rem;">
-    <span class="badge badge-purple" style="margin-right: 8px;">Comida: 4% Gerente + 6% Zapi10</span>
-    <span class="badge badge-amber">Frete: 5% Gerente + 8% Zapi10</span>
-  </p>
-</div>
-
-<!-- SLIDE 5: Corrida Avulsa -->
-<div class="slide slide-content" id="slide-5">
-  <h1>Corrida Avulsa do Estabelecimento</h1>
-  <p>O estabelecimento recebe pedido por <span class="blue">outra fonte</span> (telefone, WhatsApp, iFood) e usa o Zapi10 para gerar a <span class="highlight">corrida de entrega</span>.</p>
-  <div class="flow">
-    <div class="flow-step">Pedido externo</div>
-    <div class="flow-arrow">→</div>
-    <div class="flow-step">Estabelecimento cria corrida</div>
-    <div class="flow-arrow">→</div>
-    <div class="flow-step">Paga o frete (PIX/Cartão)</div>
-    <div class="flow-arrow">→</div>
-    <div class="flow-step">Motoboy entrega</div>
-  </div>
-  <p style="margin-top: 32px; font-size: 1.1rem; color: #94a3b8;">Divisão do frete:</p>
+  <p style="font-size: 1rem; color: #94a3b8; margin: 16px 0 4px;">Divisão da corrida paga por Pix, com <strong>motorista do seu grupo</strong>:</p>
   <div class="split-bar">
-    <div style="width: 87%; background: linear-gradient(90deg, #3b82f6, #2563eb);">87% Motoboy</div>
-    <div style="width: 5%; background: #8b5cf6;">5% Gerente</div>
-    <div style="width: 8%; background: linear-gradient(90deg, #f59e0b, #d97706);">8% Zapi10</div>
+    <div data-w="rideDriverPct" style="width: 0; background: linear-gradient(90deg, #3b82f6, #2563eb);"><span data-v="rideDriver">—</span>&nbsp;Motorista</div>
+    <div data-w="rideOrgOfFarePct" style="width: 0; background: #8b5cf6; font-size: 0.75rem;" data-v="rideOrgOfFare">—</div>
+    <div data-w="ridePlatOfFarePct" style="width: 0; background: #f59e0b; font-size: 0.75rem;" data-v="ridePlatOfFare">—</div>
   </div>
+  <div class="legend"><span><i style="background:#3b82f6"></i>Motorista</span><span><i style="background:#8b5cf6"></i>Você (gerente)</span><span><i style="background:#f59e0b"></i>Zapi10</span></div>
+  <div class="example">
+    Exemplo: corrida de <strong>R$ 20,00</strong> paga por Pix →
+    motorista <strong data-v="exRideDriver">—</strong> ·
+    você <strong data-v="exRideOrg">—</strong> ·
+    Zapi10 <strong data-v="exRidePlat">—</strong>.<br>
+    O motorista fica com <span data-v="rideDriver">—</span> da corrida. O que sobra é o lucro. Você recebe <span data-v="rideOrg">—</span> desse lucro.
+    No cartão, o passageiro paga o acréscimo de <span data-v="cardFee">—</span>: a sua parte não muda.
+  </div>
+  <p class="note">Motorista sem gerente também roda. Nesse caso, a Zapi10 fica com todo o lucro. Por isso, <strong>trazer motoristas para o seu grupo</strong> é o que gera a sua renda.</p>
 </div>
 
-<!-- SLIDE 6: Servico de Mesa -->
-<div class="slide slide-content" id="slide-6">
-  <h1>Serviço de Mesa</h1>
-  <p>Sistema de <span class="highlight">atendimento de mesa</span> para restaurantes e bares. Garçom gerencia pedidos, rodadas e fecha conta.</p>
-  <div class="flow">
-    <div class="flow-step">Garçom abre mesa</div>
-    <div class="flow-arrow">→</div>
-    <div class="flow-step">Rodadas de itens</div>
-    <div class="flow-arrow">→</div>
-    <div class="flow-step">Fecha conta</div>
-    <div class="flow-arrow">→</div>
-    <div class="flow-step">Cliente paga presencial</div>
-  </div>
-  <div style="margin-top: 32px;">
-    <p style="font-size: 1.1rem; color: #94a3b8; margin-bottom: 8px;">Estabelecimento paga <strong>fatura mensal</strong> pelo serviço:</p>
-    <div class="split-bar">
-      <div style="width: 35%; background: linear-gradient(90deg, #8b5cf6, #7c3aed);">35% Gerente</div>
-      <div style="width: 65%; background: linear-gradient(90deg, #f59e0b, #d97706);">65% Zapi10</div>
+<!-- SLIDE 5: Preço da corrida -->
+<div class="slide slide-content" id="slide-5">
+  <h1>Quanto custa a corrida</h1>
+  <p>O preço é calculado pelo app: <span class="highlight">km × valor por km</span>, com um valor mínimo.</p>
+  <div class="two-cols">
+    <div class="table-wrap" style="margin-top: 0;">
+      <table>
+        <tr><th>Veículo</th><th>Por km</th><th>Mínimo</th></tr>
+        <tr><td>🏍️ Moto</td><td data-v="motoKm">—</td><td data-v="motoMin">—</td></tr>
+        <tr><td>🚗 Carro</td><td data-v="carKm">—</td><td data-v="carMin">—</td></tr>
+      </table>
+      <div class="example">
+        Carro, 8 km: <strong data-v="exCar8">—</strong><br>
+        Moto, 3 km: <strong data-v="exMoto3">—</strong> (valor mínimo)
+      </div>
+    </div>
+    <div>
+      <h2>Adicionais</h2>
+      <ul style="list-style: none; color: #cbd5e1; line-height: 2; font-size: 1.05rem;">
+        <li>🌙 Noturno (<span data-v="nightRange">—</span>): <strong data-v="nightFee">—</strong></li>
+        <li>☀️ Domingo: <strong data-v="sundayFee">—</strong> <span style="color:#64748b; font-size: 0.9rem;">(vale o maior entre noturno e domingo, não somam)</span></li>
+        <li>📍 Zona especial no destino: <strong data-v="dangerFee">—</strong></li>
+        <li>💳 Cartão de crédito: <strong data-v="cardFee">—</strong> <span style="color:#64748b; font-size: 0.9rem;">(pago pelo passageiro)</span></li>
+        <li>💵 Dinheiro: arredonda para cima, de R$ 0,50 em R$ 0,50</li>
+      </ul>
     </div>
   </div>
-  <p style="margin-top: 16px; font-size: 1rem; color: #64748b;">O pagamento do cliente na mesa <strong>não passa</strong> pelo Zapi10 — é direto ao estabelecimento.</p>
 </div>
 
-<!-- SLIDE 7: Resumo -->
+<!-- SLIDE 6: Zapi10 Food -->
+<div class="slide slide-content" id="slide-6">
+  <h1>Zapi10 Food</h1>
+  <p>O cliente paga <span class="highlight">comida + frete</span> por Pix no app, ou em dinheiro ao motoboy na entrega. Na retirada no balcão, só Pix e sem frete.</p>
+  <div class="flow">
+    <div class="flow-step">Cliente pede no Food</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">Paga por Pix ou dinheiro</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">Loja prepara</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">Motoboy entrega</div>
+  </div>
+  <div class="two-cols" style="margin-top: 12px;">
+    <div>
+      <p style="font-size: 1rem; color: #94a3b8; margin-bottom: 4px;"><strong>Comida</strong> — você ganha se é o gerente da loja:</p>
+      <div class="split-bar">
+        <div data-w="storePct" style="width: 0; background: linear-gradient(90deg, #10b981, #059669);"><span data-v="store">—</span>&nbsp;Loja</div>
+        <div data-w="foodOrgPct" style="width: 0; background: #8b5cf6; font-size: 0.75rem;" data-v="foodOrg">—</div>
+        <div data-w="foodPlatPct" style="width: 0; background: #f59e0b; font-size: 0.75rem;" data-v="foodPlat">—</div>
+      </div>
+    </div>
+    <div>
+      <p style="font-size: 1rem; color: #94a3b8; margin-bottom: 4px;"><strong>Frete</strong> — você ganha se o motoboy é de grupo em comum com a loja:</p>
+      <div class="split-bar">
+        <div data-w="courierPct" style="width: 0; background: linear-gradient(90deg, #3b82f6, #2563eb);"><span data-v="courier">—</span>&nbsp;Motoboy</div>
+        <div data-w="delOrgPct" style="width: 0; background: #8b5cf6; font-size: 0.75rem;" data-v="delOrg">—</div>
+        <div data-w="delPlatPct" style="width: 0; background: #f59e0b; font-size: 0.75rem;" data-v="delPlat">—</div>
+      </div>
+    </div>
+  </div>
+  <div class="legend"><span><i style="background:#10b981"></i>Loja</span><span><i style="background:#3b82f6"></i>Motoboy</span><span><i style="background:#8b5cf6"></i>Você (gerente)</span><span><i style="background:#f59e0b"></i>Zapi10</span></div>
+  <div class="example">
+    Exemplo: comida <strong>R$ 50,00</strong> + frete <strong>R$ 8,00</strong> →
+    loja <strong data-v="exFoodStore">—</strong> ·
+    motoboy <strong data-v="exFoodCourier">—</strong> ·
+    você <strong data-v="exFoodOrgFood">—</strong> (comida) + <strong data-v="exFoodOrgFreight">—</strong> (frete) ·
+    Zapi10 <strong data-v="exFoodPlat">—</strong>.
+  </div>
+  <p class="note">A comissão é só sobre a comida, nunca sobre o frete. Cupons são bancados pela Zapi10. O serviço de mesa tem mensalidade fixa da Zapi10 e não gera comissão para o gerente.</p>
+</div>
+
+<!-- SLIDE 7: Entrega avulsa de loja -->
 <div class="slide slide-content" id="slide-7">
-  <h1>Resumo — Como Você Ganha</h1>
+  <h1>Entrega avulsa de loja</h1>
+  <p>A loja recebe um pedido por <span class="blue">WhatsApp, telefone ou balcão</span> e chama um motoboy pelo Zapi10.</p>
+  <div class="flow">
+    <div class="flow-step">Pedido de fora do app</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">Loja chama o motoboy</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">Loja paga o frete (cartão ou Pix)</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">Motoboy entrega</div>
+  </div>
+  <p style="margin-top: 24px; font-size: 1.05rem; color: #94a3b8;">Divisão do frete, com motoboy de grupo em comum com a loja:</p>
+  <div class="split-bar">
+    <div data-w="courierPct" style="width: 0; background: linear-gradient(90deg, #3b82f6, #2563eb);"><span data-v="courier">—</span>&nbsp;Motoboy</div>
+    <div data-w="delOrgPct" style="width: 0; background: #8b5cf6;" data-v="delOrg">—</div>
+    <div data-w="delPlatPct" style="width: 0; background: linear-gradient(90deg, #f59e0b, #d97706);" data-v="delPlat">—</div>
+  </div>
+  <div class="legend"><span><i style="background:#3b82f6"></i>Motoboy</span><span><i style="background:#8b5cf6"></i>Você (gerente)</span><span><i style="background:#f59e0b"></i>Zapi10</span></div>
+  <p class="note">Sem grupo em comum entre motoboy e loja, a Zapi10 fica com <span data-v="delPlatNoOrg">—</span> do frete.</p>
+</div>
+
+<!-- SLIDE 8: Resumo -->
+<div class="slide slide-content" id="slide-8">
+  <h1>Resumo — como você ganha</h1>
   <div class="table-wrap">
     <table>
       <tr>
-        <th>Produto</th>
-        <th>Sua Participação</th>
-        <th>Como Recebe</th>
+        <th>Operação</th>
+        <th>Sua parte</th>
+        <th>Quando vale</th>
       </tr>
       <tr>
-        <td>Zapi-Food (Delivery)</td>
-        <td><span class="green">4% da comida + 5% do frete</span></td>
-        <td>Automático via Pagar.me</td>
+        <td>Corrida de passageiro e entrega de objeto</td>
+        <td><span class="green"><span data-v="rideOrg">—</span> do lucro</span> <span style="color:#64748b;">(≈ <span data-v="rideOrgOfFare">—</span> da corrida)</span></td>
+        <td>Motorista do seu grupo</td>
       </tr>
       <tr>
-        <td>Corrida Avulsa</td>
-        <td><span class="green">5% do frete</span></td>
-        <td>Automático via Pagar.me</td>
+        <td>Food — comida</td>
+        <td><span class="green"><span data-v="foodOrg">—</span> da comida</span></td>
+        <td>Você é o gerente da loja</td>
       </tr>
       <tr>
-        <td>Serviço de Mesa</td>
-        <td><span class="green">35% da fatura mensal</span></td>
-        <td>Automático via Pagar.me</td>
+        <td>Food — frete</td>
+        <td><span class="green"><span data-v="delOrg">—</span> do frete</span></td>
+        <td>Motoboy de grupo em comum com a loja</td>
+      </tr>
+      <tr>
+        <td>Entrega avulsa de loja</td>
+        <td><span class="green"><span data-v="delOrg">—</span> do frete</span></td>
+        <td>Motoboy de grupo em comum com a loja</td>
       </tr>
     </table>
   </div>
-  <p style="margin-top: 32px; font-size: 1.3rem;">Você ganha <span class="highlight">de forma passiva</span> — quanto mais estabelecimentos e motoboys no seu grupo, maior a sua receita.</p>
+  <div class="example">
+    💸 <strong>Como você recebe:</strong> por Pix, na sua chave Pix, em lote diário às <strong data-v="payoutHour">—</strong>, depois que a operação é concluída.
+    Pagamentos feitos com cartão são liberados <strong data-v="cardDays">—</strong> depois.
+  </div>
 </div>
 
-<!-- SLIDE 8: Motivacional -->
-<div class="slide slide-content" id="slide-8">
-  <h1>Seu Grupo, Sua Receita</h1>
-  <p style="font-size: 1.5rem; margin-bottom: 32px;">Quanto maior o seu grupo, maior o seu ganho. <span class="highlight">Sem limite.</span></p>
+<!-- SLIDE 9: Motivacional -->
+<div class="slide slide-content" id="slide-9">
+  <h1>Seu grupo, sua renda</h1>
+  <p style="font-size: 1.4rem; margin-bottom: 24px;">Quanto maior o seu grupo, maior o seu ganho. <span class="highlight">Sem limite.</span></p>
   <div class="cards">
     <div class="card" style="text-align: center; border-color: rgba(59,130,246,0.3);">
-      <div class="card-icon">🏪</div>
-      <h3>Mais Estabelecimentos</h3>
-      <p>Cada restaurante, bar ou loja que entra no seu grupo gera receita em <strong>cada pedido</strong> e na <strong>fatura mensal</strong> do serviço de mesa</p>
+      <div class="card-icon">🚗</div>
+      <h3>Mais motoristas</h3>
+      <p>Cada motorista do seu grupo gera renda em <strong>cada corrida</strong>. Motorista sem gerente não gera nada para você.</p>
     </div>
     <div class="card" style="text-align: center; border-color: rgba(139,92,246,0.3);">
-      <div class="card-icon">🏍️</div>
-      <h3>Mais Motoboys</h3>
-      <p>Cada motoboy no seu grupo gera receita em <strong>cada corrida</strong> realizada para os estabelecimentos</p>
+      <div class="card-icon">🏪</div>
+      <h3>Mais lojas</h3>
+      <p>Cada loja em que você é o gerente gera renda em <strong>cada pedido</strong> do Food, com qualquer motoboy.</p>
     </div>
     <div class="card" style="text-align: center; border-color: rgba(74,222,128,0.3);">
-      <div class="card-icon">📈</div>
-      <h3>Mais Operações</h3>
-      <p>Você ganha <strong>automaticamente</strong> em cada operação — dia e noite, sem precisar estar presente</p>
+      <div class="card-icon">🏍️</div>
+      <h3>Mais motoboys</h3>
+      <p>Motoboys no mesmo grupo das suas lojas somam a sua parte no <strong>frete</strong>.</p>
     </div>
   </div>
-  <p style="margin-top: 32px; font-size: 1.2rem; text-align: center; color: #94a3b8;">Você constrói a rede. A plataforma faz o resto. <span class="green">Seu ganho é proporcional ao seu esforço.</span></p>
+  <p style="margin-top: 24px; font-size: 1.2rem; text-align: center; color: #94a3b8;">Você monta a rede. A plataforma faz o resto. <span class="green">Seu ganho acompanha o seu esforço.</span></p>
 </div>
 
-<!-- SLIDE 9: Estimativa de ganhos - 3 cenários -->
-<div class="slide slide-content" id="slide-9">
-  <h1>Estimativa de Ganhos Mensais</h1>
-
-  <div class="table-wrap" style="margin-top: 8px;">
-    <table style="font-size: 0.95rem;">
-      <tr>
-        <th></th>
-        <th style="text-align: center; color: #94a3b8;">Pessimista</th>
-        <th style="text-align: center; color: #fbbf24;">Moderado</th>
-        <th style="text-align: center; color: #4ade80;">Promissor</th>
-        <th style="text-align: center; color: #c084fc;">Sucesso</th>
-      </tr>
-      <tr>
-        <td style="color: #94a3b8;">Estabelecimentos</td>
-        <td style="text-align: center;">10</td>
-        <td style="text-align: center; font-weight: 600;">14</td>
-        <td style="text-align: center;">22</td>
-        <td style="text-align: center;">38</td>
-      </tr>
-      <tr>
-        <td style="color: #94a3b8;">Motoboys no grupo</td>
-        <td style="text-align: center;">25</td>
-        <td style="text-align: center; font-weight: 600;">45</td>
-        <td style="text-align: center;">70</td>
-        <td style="text-align: center;">120</td>
-      </tr>
-      <tr>
-        <td style="color: #94a3b8;">Pedidos Zapi-Food/dia por estab.</td>
-        <td style="text-align: center;">7</td>
-        <td style="text-align: center; font-weight: 600;">12</td>
-        <td style="text-align: center;">18</td>
-        <td style="text-align: center;">22</td>
-      </tr>
-      <tr>
-        <td style="color: #94a3b8;">Corridas avulsas/dia por estab.</td>
-        <td style="text-align: center;">1</td>
-        <td style="text-align: center; font-weight: 600;">5</td>
-        <td style="text-align: center;">15</td>
-        <td style="text-align: center;">20</td>
-      </tr>
-      <tr>
-        <td style="color: #94a3b8;">Ticket médio (comida + frete)</td>
-        <td style="text-align: center;">R$ 38</td>
-        <td style="text-align: center; font-weight: 600;">R$ 43</td>
-        <td style="text-align: center;">R$ 48</td>
-        <td style="text-align: center;">R$ 50</td>
-      </tr>
-      <tr>
-        <td style="color: #94a3b8;">Frete médio (avulsa)</td>
-        <td style="text-align: center;">R$ 8</td>
-        <td style="text-align: center; font-weight: 600;">R$ 10</td>
-        <td style="text-align: center;">R$ 12</td>
-        <td style="text-align: center;">R$ 13</td>
-      </tr>
-      <tr>
-        <td style="color: #94a3b8;">Fatura mensal mesa/estab.</td>
-        <td style="text-align: center;">R$ 100</td>
-        <td style="text-align: center; font-weight: 600;">R$ 100</td>
-        <td style="text-align: center;">R$ 100</td>
-        <td style="text-align: center;">R$ 100</td>
-      </tr>
-      <tr style="border-top: 1px solid rgba(255,255,255,0.15);">
-        <td><strong>Zapi-Food</strong> <span style="color:#64748b; font-size:0.8rem;">(4% da comida)</span></td>
-        <td style="text-align: center; color: #94a3b8;">R$ 3.192</td>
-        <td style="text-align: center; color: #fbbf24; font-weight: 600;">R$ 8.669</td>
-        <td style="text-align: center; color: #4ade80; font-weight: 600;">R$ 22.810</td>
-        <td style="text-align: center; color: #c084fc; font-weight: 600;">R$ 50.160</td>
-      </tr>
-      <tr>
-        <td><strong>Corrida Avulsa</strong> <span style="color:#64748b; font-size:0.8rem;">(5% do frete)</span></td>
-        <td style="text-align: center; color: #94a3b8;">R$ 120</td>
-        <td style="text-align: center; color: #fbbf24; font-weight: 600;">R$ 1.050</td>
-        <td style="text-align: center; color: #4ade80; font-weight: 600;">R$ 5.940</td>
-        <td style="text-align: center; color: #c084fc; font-weight: 600;">R$ 14.820</td>
-      </tr>
-      <tr>
-        <td><strong>Serviço de Mesa</strong> <span style="color:#64748b; font-size:0.8rem;">(35% da fatura)</span></td>
-        <td style="text-align: center; color: #94a3b8;">R$ 350</td>
-        <td style="text-align: center; color: #fbbf24; font-weight: 600;">R$ 490</td>
-        <td style="text-align: center; color: #4ade80; font-weight: 600;">R$ 770</td>
-        <td style="text-align: center; color: #c084fc; font-weight: 600;">R$ 1.330</td>
-      </tr>
-      <tr style="border-top: 2px solid rgba(59,130,246,0.4);">
-        <td style="font-size: 1.1rem; font-weight: 700; color: #f1f5f9;">TOTAL / MÊS</td>
-        <td style="text-align: center; font-size: 1.2rem; font-weight: 800; color: #94a3b8;">R$ 3.662</td>
-        <td style="text-align: center; font-size: 1.2rem; font-weight: 800; color: #fbbf24;">R$ 10.209</td>
-        <td style="text-align: center; font-size: 1.3rem; font-weight: 800; color: #4ade80;">R$ 29.520</td>
-        <td style="text-align: center; font-size: 1.3rem; font-weight: 800; color: #c084fc;">R$ 66.310</td>
-      </tr>
-    </table>
+<!-- SLIDE 10: Estimativa -->
+<div class="slide slide-content" id="slide-10">
+  <h1>Estimativa de ganhos mensais</h1>
+  <div class="table-wrap" style="margin-top: 0;">
+    <table style="font-size: 0.9rem;" id="estimate-table"></table>
   </div>
-  <p style="font-size: 0.85rem; color: #64748b; margin-top: 12px;">* Valores estimados para 30 dias. Ganhos reais dependem do volume de operações na sua região.</p>
+  <p class="note">* 30 dias. Corridas pagas por Pix. Os percentuais são os vigentes hoje na plataforma. Ganhos reais dependem do volume da sua região.</p>
 </div>
 
-<!-- SLIDE 10: Encerramento -->
-<div class="slide slide-cover" id="slide-10">
+<!-- SLIDE 11: Encerramento -->
+<div class="slide slide-cover" id="slide-11">
   <div class="logo">Zapi10</div>
-  <div class="subtitle">Seu Aplicativo de Comida, Corridas e Entregas</div>
+  <div class="subtitle">Corridas, Entregas e Comida</div>
   <div class="title" style="margin-top: 32px;">Vamos juntos!</div>
   <div class="desc" style="max-width: 600px; margin: 0 auto;">
-    Cadastre-se como <strong style="color: #c084fc;">Líder de Associação</strong> e comece agora a formar seu grupo de motoboys e estabelecimentos.
+    Cadastre-se como <strong style="color: #c084fc;">gerente</strong> e comece agora a formar seu grupo de motoristas, motoboys e lojas.
   </div>
   <div style="margin-top: 40px; display: flex; flex-direction: column; align-items: center; gap: 16px;">
     <a href="/login?tab=register&role=ORGANIZER&lockRole=true" style="
@@ -661,6 +656,156 @@
   });
 
   showSlide(1);
+
+  // ---- Valores do modelo de negócio: vêm da configuração ativa da plataforma ----
+  const API_BASE = /^(localhost|127\.0\.0\.1)$/.test(location.hostname)
+    ? 'http://localhost:8080/api'
+    : 'https://mvt-events-api.onrender.com/api';
+
+  const DASH = '—';
+  const r2 = (x) => Math.round(x * 100) / 100;
+  const num = (v) => (v === null || v === undefined || v === '' || isNaN(Number(v))) ? null : Number(v);
+  const pct = (v) => v == null ? DASH : Number(v).toLocaleString('pt-BR', { maximumFractionDigits: 2 }) + '%';
+  const brl = (v) => v == null ? DASH : 'R$ ' + Number(v).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const brl0 = (v) => v == null ? DASH : 'R$ ' + Math.round(Number(v)).toLocaleString('pt-BR');
+  const hour = (v) => v == null ? DASH : String(v).padStart(2, '0') + 'h';
+  const allOk = (...xs) => xs.every((x) => x != null);
+
+  // Cenários de volume (hipóteses de mercado, não parâmetros da plataforma).
+  const SCENARIOS = [
+    { name: 'Pessimista', color: '#94a3b8', drivers: 10, ridesPerDay: 6, fare: 15, stores: 5, ordersPerDay: 5, food: 40, freight: 7, groupShare: 50, extraPerDay: 2, extraFreight: 8 },
+    { name: 'Moderado', color: '#fbbf24', drivers: 25, ridesPerDay: 8, fare: 17, stores: 10, ordersPerDay: 10, food: 45, freight: 8, groupShare: 60, extraPerDay: 4, extraFreight: 9 },
+    { name: 'Promissor', color: '#4ade80', drivers: 50, ridesPerDay: 10, fare: 18, stores: 20, ordersPerDay: 15, food: 48, freight: 8, groupShare: 70, extraPerDay: 6, extraFreight: 10 },
+    { name: 'Sucesso', color: '#c084fc', drivers: 100, ridesPerDay: 12, fare: 20, stores: 35, ordersPerDay: 20, food: 50, freight: 9, groupShare: 80, extraPerDay: 8, extraFreight: 11 },
+  ];
+
+  // Corrida paga por Pix: motorista = tarifa × (100 − plataforma)%; lucro = resto; gerente = % do lucro.
+  function rideSplit(fare, p) {
+    if (!allOk(p.ridePlatformPercentage, p.rideOrganizerProfitPercentage)) return null;
+    const driver = r2(fare * (100 - p.ridePlatformPercentage) / 100);
+    const profit = r2(fare - driver);
+    const organizer = r2(profit * p.rideOrganizerProfitPercentage / 100);
+    return { driver, organizer, platform: r2(profit - organizer) };
+  }
+
+  // Pedido Food entregue por motoboy: comissão só sobre a comida; frete dividido à parte.
+  function foodSplit(food, freight, p) {
+    if (!allOk(p.foodOrganizerPercentage, p.foodPlatformPercentage, p.deliveryOrganizerPercentage, p.deliveryPlatformPercentage)) return null;
+    const orgFood = r2(food * p.foodOrganizerPercentage / 100);
+    const platFood = r2(food * p.foodPlatformPercentage / 100);
+    const orgFreight = r2(freight * p.deliveryOrganizerPercentage / 100);
+    const platFreight = r2(freight * p.deliveryPlatformPercentage / 100);
+    return {
+      store: r2(food - orgFood - platFood), orgFood, orgFreight,
+      courier: r2(freight - orgFreight - platFreight), platform: r2(platFood + platFreight),
+    };
+  }
+
+  function derive(raw) {
+    const p = {};
+    Object.keys(raw || {}).forEach((k) => { p[k] = num(raw[k]); });
+    const keys = ['ridePlatformPercentage', 'rideOrganizerProfitPercentage', 'deliveryOrganizerPercentage', 'deliveryPlatformPercentage',
+      'foodOrganizerPercentage', 'foodPlatformPercentage', 'pricePerKm', 'minimumShippingFee', 'carPricePerKm', 'carMinimumShippingFee',
+      'creditCardFeePercentage', 'nightFeePercentage', 'nightStartHour', 'nightEndHour', 'sundayFeePercentage', 'dangerFeePercentage',
+      'pixOutPayoutHour', 'cardPayoutReleaseDays'];
+    keys.forEach((k) => { if (!(k in p)) p[k] = null; });
+
+    const rp = p.ridePlatformPercentage, ro = p.rideOrganizerProfitPercentage;
+    const fo = p.foodOrganizerPercentage, fp = p.foodPlatformPercentage;
+    const dO = p.deliveryOrganizerPercentage, dp = p.deliveryPlatformPercentage;
+    const rideOrgOfFare = allOk(rp, ro) ? r2(rp * ro / 100) : null;
+    const ride = rideSplit(20, p);
+    const food = foodSplit(50, 8, p);
+    const fare = (km, perKm, min) => allOk(perKm, min) ? r2(Math.max(km * perKm, min)) : null;
+
+    const v = {
+      rideOrg: pct(ro), rideOrgOfFare: pct(rideOrgOfFare),
+      rideDriver: pct(rp === null ? null : 100 - rp),
+      ridePlatOfFare: pct(allOk(rp, rideOrgOfFare) ? r2(rp - rideOrgOfFare) : null),
+      foodOrg: pct(fo), foodPlat: pct(fp), store: pct(allOk(fo, fp) ? 100 - fo - fp : null),
+      delOrg: pct(dO), delPlat: pct(dp), courier: pct(allOk(dO, dp) ? 100 - dO - dp : null),
+      delPlatNoOrg: pct(allOk(dO, dp) ? dO + dp : null),
+      exRideDriver: brl(ride && ride.driver), exRideOrg: brl(ride && ride.organizer), exRidePlat: brl(ride && ride.platform),
+      exFoodStore: brl(food && food.store), exFoodCourier: brl(food && food.courier), exFoodOrgFood: brl(food && food.orgFood),
+      exFoodOrgFreight: brl(food && food.orgFreight), exFoodPlat: brl(food && food.platform),
+      motoKm: brl(p.pricePerKm), motoMin: brl(p.minimumShippingFee), carKm: brl(p.carPricePerKm), carMin: brl(p.carMinimumShippingFee),
+      exCar8: allOk(p.carPricePerKm, p.carMinimumShippingFee) ? '8 × ' + brl(p.carPricePerKm) + ' = ' + brl(fare(8, p.carPricePerKm, p.carMinimumShippingFee)) : DASH,
+      exMoto3: brl(fare(3, p.pricePerKm, p.minimumShippingFee)),
+      nightFee: p.nightFeePercentage === null ? DASH : '+' + pct(p.nightFeePercentage),
+      nightRange: allOk(p.nightStartHour, p.nightEndHour) ? hour(p.nightStartHour) + ' às ' + hour(p.nightEndHour) : DASH,
+      sundayFee: p.sundayFeePercentage === null ? DASH : '+' + pct(p.sundayFeePercentage),
+      dangerFee: p.dangerFeePercentage === null ? DASH : '+' + pct(p.dangerFeePercentage),
+      cardFee: p.creditCardFeePercentage === null ? DASH : '+' + pct(p.creditCardFeePercentage),
+      payoutHour: hour(p.pixOutPayoutHour),
+      cardDays: p.cardPayoutReleaseDays === null ? DASH : p.cardPayoutReleaseDays + ' dias',
+    };
+    const w = {
+      rideDriverPct: rp === null ? null : 100 - rp,
+      rideOrgOfFarePct: rideOrgOfFare,
+      ridePlatOfFarePct: allOk(rp, rideOrgOfFare) ? rp - rideOrgOfFare : null,
+      storePct: allOk(fo, fp) ? 100 - fo - fp : null, foodOrgPct: fo, foodPlatPct: fp,
+      courierPct: allOk(dO, dp) ? 100 - dO - dp : null, delOrgPct: dO, delPlatPct: dp,
+    };
+    return { p, v, w };
+  }
+
+  function estimateRows(p) {
+    const ok = allOk(p.ridePlatformPercentage, p.rideOrganizerProfitPercentage, p.foodOrganizerPercentage, p.deliveryOrganizerPercentage);
+    return SCENARIOS.map((s) => {
+      if (!ok) return null;
+      const month = 30;
+      const ride = s.drivers * s.ridesPerDay * month * s.fare * (p.ridePlatformPercentage / 100) * (p.rideOrganizerProfitPercentage / 100);
+      const foodOrders = s.stores * s.ordersPerDay * month;
+      const food = foodOrders * s.food * p.foodOrganizerPercentage / 100;
+      const freight = foodOrders * s.freight * (s.groupShare / 100) * p.deliveryOrganizerPercentage / 100;
+      const extra = s.stores * s.extraPerDay * month * s.extraFreight * (s.groupShare / 100) * p.deliveryOrganizerPercentage / 100;
+      return { ride, food, freight, extra, total: ride + food + freight + extra };
+    });
+  }
+
+  function renderEstimate(p) {
+    const res = estimateRows(p || {});
+    const c = 'style="text-align: center;"';
+    const head = '<tr><th></th>' + SCENARIOS.map((s) => '<th style="text-align: center; color: ' + s.color + ';">' + s.name + '</th>').join('') + '</tr>';
+    const input = (label, fn) => '<tr><td style="color: #94a3b8;">' + label + '</td>' + SCENARIOS.map((s) => '<td ' + c + '>' + fn(s) + '</td>').join('') + '</tr>';
+    const out = (label, hint, key, big) => '<tr' + (big ? ' style="border-top: 2px solid rgba(59,130,246,0.4);"' : '') + '><td>' +
+      (big ? '<span style="font-size: 1.05rem; font-weight: 700; color: #f1f5f9;">' + label + '</span>' : '<strong>' + label + '</strong> <span style="color:#64748b; font-size:0.8rem;">' + hint + '</span>') +
+      '</td>' + SCENARIOS.map((s, i) => '<td style="text-align: center; color: ' + s.color + '; font-weight: ' + (big ? 800 : 600) + ';' + (big ? ' font-size: 1.15rem;' : '') + '">' +
+      (res[i] ? brl0(res[i][key]) : DASH) + '</td>').join('') + '</tr>';
+    document.getElementById('estimate-table').innerHTML = head +
+      input('Motoristas no seu grupo', (s) => s.drivers) +
+      input('Corridas/dia por motorista', (s) => s.ridesPerDay) +
+      input('Valor médio da corrida', (s) => brl0(s.fare)) +
+      input('Lojas em que você é gerente', (s) => s.stores) +
+      input('Pedidos Food/dia por loja', (s) => s.ordersPerDay) +
+      input('Ticket médio de comida / frete', (s) => brl0(s.food) + ' / ' + brl0(s.freight)) +
+      input('Entregas avulsas/dia por loja (frete)', (s) => s.extraPerDay + ' (' + brl0(s.extraFreight) + ')') +
+      input('Entregas com motoboy de grupo em comum', (s) => s.groupShare + '%') +
+      out('Corridas de passageiro', '(' + pct(p && p.rideOrganizerProfitPercentage) + ' do lucro)', 'ride') +
+      out('Food — comida', '(' + pct(p && p.foodOrganizerPercentage) + ')', 'food') +
+      out('Food — frete', '(' + pct(p && p.deliveryOrganizerPercentage) + ')', 'freight') +
+      out('Entregas avulsas', '(' + pct(p && p.deliveryOrganizerPercentage) + ' do frete)', 'extra') +
+      out('TOTAL / MÊS', '', 'total', true);
+  }
+
+  function apply(raw) {
+    const { p, v, w } = derive(raw);
+    document.querySelectorAll('[data-v]').forEach((el) => {
+      const key = el.getAttribute('data-v');
+      if (key in v) el.textContent = v[key];
+    });
+    document.querySelectorAll('[data-w]').forEach((el) => {
+      const val = w[el.getAttribute('data-w')];
+      el.style.width = (val === null || val === undefined) ? '0' : val + '%';
+    });
+    renderEstimate(raw ? p : null);
+  }
+
+  apply(null);
+  fetch(API_BASE + '/public/business-model')
+    .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then((data) => apply(data))
+    .catch(() => { document.getElementById('load-error').style.display = 'block'; });
 </script>
 </body>
 </html>

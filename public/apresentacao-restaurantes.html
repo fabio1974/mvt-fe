@@ -319,38 +319,77 @@
     td { padding: 6px; }
     .flow-step { font-size: 0.85rem; padding: 8px 10px; }
   }
+
+  .split-bar {
+    display: flex;
+    height: 48px;
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 12px 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .split-bar > div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .note { font-size: 0.85rem; color: #64748b; margin-top: 12px; }
+  .example {
+    background: rgba(245,158,11,0.08);
+    border: 1px solid rgba(245,158,11,0.25);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-top: 16px;
+    font-size: 1rem;
+    color: #cbd5e1;
+    line-height: 1.7;
+  }
+  .example strong { color: #f1f5f9; }
+  .load-error { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); background: rgba(239,68,68,0.2); border: 1px solid rgba(239,68,68,0.5); color: #fecaca; padding: 8px 16px; border-radius: 10px; font-size: 0.9rem; z-index: 200; display: none; }
+  @media (max-width: 768px) {
+    .split-bar { height: 40px; }
+    .split-bar > div { font-size: 0.7rem; padding: 0 4px; }
+    .example { font-size: 0.9rem; padding: 10px 12px; }
+  }
 </style>
 </head>
 <body>
 
+<div class="load-error" id="load-error">Não foi possível carregar os valores atuais. Tente recarregar a página.</div>
+
 <!-- SLIDE 1: Capa -->
 <div class="slide slide-cover active" id="slide-1">
-  <div class="logo">Zapi10</div>
-  <div class="subtitle">Para Restaurantes e Bares</div>
-  <div class="title">Seu Negócio, Integrado</div>
-  <div class="desc">Mesa, caixa, delivery e entregas em uma só plataforma</div>
+  <div class="logo">Zapi10 Food</div>
+  <div class="subtitle">Para restaurantes, bares, farmácias e mercados</div>
+  <div class="title">Venda mais, pague pouco</div>
+  <div class="desc">Delivery, retirada no balcão, mesa e caixa em uma só plataforma</div>
 </div>
 
 <!-- SLIDE 2: O que é -->
 <div class="slide slide-content" id="slide-2">
-  <h1>Tudo em uma única plataforma</h1>
-  <p>O Zapi10 une <span class="highlight">atendimento de mesa, fluxo de caixa, delivery próprio e corridas de entrega</span> num só sistema.</p>
-  <p>Cadastro <span class="green">100% gratuito</span>. Você só paga se contratar o módulo de <span class="blue">mesa + caixa</span>, ou uma pequena comissão sobre os pedidos vendidos pelo nosso app.</p>
+  <h1>Tudo em uma só plataforma</h1>
+  <p>No app <span class="highlight">Zapi10 Food</span> o cliente pede comida, remédio ou compras da sua loja. Os motoboys da rede Zapi10 entregam.</p>
+  <p>Cadastro <span class="green">100% gratuito</span>. Você paga só uma comissão sobre a <strong>comida vendida pelo app</strong> e, se quiser, a mensalidade do módulo <span class="blue">Mesa + Caixa</span>.</p>
   <div class="cards" style="margin-top: 24px;">
+    <div class="card">
+      <div class="card-icon">🛵</div>
+      <h3>Delivery e retirada</h3>
+      <p>O cliente pede no Zapi10 Food. Recebe em casa ou retira no balcão.</p>
+    </div>
     <div class="card">
       <div class="card-icon">🍽️</div>
       <h3>Mesa + Caixa</h3>
-      <p>Garçom, rodadas, divisão de conta, fechamento e relatórios — tudo no celular ou tablet</p>
-    </div>
-    <div class="card">
-      <div class="card-icon">🛵</div>
-      <h3>Delivery Próprio</h3>
-      <p>Seu app de delivery, sem depender de marketplace terceiro. Você define cardápio e frete</p>
+      <p>Garçom no celular, comandas e fechamento de caixa. Garçons entram por convite da loja.</p>
     </div>
     <div class="card">
       <div class="card-icon">📦</div>
-      <h3>Corridas Avulsas</h3>
-      <p>Pedidos por WhatsApp/telefone: despache a entrega num clique para motoboys da rede</p>
+      <h3>Entregas avulsas</h3>
+      <p>Vendeu por WhatsApp ou telefone? Chame um motoboy da rede em poucos toques.</p>
     </div>
   </div>
 </div>
@@ -358,254 +397,219 @@
 <!-- SLIDE 3: Módulo Mesa + Caixa -->
 <div class="slide slide-content" id="slide-3">
   <h1>Módulo Mesa + Caixa</h1>
-  <p>Sistema completo de <span class="highlight">atendimento de mesa</span> e <span class="blue">controle de caixa</span>. O garçom usa o celular, o caixa tem relatórios prontos.</p>
+  <p>Sistema de <span class="highlight">atendimento de mesa</span> e <span class="blue">controle de caixa</span>. O garçom usa o celular e o caixa tem os relatórios prontos.</p>
   <div class="two-cols" style="margin-top: 16px;">
     <div>
       <h3 style="color:#fbbf24; margin-bottom:12px;">Atendimento de mesa</h3>
       <ul class="check-list">
         <li>Abertura de mesa e comanda</li>
         <li>Rodadas de pedidos com envio direto à cozinha</li>
-        <li>Divisão de conta por pessoa ou item</li>
+        <li>Comanda por pessoa: cada um fecha a sua conta</li>
         <li>Impressão de comanda e cozinha</li>
+        <li>O cliente paga na sua loja, direto para você</li>
       </ul>
     </div>
     <div>
       <h3 style="color:#60a5fa; margin-bottom:12px;">Fluxo de caixa</h3>
       <ul class="check-list">
-        <li>Fechamento diário com total por forma de pagamento</li>
-        <li>Relatórios de vendas, descontos e devoluções</li>
-        <li>Histórico por garçom, por mesa, por período</li>
+        <li>Fechamento diário por forma de pagamento</li>
+        <li>Relatório de vendas por período</li>
+        <li>Histórico por garçom e por mesa</li>
         <li>Controle de sangria e suprimento</li>
+        <li>Sem comissão por pedido na mesa</li>
       </ul>
     </div>
   </div>
+  <div class="example">
+    Mensalidade de <strong data-v="tablePrice">—</strong>/mês, paga por Pix, com vencimento no <strong>dia 10</strong>.
+    No primeiro mês você paga só os dias de uso (valor proporcional).
+  </div>
 </div>
 
-<!-- SLIDE 4: Zapi-Food -->
+<!-- SLIDE 4: Delivery Zapi10 Food -->
 <div class="slide slide-content" id="slide-4">
-  <h1>Delivery Próprio — Zapi-Food</h1>
-  <p>O cliente pede no <span class="highlight">seu</span> app. Você controla cardápio, preço e área de entrega. <span class="green">Sem marketplace terceiro.</span></p>
+  <h1>Delivery pelo Zapi10 Food</h1>
+  <p>O cliente pede no app. Você prepara. Um motoboy da rede entrega. <span class="green">Você não precisa ter frota própria.</span></p>
   <div class="flow">
-    <div class="flow-step">Cliente pede no app</div>
+    <div class="flow-step">Cliente pede no Food</div>
     <div class="flow-arrow">→</div>
-    <div class="flow-step">Você recebe na cozinha</div>
+    <div class="flow-step">Paga por Pix ou dinheiro</div>
     <div class="flow-arrow">→</div>
-    <div class="flow-step">Motoboy da rede entrega</div>
+    <div class="flow-step">Você prepara</div>
     <div class="flow-arrow">→</div>
-    <div class="flow-step">Receba direto na conta</div>
+    <div class="flow-step">Motoboy entrega</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">Você recebe por Pix</div>
   </div>
-  <div class="cards" style="margin-top: 24px;">
+  <div class="cards" style="margin-top: 16px;">
     <div class="card">
-      <div class="card-icon">💳</div>
-      <h3>Pagamento online</h3>
-      <p>PIX, cartão de crédito e débito. Dinheiro cai direto na sua conta via Pagar.me</p>
+      <div class="card-icon">💠</div>
+      <h3>Pagamento</h3>
+      <p>Pix no app ou dinheiro ao motoboy na entrega. Você recebe sempre por Pix, na sua chave, todo dia às <strong data-v="payoutHour">—</strong>.</p>
     </div>
     <div class="card">
-      <div class="card-icon">🏍️</div>
-      <h3>Entrega pronta</h3>
-      <p>Rede de motoboys cadastrados. Você não precisa ter frota própria</p>
+      <div class="card-icon">🏪</div>
+      <h3>Retirada no balcão</h3>
+      <p>O cliente paga por Pix no app e busca na loja. Sem frete.</p>
     </div>
     <div class="card">
-      <div class="card-icon">📊</div>
-      <h3>Sem mensalidade</h3>
-      <p>Cadastro grátis. Pequena comissão só sobre os pedidos vendidos pelo app</p>
+      <div class="card-icon">🛵</div>
+      <h3>Frete por nossa conta</h3>
+      <p>O app calcula o frete pela distância e o cliente paga. Você não paga nada do frete.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎟️</div>
+      <h3>Cupons sem custo</h3>
+      <p>Os cupons de desconto são bancados pela Zapi10. Não saem do seu repasse.</p>
+    </div>
+  </div>
+  <p class="note">A vitrine do app mostra as lojas num raio de <span data-v="radius">—</span> do cliente.</p>
+</div>
+
+<!-- SLIDE 5: Quanto você recebe -->
+<div class="slide slide-content" id="slide-5">
+  <h1>Quanto você recebe</h1>
+  <p>A comissão é <span class="highlight">só sobre a comida</span>. Nunca sobre o frete.</p>
+  <p style="font-size: 1rem; color: #94a3b8; margin: 8px 0 4px;">Valor da <strong>comida</strong>:</p>
+  <div class="split-bar">
+    <div data-w="storePct" style="width: 0; background: linear-gradient(90deg, #10b981, #059669);"><span data-v="store">—</span>&nbsp;para você</div>
+    <div data-w="commissionPct" style="width: 0; background: #f59e0b;"><span data-v="commission">—</span></div>
+  </div>
+  <div class="example">
+    Exemplo: comida <strong>R$ 50,00</strong> + frete <strong>R$ 8,00</strong> → você recebe <strong data-v="exStore">—</strong>.
+    A comissão é de <strong data-v="exCommission">—</strong>. O frete vai todo para a entrega: o motoboy fica com <strong data-v="exCourier">—</strong>.
+  </div>
+  <div class="cards" style="margin-top: 16px;">
+    <div class="card">
+      <h3>🤝 Comissão negociável</h3>
+      <p>A comissão padrão é <span data-v="commission">—</span> e pode ser negociada para a sua loja.</p>
+    </div>
+    <div class="card">
+      <h3>🏍️ Tem frota própria?</h3>
+      <p>Você define o frete, recebe <span data-v="store">—</span> do total (comida + frete) e paga o seu motoboy. Nesse modo não há pagamento em dinheiro.</p>
     </div>
   </div>
 </div>
 
-<!-- SLIDE 5: Corridas Avulsas -->
-<div class="slide slide-content" id="slide-5">
-  <h1>Corridas Avulsas</h1>
-  <p>Recebeu pedido por <span class="blue">WhatsApp, telefone ou balcão</span>? Use o Zapi10 só para <span class="highlight">despachar a entrega</span>.</p>
+<!-- SLIDE 6: Entregas avulsas -->
+<div class="slide slide-content" id="slide-6">
+  <h1>Entregas avulsas</h1>
+  <p>Recebeu pedido por <span class="blue">WhatsApp, telefone ou balcão</span>? Use o Zapi10 só para <span class="highlight">chamar o motoboy</span>.</p>
   <div class="flow">
-    <div class="flow-step">Pedido externo</div>
+    <div class="flow-step">Pedido de fora do app</div>
     <div class="flow-arrow">→</div>
-    <div class="flow-step">Você cria a corrida</div>
+    <div class="flow-step">Você chama o motoboy</div>
     <div class="flow-arrow">→</div>
-    <div class="flow-step">Paga o frete (PIX/Cartão)</div>
+    <div class="flow-step">Paga o frete</div>
     <div class="flow-arrow">→</div>
     <div class="flow-step">Motoboy entrega</div>
   </div>
-  <p style="margin-top: 32px; font-size: 1.1rem;">
-    <span class="badge badge-green" style="margin-right:8px;">Sem comissão sobre o pedido</span>
-    Você só paga o frete da corrida — nada sobre o valor do produto que foi vendido fora do app.
-  </p>
-  <p style="margin-top: 16px; font-size: 1rem; color: #94a3b8;">
-    Ideal para quem já tem clientela fiel por WhatsApp mas não quer contratar motoboy fixo.
-  </p>
-</div>
-
-<!-- SLIDE 6: Integração num clique -->
-<div class="slide slide-content" id="slide-6">
-  <h1>Um cadastro. Tudo integrado.</h1>
-  <p>Ao ativar seu Zapi10, <span class="highlight">todos os módulos</span> ficam disponíveis. Mesa, delivery e corridas compartilham cadastro de cliente, cardápio e financeiro.</p>
-  <div class="cards" style="margin-top: 24px;">
-    <div class="card" style="border-color: rgba(245,158,11,0.3);">
-      <div class="card-icon">⚡</div>
-      <h3>Ative quando quiser</h3>
-      <p>Comece só com corridas avulsas hoje. Ative delivery ou mesa quando fizer sentido para você.</p>
+  <div class="two-cols" style="margin-top: 12px;">
+    <div class="table-wrap" style="margin-top: 0;">
+      <table>
+        <tr><th>Veículo</th><th>Por km</th><th>Mínimo</th></tr>
+        <tr><td>🏍️ Moto</td><td data-v="motoKm">—</td><td data-v="motoMin">—</td></tr>
+        <tr><td>🚗 Carro</td><td data-v="carKm">—</td><td data-v="carMin">—</td></tr>
+      </table>
+      <p class="note">Exemplo: moto, 4 km = <strong data-v="exMoto4">—</strong>.</p>
     </div>
-    <div class="card" style="border-color: rgba(59,130,246,0.3);">
-      <div class="card-icon">🔗</div>
-      <h3>Caixa sempre certo</h3>
-      <p>Venda de mesa, delivery e corridas caem no mesmo relatório financeiro. Sem conciliação manual.</p>
-    </div>
-    <div class="card" style="border-color: rgba(74,222,128,0.3);">
-      <div class="card-icon">📱</div>
-      <h3>Mesmo app</h3>
-      <p>Garçom, operador de caixa e cliente usam apps do mesmo sistema, que conversam entre si.</p>
+    <div>
+      <ul style="list-style: none; color: #cbd5e1; line-height: 1.9; font-size: 1rem;">
+        <li>➕ Parada extra: <strong data-v="stopFee">—</strong> por parada</li>
+        <li>🌙 Noturno (<span data-v="nightRange">—</span>): <strong data-v="nightFee">—</strong></li>
+        <li>☀️ Domingo: <strong data-v="sundayFee">—</strong> <span style="color:#64748b; font-size: 0.85rem;">(vale o maior, não somam)</span></li>
+        <li>📍 Zona especial no destino: <strong data-v="dangerFee">—</strong></li>
+        <li>💳 Pague no cartão (cobrado no aceite) ou por Pix, em uma cobrança a cada 4 horas</li>
+      </ul>
     </div>
   </div>
+  <p style="margin-top: 12px; font-size: 1.05rem;">
+    <span class="badge badge-green" style="margin-right:8px;">Sem comissão sobre o produto</span>
+    Você paga só o frete. Nada sobre o que vendeu fora do app.
+  </p>
 </div>
 
 <!-- SLIDE 7: Preço -->
 <div class="slide slide-content" id="slide-7">
   <h1>Quanto custa?</h1>
-  <p style="margin-bottom:24px;">Cadastro <span class="green">100% gratuito</span>. Você decide o que contratar.</p>
-  <div class="two-cols" style="margin-top: 16px;">
+  <p style="margin-bottom:16px;">Cadastro <span class="green">100% gratuito</span>. Você decide o que usar.</p>
+  <div class="cards" style="margin-top: 8px;">
     <div class="price-box">
       <div class="amount">R$ 0</div>
       <div class="label">Cadastro na plataforma</div>
-      <p style="margin-top:16px; font-size:0.95rem; color:#cbd5e1;">
-        Cadastro grátis, para sempre. Inclui <strong>corridas avulsas</strong> e <strong>delivery no Zapi-Food</strong>.
-      </p>
+      <p style="margin-top:12px; font-size:0.95rem; color:#cbd5e1;">Grátis, para sempre. Sem mensalidade para delivery e retirada.</p>
     </div>
     <div class="price-box">
-      <div class="amount">R$ 100</div>
-      <div class="label">Módulo Mesa + Caixa / mês</div>
-      <p style="margin-top:16px; font-size:0.95rem; color:#cbd5e1;">
-        Só paga quem quer o sistema completo de <strong>atendimento de mesa e fluxo de caixa</strong>.
-      </p>
+      <div class="amount" data-v="commission">—</div>
+      <div class="label">Comissão só sobre a comida vendida pelo app</div>
+      <p style="margin-top:12px; font-size:0.95rem; color:#cbd5e1;">Nunca sobre o frete. Negociável por loja.</p>
+    </div>
+    <div class="price-box">
+      <div class="amount" data-v="tablePrice">—</div>
+      <div class="label">Mesa + Caixa / mês (opcional)</div>
+      <p style="margin-top:12px; font-size:0.95rem; color:#cbd5e1;">Pix, vencimento dia 10. Primeiro mês proporcional. Sem comissão na mesa.</p>
     </div>
   </div>
-  <p style="margin-top:32px; font-size:1.05rem; color:#cbd5e1;">
-    <span class="badge badge-amber" style="margin-right:8px;">Pequena comissão</span>
-    Apenas sobre <strong>pedidos vendidos pelo app do Zapi-Food</strong> (comida + frete). Pedidos de WhatsApp, telefone ou balcão <strong>não têm comissão</strong>.
+  <p style="margin-top:20px; font-size:1.05rem; color:#cbd5e1;">
+    Entregas avulsas: você paga só o frete da tabela. Pedidos de WhatsApp, telefone ou balcão <strong>não têm comissão</strong>.
   </p>
 </div>
 
-<!-- SLIDE 8: Por que integrado -->
+<!-- SLIDE 8: Por que o Zapi10 Food -->
 <div class="slide slide-content" id="slide-8">
-  <h1>Por que integrado é melhor</h1>
+  <h1>Por que o Zapi10 Food</h1>
   <div class="cards">
     <div class="card" style="border-color: rgba(245,158,11,0.3);">
-      <div class="card-icon">🧾</div>
-      <h3>Sem conciliação manual</h3>
-      <p>Mesa, delivery e corridas geram um único caixa. Nada de planilha cruzando três sistemas.</p>
+      <div class="card-icon">💰</div>
+      <h3>Comissão só na comida</h3>
+      <p>O frete não entra na conta. E a comissão pode ser negociada.</p>
     </div>
     <div class="card" style="border-color: rgba(59,130,246,0.3);">
-      <div class="card-icon">🏷️</div>
-      <h3>Um cardápio, vários canais</h3>
-      <p>Atualize o prato ou preço uma vez — aparece no app, na comanda do garçom e no caixa.</p>
+      <div class="card-icon">💠</div>
+      <h3>Dinheiro todo dia</h3>
+      <p>Repasse por Pix, na sua chave, em lote diário. Até quando o cliente paga em dinheiro.</p>
     </div>
     <div class="card" style="border-color: rgba(74,222,128,0.3);">
-      <div class="card-icon">🚀</div>
-      <h3>Sem plugin, sem bagunça</h3>
-      <p>Nada de integrar manualmente marketplace + PDV + sistema de entrega. Tudo já vem conectado.</p>
+      <div class="card-icon">🎟️</div>
+      <h3>Cupons por nossa conta</h3>
+      <p>As promoções atraem clientes e não saem do seu bolso.</p>
     </div>
     <div class="card" style="border-color: rgba(139,92,246,0.3);">
-      <div class="card-icon">💰</div>
-      <h3>Comissão pequena</h3>
-      <p>Só sobre pedidos vendidos pelo nosso app. Pedidos fora do app são seus — sem taxa.</p>
+      <div class="card-icon">🏍️</div>
+      <h3>Entrega pronta</h3>
+      <p>Rede de motoboys da sua cidade. Sem contratar motoboy fixo.</p>
     </div>
     <div class="card" style="border-color: rgba(236,72,153,0.3);">
       <div class="card-icon">📈</div>
-      <h3>Você escala no seu ritmo</h3>
-      <p>Começa com corridas, ativa delivery quando quiser, contrata mesa quando fizer sentido.</p>
+      <h3>No seu ritmo</h3>
+      <p>Comece com entregas avulsas. Ative delivery, retirada e mesa quando quiser.</p>
     </div>
     <div class="card" style="border-color: rgba(14,165,233,0.3);">
       <div class="card-icon">🤝</div>
-      <h3>Impacto social</h3>
-      <p>Motoboys e estabelecimentos da região. Nossa rede é local — sua grana gira na sua cidade.</p>
+      <h3>Rede local</h3>
+      <p>Motoboys e lojas da região. O dinheiro gira na sua cidade.</p>
     </div>
   </div>
 </div>
 
 <!-- SLIDE 9: Estimativa -->
 <div class="slide slide-content" id="slide-9">
-  <h1>Estimativa Mensal</h1>
+  <h1>Estimativa mensal</h1>
   <p style="margin-bottom:12px; font-size:1rem; color:#94a3b8;">
-    Os <span style="color:#fbbf24; font-weight:600;">10% só incidem sobre pedidos vendidos pelo app Zapi10</span>.
-    Pedidos por <span style="color:#4ade80; font-weight:600;">WhatsApp, telefone ou balcão ficam de fora</span> — você usa o Zapi10 só para despachar a entrega (corrida avulsa).
+    A comissão de <span style="color:#fbbf24; font-weight:600;" data-v="commission">—</span> só incide sobre a <strong>comida</strong> vendida pelo app.
+    Pedidos de <span style="color:#4ade80; font-weight:600;">WhatsApp, telefone ou balcão ficam de fora</span>.
   </p>
   <div class="table-wrap">
-    <table>
-      <tr>
-        <th></th>
-        <th style="text-align: center;">Conservador</th>
-        <th style="text-align: center;">Médio</th>
-        <th style="text-align: center;">Ativo</th>
-      </tr>
-      <tr>
-        <td style="color:#94a3b8;">Pedidos externos/dia <span style="color:#4ade80; font-size:0.8rem;">(sem comissão)</span></td>
-        <td style="text-align:center;">18</td>
-        <td style="text-align:center; font-weight:600;">30</td>
-        <td style="text-align:center;">50</td>
-      </tr>
-      <tr>
-        <td style="color:#94a3b8;">Pedidos pelo app/dia <span style="color:#fbbf24; font-size:0.8rem;">(10%)</span></td>
-        <td style="text-align:center;">4</td>
-        <td style="text-align:center; font-weight:600;">8</td>
-        <td style="text-align:center;">15</td>
-      </tr>
-      <tr>
-        <td style="color:#94a3b8;">Ticket médio</td>
-        <td style="text-align:center;">R$ 45</td>
-        <td style="text-align:center; font-weight:600;">R$ 48</td>
-        <td style="text-align:center;">R$ 52</td>
-      </tr>
-      <tr style="border-top:1px solid rgba(255,255,255,0.15);">
-        <td><strong>Faturamento externo/mês</strong> <span style="color:#4ade80; font-size:0.8rem;">(100% seu)</span></td>
-        <td style="text-align:center; color:#4ade80; font-weight:600;">R$ 24.300</td>
-        <td style="text-align:center; color:#4ade80; font-weight:600;">R$ 43.200</td>
-        <td style="text-align:center; color:#4ade80; font-weight:600;">R$ 78.000</td>
-      </tr>
-      <tr>
-        <td><strong>Faturamento app/mês</strong></td>
-        <td style="text-align:center;">R$ 5.400</td>
-        <td style="text-align:center;">R$ 11.520</td>
-        <td style="text-align:center;">R$ 23.400</td>
-      </tr>
-      <tr>
-        <td><strong>Faturamento TOTAL/mês</strong></td>
-        <td style="text-align:center; font-weight:700;">R$ 29.700</td>
-        <td style="text-align:center; font-weight:700;">R$ 54.720</td>
-        <td style="text-align:center; font-weight:700;">R$ 101.400</td>
-      </tr>
-      <tr style="border-top:1px solid rgba(255,255,255,0.15);">
-        <td><strong>Comissão Zapi10</strong> <span style="color:#64748b; font-size:0.8rem;">(10% só dos via app)</span></td>
-        <td style="text-align:center; color:#fbbf24;">R$ 540</td>
-        <td style="text-align:center; color:#fbbf24;">R$ 1.152</td>
-        <td style="text-align:center; color:#fbbf24;">R$ 2.340</td>
-      </tr>
-      <tr>
-        <td><strong>Mesa + Caixa</strong> <span style="color:#64748b; font-size:0.8rem;">(opcional)</span></td>
-        <td style="text-align:center; color:#60a5fa;">R$ 100</td>
-        <td style="text-align:center; color:#60a5fa;">R$ 100</td>
-        <td style="text-align:center; color:#60a5fa;">R$ 100</td>
-      </tr>
-      <tr style="border-top:2px solid rgba(245,158,11,0.4);">
-        <td style="font-size:1.05rem; font-weight:700; color:#f1f5f9;">Líquido no seu bolso</td>
-        <td style="text-align:center; font-size:1.1rem; font-weight:800; color:#4ade80;">R$ 29.060</td>
-        <td style="text-align:center; font-size:1.1rem; font-weight:800; color:#4ade80;">R$ 53.468</td>
-        <td style="text-align:center; font-size:1.1rem; font-weight:800; color:#4ade80;">R$ 98.960</td>
-      </tr>
-      <tr>
-        <td style="color:#94a3b8; font-size:0.9rem;">Taxa efetiva sobre faturamento total</td>
-        <td style="text-align:center; color:#fbbf24; font-weight:600;">~1,8%</td>
-        <td style="text-align:center; color:#fbbf24; font-weight:600;">~2,1%</td>
-        <td style="text-align:center; color:#fbbf24; font-weight:600;">~2,3%</td>
-      </tr>
-    </table>
+    <table id="estimate-table"></table>
   </div>
-  <p style="font-size:0.85rem; color:#64748b; margin-top:12px;">* O frete das corridas avulsas é cobrado do cliente (você define o preço). Não está nessa conta.</p>
+  <p class="note">* 30 dias. Ticket médio só da comida, sem frete. O frete é pago pelo cliente e não entra nessa conta.</p>
 </div>
 
 <!-- SLIDE 10: Encerramento -->
 <div class="slide slide-cover" id="slide-10">
-  <div class="logo">Zapi10</div>
-  <div class="subtitle">Para Restaurantes e Bares</div>
-  <div class="title" style="margin-top: 32px;">Cadastre seu estabelecimento</div>
+  <div class="logo">Zapi10 Food</div>
+  <div class="subtitle">Para restaurantes, bares, farmácias e mercados</div>
+  <div class="title" style="margin-top: 32px;">Cadastre sua loja</div>
   <div class="desc" style="max-width: 600px; margin: 0 auto;">
     Cadastro <strong style="color:#4ade80;">gratuito</strong>. Ative os módulos quando fizer sentido para o seu negócio.
   </div>
@@ -618,7 +622,7 @@
       text-decoration: none; box-shadow: 0 4px 20px rgba(245,158,11,0.4);
       transition: transform 0.2s, box-shadow 0.2s;
     " onmouseover="this.style.transform='scale(1.05)';this.style.boxShadow='0 8px 30px rgba(245,158,11,0.6)'" onmouseout="this.style.transform='scale(1)';this.style.boxShadow='0 4px 20px rgba(245,158,11,0.4)'">
-      Cadastrar Meu Estabelecimento
+      Cadastrar Minha Loja
     </a>
     <p style="font-size: 1rem; color: #94a3b8;">
       Dúvidas? Fale conosco: <a href="mailto:suporte@zapi10.com.br" style="color: #fbbf24; text-decoration: none; font-weight: 600;">suporte@zapi10.com.br</a>
@@ -654,6 +658,105 @@
   });
 
   showSlide(1);
+
+  // ---- Valores do modelo de negócio: vêm da configuração ativa da plataforma ----
+  const API_BASE = /^(localhost|127\.0\.0\.1)$/.test(location.hostname)
+    ? 'http://localhost:8080/api'
+    : 'https://mvt-events-api.onrender.com/api';
+
+  const DASH = '—';
+  const r2 = (x) => Math.round(x * 100) / 100;
+  const num = (v) => (v === null || v === undefined || v === '' || isNaN(Number(v))) ? null : Number(v);
+  const pct = (v) => v == null ? DASH : Number(v).toLocaleString('pt-BR', { maximumFractionDigits: 2 }) + '%';
+  const brl = (v) => v == null ? DASH : 'R$ ' + Number(v).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const brl0 = (v) => v == null ? DASH : 'R$ ' + Math.round(Number(v)).toLocaleString('pt-BR');
+  const hour = (v) => v == null ? DASH : String(v).padStart(2, '0') + 'h';
+  const allOk = (...xs) => xs.every((x) => x != null);
+  const plus = (v) => v == null ? DASH : '+' + pct(v);
+
+  // Cenários de volume (hipóteses de mercado, não parâmetros da plataforma).
+  const SCENARIOS = [
+    { name: 'Conservador', external: 18, app: 4, ticket: 40 },
+    { name: 'Médio', external: 30, app: 8, ticket: 45 },
+    { name: 'Ativo', external: 50, app: 15, ticket: 50 },
+  ];
+
+  // Pedido Food com motoboy da rede: loja recebe a comida menos a comissão; frete é da entrega.
+  function foodSplit(food, freight, p) {
+    if (!allOk(p.foodOrganizerPercentage, p.foodPlatformPercentage, p.deliveryOrganizerPercentage, p.deliveryPlatformPercentage)) return null;
+    const commission = r2(food * p.foodOrganizerPercentage / 100) + r2(food * p.foodPlatformPercentage / 100);
+    const freightFee = r2(freight * p.deliveryOrganizerPercentage / 100) + r2(freight * p.deliveryPlatformPercentage / 100);
+    return { store: r2(food - commission), commission: r2(commission), courier: r2(freight - freightFee) };
+  }
+
+  function derive(raw) {
+    const p = {};
+    Object.keys(raw || {}).forEach((k) => { p[k] = num(raw[k]); });
+    ['deliveryOrganizerPercentage', 'deliveryPlatformPercentage', 'foodOrganizerPercentage', 'foodPlatformPercentage',
+      'pricePerKm', 'minimumShippingFee', 'carPricePerKm', 'carMinimumShippingFee', 'nightFeePercentage', 'nightStartHour',
+      'nightEndHour', 'sundayFeePercentage', 'dangerFeePercentage', 'additionalStopFee', 'pixOutPayoutHour',
+      'establishmentSearchRadiusKm', 'tableServiceMonthlyPrice'].forEach((k) => { if (!(k in p)) p[k] = null; });
+
+    const fo = p.foodOrganizerPercentage, fp = p.foodPlatformPercentage;
+    const commissionPct = allOk(fo, fp) ? fo + fp : null;
+    const food = foodSplit(50, 8, p);
+    const fare = (km, perKm, min) => allOk(perKm, min) ? r2(Math.max(km * perKm, min)) : null;
+
+    const v = {
+      commission: pct(commissionPct), store: pct(commissionPct === null ? null : 100 - commissionPct),
+      exStore: brl(food && food.store), exCommission: brl(food && food.commission), exCourier: brl(food && food.courier),
+      tablePrice: brl(p.tableServiceMonthlyPrice), payoutHour: hour(p.pixOutPayoutHour),
+      radius: p.establishmentSearchRadiusKm === null ? DASH : p.establishmentSearchRadiusKm + ' km',
+      motoKm: brl(p.pricePerKm), motoMin: brl(p.minimumShippingFee), carKm: brl(p.carPricePerKm), carMin: brl(p.carMinimumShippingFee),
+      exMoto4: brl(fare(4, p.pricePerKm, p.minimumShippingFee)), stopFee: brl(p.additionalStopFee),
+      nightFee: plus(p.nightFeePercentage), sundayFee: plus(p.sundayFeePercentage), dangerFee: plus(p.dangerFeePercentage),
+      nightRange: allOk(p.nightStartHour, p.nightEndHour) ? hour(p.nightStartHour) + ' às ' + hour(p.nightEndHour) : DASH,
+    };
+    const w = { storePct: commissionPct === null ? null : 100 - commissionPct, commissionPct };
+    return { p, v, w, commissionPct };
+  }
+
+  function renderEstimate(commissionPct, tablePrice) {
+    const c = 'style="text-align:center;"';
+    const row = (label, fn, style) => '<tr' + (style || '') + '><td>' + label + '</td>' + SCENARIOS.map((s) => '<td ' + c + '>' + fn(s) + '</td>').join('') + '</tr>';
+    const ok = commissionPct !== null;
+    const appMonth = (s) => s.app * 30 * s.ticket;
+    const extMonth = (s) => s.external * 30 * s.ticket;
+    const comm = (s) => appMonth(s) * commissionPct / 100;
+    const color = (col, txt, weight) => '<span style="color:' + col + '; font-weight:' + (weight || 600) + ';">' + txt + '</span>';
+    document.getElementById('estimate-table').innerHTML =
+      '<tr><th></th>' + SCENARIOS.map((s) => '<th style="text-align: center;">' + s.name + '</th>').join('') + '</tr>' +
+      row('<span style="color:#94a3b8;">Pedidos de fora do app/dia</span> <span style="color:#4ade80; font-size:0.8rem;">(sem comissão)</span>', (s) => s.external) +
+      row('<span style="color:#94a3b8;">Pedidos pelo app/dia</span> <span style="color:#fbbf24; font-size:0.8rem;">(' + pct(commissionPct) + ')</span>', (s) => s.app) +
+      row('<span style="color:#94a3b8;">Ticket médio de comida</span>', (s) => brl0(s.ticket)) +
+      row('<strong>Vendas de fora do app/mês</strong> <span style="color:#4ade80; font-size:0.8rem;">(100% seu)</span>', (s) => color('#4ade80', brl0(extMonth(s))), ' style="border-top:1px solid rgba(255,255,255,0.15);"') +
+      row('<strong>Vendas de comida pelo app/mês</strong>', (s) => brl0(appMonth(s))) +
+      row('<strong>Comissão Zapi10</strong> <span style="color:#64748b; font-size:0.8rem;">(só comida vendida pelo app)</span>', (s) => color('#fbbf24', ok ? brl0(comm(s)) : DASH, 400), ' style="border-top:1px solid rgba(255,255,255,0.15);"') +
+      row('<strong>Mesa + Caixa</strong> <span style="color:#64748b; font-size:0.8rem;">(opcional)</span>', () => color('#60a5fa', brl0(tablePrice), 400)) +
+      row('<span style="font-size:1.05rem; font-weight:700; color:#f1f5f9;">Líquido no seu bolso</span>', (s) => color('#4ade80',
+        ok && tablePrice !== null ? brl0(extMonth(s) + appMonth(s) - comm(s) - tablePrice) : DASH, 800), ' style="border-top:2px solid rgba(245,158,11,0.4);"') +
+      row('<span style="color:#94a3b8; font-size:0.9rem;">Custo total sobre as vendas</span>', (s) => color('#fbbf24',
+        ok && tablePrice !== null ? '~' + pct(Math.round((comm(s) + tablePrice) / (extMonth(s) + appMonth(s)) * 1000) / 10) : DASH));
+  }
+
+  function apply(raw) {
+    const { p, v, w, commissionPct } = derive(raw);
+    document.querySelectorAll('[data-v]').forEach((el) => {
+      const key = el.getAttribute('data-v');
+      if (key in v) el.textContent = v[key];
+    });
+    document.querySelectorAll('[data-w]').forEach((el) => {
+      const val = w[el.getAttribute('data-w')];
+      el.style.width = (val === null || val === undefined) ? '0' : val + '%';
+    });
+    renderEstimate(commissionPct, p.tableServiceMonthlyPrice);
+  }
+
+  apply(null);
+  fetch(API_BASE + '/public/business-model')
+    .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then((data) => apply(data))
+    .catch(() => { document.getElementById('load-error').style.display = 'block'; });
 </script>
 </body>
 </html>
