@@ -32,96 +32,104 @@ describe("Auth - Register Form", () => {
     localStorage.clear();
   });
 
-  it("formulário de registro renderiza com campos obrigatórios", () => {
+  async function fillValid(user: ReturnType<typeof userEvent.setup>, cpf = "039.056.943-79") {
+    await user.type(screen.getByPlaceholderText("Nome e sobrenome"), "João Teste");
+    await user.type(screen.getByPlaceholderText("000.000.000-00"), cpf);
+    await user.type(screen.getByPlaceholderText("seu@email.com"), "joao@test.com");
+    const passwordFields = screen.getAllByPlaceholderText("••••••");
+    await user.type(passwordFields[0], "teste@123");
+    await user.type(passwordFields[1], "teste@123");
+  }
+
+  it("formulário de registro renderiza com campos obrigatórios e o perfil escolhido (sem lista de perfis)", () => {
     render(
       <BrowserRouter>
-        <RegisterForm />
+        <RegisterForm preselectedRole="CUSTOMER" app="food" />
       </BrowserRouter>
     );
 
     expect(screen.getByPlaceholderText("Nome e sobrenome")).toBeInTheDocument();
-    expect(screen.getByRole("combobox")).toBeInTheDocument(); // role select
+    expect(screen.queryByRole("combobox")).not.toBeInTheDocument();
+    expect(screen.getByTestId("signup-profile")).toHaveTextContent(/Cliente/);
+    expect(screen.getByTestId("signup-profile")).toHaveTextContent(/Zapi10 Food/);
     expect(screen.getByRole("button", { name: /cadastrar/i })).toBeInTheDocument();
   });
 
   it("validação: nome obrigatório exibe mensagem de erro", async () => {
     const user = userEvent.setup();
-
     render(
       <BrowserRouter>
-        <RegisterForm />
+        <RegisterForm preselectedRole="CUSTOMER" />
       </BrowserRouter>
     );
-
-    // Preenche apenas email para disparar validação do nome
-    await user.type(screen.getByPlaceholderText("admin@test.com"), "test@example.com");
-
+    await user.type(screen.getByPlaceholderText("seu@email.com"), "test@example.com");
     await user.click(screen.getByRole("button", { name: /cadastrar/i }));
-
     await waitFor(() => {
       expect(screen.getByText(/nome é obrigatório/i)).toBeInTheDocument();
     });
   });
 
-  it("select de role NÃO contém ORGANIZER (gerente só por convite) nem MANAGER", () => {
+  it("validação igual à do app: CPF com dígito verificador errado é recusado", async () => {
+    const user = userEvent.setup();
     render(
       <BrowserRouter>
-        <RegisterForm />
+        <RegisterForm preselectedRole="CUSTOMER" />
       </BrowserRouter>
     );
-
-    const select = screen.getByRole("combobox");
-    const options = Array.from(select.querySelectorAll("option")) as HTMLOptionElement[];
-    const values = options.map((o) => o.value).filter((v) => v !== "");
-
-    expect(values).not.toContain("ORGANIZER");
-    expect(values).not.toContain("MANAGER");
-    // Loja (CLIENT) e garçom (WAITER) também só por convite.
-    expect(values).not.toContain("CLIENT");
-    expect(values).not.toContain("WAITER");
-    expect(values).toEqual(["CUSTOMER", "COURIER"]);
+    await fillValid(user, "039.056.943-70");
+    await user.click(screen.getByRole("button", { name: /cadastrar/i }));
+    await waitFor(() => expect(screen.getByText(/CPF inválido/i)).toBeInTheDocument());
+    expect(api.post).not.toHaveBeenCalled();
   });
 
-  it("registro envia payload correto para o backend (mock)", async () => {
+  it("papel de convite pedido por link (ORGANIZER) nunca é enviado", async () => {
     const user = userEvent.setup();
-
-    vi.mocked(api.post).mockResolvedValueOnce({
-      data: { message: "Cadastro realizado!" },
-      status: 200,
-      statusText: "OK",
-      headers: {},
-      config: {} as any,
-    });
-
+    vi.mocked(api.post).mockResolvedValueOnce({ data: {} } as any);
     render(
       <BrowserRouter>
-        <RegisterForm />
+        <RegisterForm preselectedRole="ORGANIZER" />
       </BrowserRouter>
     );
+    await fillValid(user);
+    await user.click(screen.getByRole("button", { name: /cadastrar/i }));
+    await waitFor(() => expect(api.post).toHaveBeenCalled());
+    const payload = vi.mocked(api.post).mock.calls[0][1] as { role: string };
+    expect(["CUSTOMER", "COURIER"]).toContain(payload.role);
+  });
 
-    await user.type(screen.getByPlaceholderText("Nome e sobrenome"), "João Teste");
-    await user.type(screen.getByPlaceholderText("000.000.000-00"), "039.056.943-79");
-    await user.type(screen.getByPlaceholderText("admin@test.com"), "joao@test.com");
-    await user.selectOptions(screen.getByRole("combobox"), "COURIER");
-
-    // Senha: preenche todos os campos de password
-    const passwordFields = screen.getAllByPlaceholderText("••••••");
-    await user.type(passwordFields[0], "Teste@123");
-    if (passwordFields.length > 1) {
-      await user.type(passwordFields[1], "Teste@123");
-    }
-
+  it("registro envia payload correto e mostra o passo a passo até o app Zapi10 (motorista)", async () => {
+    const user = userEvent.setup();
+    vi.mocked(api.post).mockResolvedValueOnce({ data: { message: "Cadastro realizado!" } } as any);
+    render(
+      <BrowserRouter>
+        <RegisterForm preselectedRole="COURIER" app="zapi10" />
+      </BrowserRouter>
+    );
+    await fillValid(user);
     await user.click(screen.getByRole("button", { name: /cadastrar/i }));
 
     await waitFor(() => {
       expect(api.post).toHaveBeenCalledWith(
         "/auth/register",
-        expect.objectContaining({
-          name: "João Teste",
-          username: "joao@test.com",
-          role: "COURIER",
-        })
+        expect.objectContaining({ name: "João Teste", username: "joao@test.com", role: "COURIER", cpf: "03905694379" })
       );
     });
+    expect(await screen.findByTestId("signup-next-steps")).toHaveTextContent("joao@test.com");
+    expect(screen.getByTestId("app-card-zapi10")).toBeInTheDocument();
+    expect(localStorage.getItem("signupApp")).toBe("zapi10");
+  });
+
+  it("cliente do Food: o passo a passo leva ao app Zapi10 Food", async () => {
+    const user = userEvent.setup();
+    vi.mocked(api.post).mockResolvedValueOnce({ data: {} } as any);
+    render(
+      <BrowserRouter>
+        <RegisterForm preselectedRole="CUSTOMER" app="food" />
+      </BrowserRouter>
+    );
+    await fillValid(user);
+    await user.click(screen.getByRole("button", { name: /cadastrar/i }));
+    expect(await screen.findByTestId("app-card-food")).toBeInTheDocument();
+    expect(localStorage.getItem("signupApp")).toBe("food");
   });
 });

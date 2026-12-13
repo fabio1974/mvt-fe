@@ -1,6 +1,8 @@
 import Hero from "./Hero";
 import { RidesSection, FoodSection } from "./AppSections";
 import Franchise from "./Franchise";
+import SignupSection from "./SignupSection";
+import { useEffect } from "react";
 import LandingFooter from "./LandingFooter";
 import PromoRibbon from "../Promotions/PromoRibbon";
 import "./AppsLanding.css";
@@ -11,6 +13,16 @@ import "./AppsLanding.css";
  *  - Zapi10 Food (pedidos de comida, farmácia e mercado)
  */
 const LandingPage = () => {
+  // Links com âncora (ex.: /#cadastro, vindo das páginas antigas de parceiro) rolam até a seção.
+  useEffect(() => {
+    const id = window.location.hash.replace("#", "");
+    if (!id) return;
+    const t = window.setTimeout(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 300);
+    return () => window.clearTimeout(t);
+  }, []);
+
   return (
     <>
       <style>
@@ -53,6 +65,7 @@ const LandingPage = () => {
         <Hero />
         <RidesSection />
         <FoodSection />
+        <SignupSection />
         <Franchise />
         <LandingFooter />
       </div>

@@ -15,6 +15,7 @@ import { useState, useEffect } from "react";
 import { registerToast } from "./utils/toast";
 import { installAudioUnlock } from "./utils/newOrderSound";
 import { getUserRole, mustChangePassword, CREATE_PASSWORD_PATH } from "./utils/auth";
+import { isAppOnlyRole } from "./components/AppHandoff/appOnlyRole";
 import { useDarkMode } from "./hooks/useDarkMode";
 import { useHeaderCollapsed } from "./hooks/useHeaderCollapsed";
 
@@ -31,8 +32,8 @@ const PromotionsPage = lazy(() => import("./components/Promotions/PromotionsPage
 
 // Lazy load das páginas para code splitting
 const LandingPage = lazy(() => import("./components/LandingPage/LandingPage"));
-const PartnerPage = lazy(() => import("./components/LandingPage/PartnerPage"));
-const ParceiroCliente = lazy(() => import("./components/LandingPage/ParceiroCliente"));
+const GetTheAppPage = lazy(() => import("./components/AppHandoff/GetTheAppPage"));
+const DownloadRedirectPage = lazy(() => import("./components/AppHandoff/DownloadRedirectPage"));
 const Dashboard = lazy(() => import("./components/Dashboard/Dashboard"));
 const LoginRegisterPage = lazy(() => import("./components/Auth/LoginRegisterPage"));
 const ResetPasswordPage = lazy(() => import("./components/Auth/ResetPasswordPage"));
@@ -243,10 +244,31 @@ function App() {
     );
   }
 
+  // Download do app (destino dos QR codes): manda para a loja certa no celular.
+  if (location.pathname.startsWith("/baixar/")) {
+    return (
+      <Suspense fallback={<PageLoader />}>
+        <Routes>
+          <Route path="/baixar/:app" element={<DownloadRedirectPage />} />
+        </Routes>
+      </Suspense>
+    );
+  }
+
+  // Cliente e motorista usam o Zapi10 só pelo app: logados na web, qualquer URL mostra
+  // apenas a tela "Continue no app" (baixar o app certo e entrar com o mesmo login).
+  if (isLoggedIn && isAppOnlyRole(userRole)) {
+    return (
+      <Suspense fallback={<PageLoader />}>
+        <GetTheAppPage />
+        {toast && <Toast message={toast.message} type={toast.type} onClose={() => setToast(null)} />}
+      </Suspense>
+    );
+  }
+
   // Landing e páginas de parceiros não usam a metadata do backend: para o
   // visitante deslogado, abrem mesmo com o backend fora do ar.
-  const isPublicMarketingPage =
-    !isLoggedIn && ["/", "/parceiros", "/parceiro-cliente"].includes(location.pathname);
+  const isPublicMarketingPage = !isLoggedIn && location.pathname === "/";
 
   return (
     <MetadataProvider>
@@ -292,8 +314,9 @@ function App() {
             <Suspense fallback={<PageLoader />}>
               <Routes>
                 <Route path="/" element={isLoggedIn ? <Dashboard /> : <LandingPage />} />
-                <Route path="/parceiros" element={<PartnerPage />} />
-                <Route path="/parceiro-cliente" element={<ParceiroCliente />} />
+                {/* Páginas antigas de parceiro: o cadastro agora é por app, na landing. */}
+                <Route path="/parceiros" element={<Navigate to="/#cadastro" replace />} />
+                <Route path="/parceiro-cliente" element={<Navigate to="/#cadastro" replace />} />
                 <Route path="/login" element={<PublicRouteGuard><LoginRegisterPage /></PublicRouteGuard>} />
                 <Route path="/confirm-email" element={<PublicRouteGuard><ConfirmEmailPage /></PublicRouteGuard>} />
                 <Route path="/confirmar-email" element={<PublicRouteGuard><ConfirmEmailPage /></PublicRouteGuard>} />

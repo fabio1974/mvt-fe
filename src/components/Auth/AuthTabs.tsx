@@ -7,12 +7,24 @@ import GoogleSignInButton from "./GoogleSignInButton";
 import { buildSupportWhatsappUrl } from "../../config/support";
 
 // Tipos de usuário para o wizard — fonte única (só Cliente e Motorista: loja, garçom e gerente só por convite).
-import { USER_TYPE_OPTIONS, INVITE_ONLY_NOTICE, sanitizePublicRole } from "../../config/userTypes";
+import { INVITE_ONLY_NOTICE, sanitizePublicRole } from "../../config/userTypes";
+import { APPS, ROLE_IN_APP, parseAppId, type AppId, type PublicRole } from "../../config/apps";
+
+// Opções do "Qual é o seu perfil?": as mesmas três da landing (app + perfil).
+const SIGNUP_CHOICES: { app: AppId; role: PublicRole; icon: string }[] = [
+  { app: "zapi10", role: "CUSTOMER", icon: "🚗" },
+  { app: "zapi10", role: "COURIER", icon: "🏍️" },
+  { app: "food", role: "CUSTOMER", icon: "🍔" },
+];
 
 export default function AuthTabs() {
   const [searchParams] = useSearchParams();
   // ?role=ORGANIZER (link antigo) é ignorado: gerente só entra por convite do admin.
-  const preselectedRole = sanitizePublicRole(searchParams.get("role"));
+  // ?app=zapi10|food: cadastro vindo da landing para um app específico. No Food o
+  // cadastro público é só de cliente (motorista/entregador usa o Zapi10).
+  const signupApp = parseAppId(searchParams.get("app"));
+  const preselectedRole =
+    signupApp === "food" ? "CUSTOMER" : sanitizePublicRole(searchParams.get("role"));
   const lockRole = searchParams.get("lockRole") === "true";
   // Sem role no link de cadastro → tela de escolha (Google vs formulário). Com role
   // (links de parceiro) → vai direto pro formulário manual com o papel travado.
@@ -24,6 +36,11 @@ export default function AuthTabs() {
   const [activeView, setActiveView] = useState<"login" | "register" | "registerChoice">(initialView);
   const [showWizard, setShowWizard] = useState(false);
   const [selectedRole, setSelectedRole] = useState<string>(preselectedRole || "");
+  // App escolhido no "Qual é o seu perfil?" (quando não veio no link).
+  const [chosenApp, setChosenApp] = useState<AppId | undefined>(signupApp);
+  const activeApp = signupApp ?? chosenApp;
+  const choiceKey = (app?: AppId, role?: string) => `${app ?? ""}-${role ?? ""}`;
+  const [selectedChoice, setSelectedChoice] = useState<string>("");
   const [isMobile, setIsMobile] = useState(false);
 
   // Detecta se é mobile
@@ -62,7 +79,10 @@ export default function AuthTabs() {
 
   // Handler para confirmar seleção no wizard
   const handleConfirmRole = () => {
-    if (selectedRole) {
+    const choice = SIGNUP_CHOICES.find((c) => choiceKey(c.app, c.role) === selectedChoice);
+    if (choice) {
+      setSelectedRole(choice.role);
+      setChosenApp(choice.app);
       setIsRoleLocked(true);
       setShowWizard(false);
       setActiveView("register");
@@ -331,14 +351,15 @@ export default function AuthTabs() {
         <>
           <div className="auth-tabs">
             <div className="auth-tab active" style={{ cursor: "default", flex: 1 }}>
-              CRIAR CONTA
+              {activeApp ? `CRIAR CONTA · ${APPS[activeApp].name.toUpperCase()}` : "CRIAR CONTA"}
             </div>
           </div>
           <RegisterForm
             onSuccess={() => setActiveView("login")}
             preselectedRole={selectedRole || preselectedRole}
             lockRole={isRoleLocked}
-            onChangeRole={() => {
+            app={activeApp}
+            onChangeRole={signupApp ? undefined : () => {
               setSelectedRole("");
               setIsRoleLocked(false);
               setShowWizard(true);
@@ -377,22 +398,29 @@ export default function AuthTabs() {
             <div style={modalStyles.body}>
               <p style={modalStyles.question}>Selecione a opção que melhor descreve você:</p>
               <div style={modalStyles.optionsList}>
-                {USER_TYPE_OPTIONS.map((option) => (
-                  <button
-                    key={option.value}
-                    style={{
-                      ...modalStyles.optionButton,
-                      ...(selectedRole === option.value ? modalStyles.optionButtonSelected : {}),
-                    }}
-                    onClick={() => setSelectedRole(option.value)}
-                  >
-                    <div style={modalStyles.optionIcon}>{option.icon}</div>
-                    <div style={modalStyles.optionContent}>
-                      <div style={modalStyles.optionLabel}>{option.label}</div>
-                      <div style={modalStyles.optionDescription}>{option.description}</div>
-                    </div>
-                  </button>
-                ))}
+                {SIGNUP_CHOICES.map((c) => {
+                  const key = choiceKey(c.app, c.role);
+                  const copy = ROLE_IN_APP[c.app][c.role]!;
+                  return (
+                    <button
+                      key={key}
+                      data-testid={`choice-${key}`}
+                      style={{
+                        ...modalStyles.optionButton,
+                        ...(selectedChoice === key ? modalStyles.optionButtonSelected : {}),
+                      }}
+                      onClick={() => setSelectedChoice(key)}
+                    >
+                      <div style={modalStyles.optionIcon}>{c.icon}</div>
+                      <div style={modalStyles.optionContent}>
+                        <div style={modalStyles.optionLabel}>{copy.title}</div>
+                        <div style={modalStyles.optionDescription}>
+                          App {APPS[c.app].name} · {copy.text}
+                        </div>
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
               <p style={{ ...modalStyles.question, fontSize: 13, marginTop: 12 }} data-testid="invite-only-notice">
                 {INVITE_ONLY_NOTICE}
@@ -400,15 +428,15 @@ export default function AuthTabs() {
               <button
                 style={{
                   ...modalStyles.continueButton,
-                  ...(selectedRole ? {} : modalStyles.continueButtonDisabled),
+                  ...(selectedChoice ? {} : modalStyles.continueButtonDisabled),
                 }}
                 onClick={handleConfirmRole}
-                disabled={!selectedRole}
+                disabled={!selectedChoice}
                 onMouseEnter={(e) => {
-                  if (selectedRole) e.currentTarget.style.backgroundColor = "#2563eb";
+                  if (selectedChoice) e.currentTarget.style.backgroundColor = "#2563eb";
                 }}
                 onMouseLeave={(e) => {
-                  if (selectedRole) e.currentTarget.style.backgroundColor = "#3b82f6";
+                  if (selectedChoice) e.currentTarget.style.backgroundColor = "#3b82f6";
                 }}
               >
                 Continuar

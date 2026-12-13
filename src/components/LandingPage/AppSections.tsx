@@ -135,7 +135,7 @@ const rideFeatures: Feature[] = [
   {
     icon: UserCog,
     title: "Para gerentes",
-    description: "Gerentes também usam o app no dia a dia, junto com os motoristas e motoboys.",
+    description: "Gerentes montam seu grupo de motoristas e motoboys e ganham parte do lucro das corridas.",
   },
 ];
 
@@ -244,7 +244,7 @@ export function FoodSection() {
     <AppSection
       id="zapi10-food"
       variant="food"
-      eyebrow="Comida e delivery · Já no Android"
+      eyebrow="Comida e delivery"
       icon={motoIcon}
       iconAlt="Ícone do app Zapi10 Food: moto dentro de um balão"
       brand={<FoodBrandName onDark />}
@@ -257,8 +257,8 @@ export function FoodSection() {
       lead={
         <>
           O <FoodBrandName onDark inline /> é o app de comida: você pede em restaurantes,
-          lanchonetes, farmácias e mercados e escolhe receber por motoboy ou retirar no balcão. Já está no
-          Google Play e chega em breve à App Store.
+          lanchonetes, farmácias e mercados e escolhe receber por motoboy ou retirar no balcão. Já está
+          disponível na App Store e no Google Play.
         </>
       }
       image={deliveryImage}
@@ -266,8 +266,7 @@ export function FoodSection() {
       features={foodFeatures}
       audience={["Clientes", "Restaurantes", "Lanchonetes", "Farmácias", "Mercados", "Garçons"]}
       stores={<StoreButtons
-              available={false}
-              androidAvailable
+              available
               playStoreUrl={FOOD_PLAY_STORE_URL}
               appStoreUrl={FOOD_APP_STORE_URL}
               appName="Zapi10 Food"

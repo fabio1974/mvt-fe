@@ -1,5 +1,49 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, type CSSProperties } from "react";
 import BrandMark from "../Brand/BrandMark";
+import { buildSupportWhatsappUrl } from "../../config/support";
+import { signupPath } from "../../config/apps";
+
+type FooterLink = { label: string; href: string; external?: boolean };
+
+/** Só links que levam a algum lugar (antes eram 18 links "#" sem destino). */
+const FOOTER_COLUMNS: { title: string; links: FooterLink[] }[] = [
+  {
+    title: "Apps",
+    links: [
+      { label: "Zapi10 · Corridas e entregas", href: "/#zapi10-corridas" },
+      { label: "Zapi10 Food · Comida e delivery", href: "/#zapi10-food" },
+      { label: "Promoções", href: "/promocoes" },
+    ],
+  },
+  {
+    title: "Cadastro",
+    links: [
+      { label: "Criar conta", href: "/#cadastro" },
+      { label: "Seja motorista ou entregador", href: signupPath("zapi10", "COURIER") },
+      { label: "Para estabelecimentos", href: "/apresentacao-restaurantes.html", external: true },
+      { label: "Seja um gerente", href: "/apresentacao-gerentes.html", external: true },
+    ],
+  },
+  {
+    title: "Suporte",
+    links: [
+      {
+        label: "Fale conosco no WhatsApp",
+        href: buildSupportWhatsappUrl("Olá! Tenho uma dúvida sobre o Zapi10."),
+        external: true,
+      },
+      { label: "Entrar", href: "/login" },
+      { label: "Política de Privacidade", href: "/privacy-policy.html", external: true },
+    ],
+  },
+];
+
+const linkStyle: CSSProperties = {
+  color: "#cbd5e1",
+  textDecoration: "none",
+  fontSize: "0.95rem",
+  transition: "color 0.2s ease",
+};
 
 export default function LandingFooter() {
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
@@ -63,169 +107,46 @@ export default function LandingFooter() {
             </p>
           </div>
 
-          {/* Coluna Produto */}
-          <div>
-            <h4
-              style={{
-                fontSize: "1.1rem",
-                fontWeight: 600,
-                color: "#f1f5f9",
-                marginBottom: "1.25rem",
-                marginTop: 0,
-              }}
-            >
-              Produto
-            </h4>
-            <ul
-              style={{
-                listStyle: "none",
-                padding: 0,
-                margin: 0,
-                display: "flex",
-                flexDirection: "column",
-                gap: "0.75rem",
-              }}
-            >
-              <li>
-                <a
-                  href="/promocoes"
-                  style={{
-                    color: "#cbd5e1",
-                    textDecoration: "none",
-                    fontSize: "0.95rem",
-                    fontWeight: 600,
-                    transition: "color 0.2s ease",
-                  }}
-                  onMouseEnter={(e) => (e.currentTarget.style.color = "#60a5fa")}
-                  onMouseLeave={(e) => (e.currentTarget.style.color = "#cbd5e1")}
-                >
-                  Promoções
-                </a>
-              </li>
-              {["Recursos", "Preços", "Casos de Uso", "Integrações"].map(
-                (item) => (
-                  <li key={item}>
+          {FOOTER_COLUMNS.map((col) => (
+            <div key={col.title}>
+              <h4
+                style={{
+                  fontSize: "1.1rem",
+                  fontWeight: 600,
+                  color: "#f1f5f9",
+                  marginBottom: "1.25rem",
+                  marginTop: 0,
+                }}
+              >
+                {col.title}
+              </h4>
+              <ul
+                style={{
+                  listStyle: "none",
+                  padding: 0,
+                  margin: 0,
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "0.75rem",
+                }}
+              >
+                {col.links.map((l) => (
+                  <li key={l.label}>
                     <a
-                      href="#"
-                      style={{
-                        color: "#cbd5e1",
-                        textDecoration: "none",
-                        fontSize: "0.95rem",
-                        transition: "color 0.2s ease",
-                      }}
-                      onMouseEnter={(e) =>
-                        (e.currentTarget.style.color = "#60a5fa")
-                      }
-                      onMouseLeave={(e) =>
-                        (e.currentTarget.style.color = "#cbd5e1")
-                      }
+                      href={l.href}
+                      target={l.external ? "_blank" : undefined}
+                      rel={l.external ? "noopener noreferrer" : undefined}
+                      style={linkStyle}
+                      onMouseEnter={(e) => (e.currentTarget.style.color = "#60a5fa")}
+                      onMouseLeave={(e) => (e.currentTarget.style.color = "#cbd5e1")}
                     >
-                      {item}
+                      {l.label}
                     </a>
                   </li>
-                )
-              )}
-            </ul>
-          </div>
-
-          {/* Coluna Empresa */}
-          <div>
-            <h4
-              style={{
-                fontSize: "1.1rem",
-                fontWeight: 600,
-                color: "#f1f5f9",
-                marginBottom: "1.25rem",
-                marginTop: 0,
-              }}
-            >
-              Empresa
-            </h4>
-            <ul
-              style={{
-                listStyle: "none",
-                padding: 0,
-                margin: 0,
-                display: "flex",
-                flexDirection: "column",
-                gap: "0.75rem",
-              }}
-            >
-              {["Sobre Nós", "Carreiras", "Blog", "Contato"].map((item) => (
-                <li key={item}>
-                  <a
-                    href="#"
-                    style={{
-                      color: "#cbd5e1",
-                      textDecoration: "none",
-                      fontSize: "0.95rem",
-                      transition: "color 0.2s ease",
-                    }}
-                    onMouseEnter={(e) =>
-                      (e.currentTarget.style.color = "#60a5fa")
-                    }
-                    onMouseLeave={(e) =>
-                      (e.currentTarget.style.color = "#cbd5e1")
-                    }
-                  >
-                    {item}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Coluna Suporte */}
-          <div>
-            <h4
-              style={{
-                fontSize: "1.1rem",
-                fontWeight: 600,
-                color: "#f1f5f9",
-                marginBottom: "1.25rem",
-                marginTop: 0,
-              }}
-            >
-              Suporte
-            </h4>
-            <ul
-              style={{
-                listStyle: "none",
-                padding: 0,
-                margin: 0,
-                display: "flex",
-                flexDirection: "column",
-                gap: "0.75rem",
-              }}
-            >
-              {[
-                "Central de Ajuda",
-                "Documentação",
-                "Tutoriais",
-                "Status do Sistema",
-              ].map((item) => (
-                <li key={item}>
-                  <a
-                    href="#"
-                    style={{
-                      color: "#cbd5e1",
-                      textDecoration: "none",
-                      fontSize: "0.95rem",
-                      transition: "color 0.2s ease",
-                    }}
-                    onMouseEnter={(e) =>
-                      (e.currentTarget.style.color = "#60a5fa")
-                    }
-                    onMouseLeave={(e) =>
-                      (e.currentTarget.style.color = "#cbd5e1")
-                    }
-                  >
-                    {item}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
 
         {/* Linha de Separação */}
@@ -256,7 +177,7 @@ export default function LandingFooter() {
               margin: 0,
             }}
           >
-            © 2025 Moveltrack Sistemas. Todos os direitos reservados.
+            © {new Date().getFullYear()} Moveltrack Sistemas. Todos os direitos reservados.
           </p>
 
           <div
@@ -266,28 +187,16 @@ export default function LandingFooter() {
               flexWrap: "wrap",
             }}
           >
-            {["Termos de Uso", "Política de Privacidade", "Cookies"].map(
-              (item) => (
-                <a
-                  key={item}
-                  href="#"
-                  style={{
-                    color: "#94a3b8",
-                    textDecoration: "none",
-                    fontSize: "0.9rem",
-                    transition: "color 0.2s ease",
-                  }}
-                  onMouseEnter={(e) =>
-                    (e.currentTarget.style.color = "#60a5fa")
-                  }
-                  onMouseLeave={(e) =>
-                    (e.currentTarget.style.color = "#94a3b8")
-                  }
-                >
-                  {item}
-                </a>
-              )
-            )}
+            <a
+              href="/privacy-policy.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: "#94a3b8", textDecoration: "none", fontSize: "0.9rem" }}
+              onMouseEnter={(e) => (e.currentTarget.style.color = "#60a5fa")}
+              onMouseLeave={(e) => (e.currentTarget.style.color = "#94a3b8")}
+            >
+              Política de Privacidade
+            </a>
           </div>
         </div>
       </div>

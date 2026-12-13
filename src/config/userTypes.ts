@@ -27,9 +27,6 @@ export const USER_TYPE_OPTIONS: UserTypeOption[] = [
 /** Aviso mostrado no cadastro: os outros perfis entram por convite. */
 export const INVITE_ONLY_NOTICE = "Gerente, loja ou garçom? Essas contas entram por convite.";
 
-/** Aviso do tipo de serviço no cadastro público: passageiro só com convite de gerente. */
-export const PASSENGER_INVITE_NOTICE = "Para levar passageiros, peça o convite a um gerente";
-
 /** Papéis aceitos no cadastro público (o resto — ADMIN, ORGANIZER, CLIENT, WAITER — é recusado pelo BE). */
 export const PUBLIC_SIGNUP_ROLE_VALUES = USER_TYPE_OPTIONS.map((o) => o.value);
 

@@ -1,4 +1,5 @@
 import { useForm } from "react-hook-form";
+import { isAppOnlyRole } from "../AppHandoff/appOnlyRole";
 import { useNavigate } from "react-router-dom";
 import { api } from "../../services/api";
 import { useState } from "react";
@@ -87,7 +88,10 @@ export default function LoginForm() {
         }
         setTimeout(() => {
           const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-          if (isMobile) {
+          // Cliente e motorista: a tela "Continue no app" (em "/") leva ao app certo
+          // (Zapi10 ou Food) com os botões das lojas — sem tentar abrir um app que
+          // pode não estar instalado.
+          if (isMobile && !isAppOnlyRole(response.data.user?.role)) {
             const isAndroid = /Android/i.test(navigator.userAgent);
             if (isAndroid) {
               window.location.href = "intent://#Intent;scheme=com.mvt.mobile.zapi10;package=com.mvt.mobile.zapi10;end";

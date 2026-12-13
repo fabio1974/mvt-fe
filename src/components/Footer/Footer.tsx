@@ -28,12 +28,10 @@ export default function Footer({
             v{VERSION}
           </span>
           {' • '}
-          © 2025 Moveltrack Sistemas. Todos os direitos reservados.
+          © {new Date().getFullYear()} Moveltrack Sistemas. Todos os direitos reservados.
         </p>
         <div className="compact-links">
-          <a href="#">TERMOS</a>
-          <a href="#">PRIVACIDADE</a>
-          <a href="#">COOKIES</a>
+          <a href="/privacy-policy.html" target="_blank" rel="noopener noreferrer">PRIVACIDADE</a>
         </div>
       </div>
     </footer>

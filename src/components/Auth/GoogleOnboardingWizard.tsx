@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { api } from "../../services/api";
 import BrandName from "../Brand/BrandName";
 import { persistAuthSession, type AuthUser } from "../../utils/auth";
-import { USER_TYPE_OPTIONS, INVITE_ONLY_NOTICE, PASSENGER_INVITE_NOTICE } from "../../config/userTypes";
+import { USER_TYPE_OPTIONS, INVITE_ONLY_NOTICE } from "../../config/userTypes";
 import { maskCPF, maskPhone, validateCPF } from "../../utils/masks";
 
 /**
@@ -307,7 +307,6 @@ export default function GoogleOnboardingWizard({ idToken, name, initialRole, onC
                 </button>
               ))}
             </div>
-            <p style={styles.subtitle} data-testid="passenger-invite-notice">{PASSENGER_INVITE_NOTICE}</p>
           </>
         )}
 

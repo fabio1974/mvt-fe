@@ -6,10 +6,13 @@ import { useState, useEffect } from "react";
 import {
   FormField,
   FormInput,
-  FormSelect,
   FormButton,
   FormPasswordInput,
 } from "../Common/FormComponents";
+import { validateCPF } from "../../utils/masks";
+import AppDownloadCard from "../AppHandoff/AppDownloadCard";
+import "../LandingPage/AppsLanding.css";
+import { APPS, ROLE_LABEL, rememberSignupApp, type AppId, type PublicRole } from "../../config/apps";
 
 interface RegisterFormData {
   name: string;
@@ -25,9 +28,11 @@ interface RegisterFormProps {
   preselectedRole?: string;
   lockRole?: boolean;
   onChangeRole?: () => void;
+  /** App para o qual a pessoa está se cadastrando (link da landing). */
+  app?: AppId;
 }
 
-export default function RegisterForm({ onSuccess, preselectedRole: rawPreselectedRole }: RegisterFormProps) {
+export default function RegisterForm({ preselectedRole: rawPreselectedRole, onChangeRole, app }: RegisterFormProps) {
   // Gerente (ORGANIZER) não se cadastra sozinho — só por convite do admin.
   const preselectedRole = sanitizePublicRole(rawPreselectedRole);
   const {
@@ -44,6 +49,7 @@ export default function RegisterForm({ onSuccess, preselectedRole: rawPreselecte
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [isEmailAlreadyRegistered, setIsEmailAlreadyRegistered] = useState(false);
+  const [registeredEmail, setRegisteredEmail] = useState("");
   const navigate = useNavigate();
 
   // Atualiza o role quando preselectedRole muda
@@ -54,6 +60,7 @@ export default function RegisterForm({ onSuccess, preselectedRole: rawPreselecte
   }, [preselectedRole, setValue]);
 
   const password = watch("password");
+  const role = watch("role");
 
   // Apenas CPF é aceito — Pessoa Jurídica não é suportada
   // (Pagar.me exige KYC corporativo completo que não capturamos).
@@ -80,14 +87,11 @@ export default function RegisterForm({ onSuccess, preselectedRole: rawPreselecte
         password: data.password,
         role: data.role || "COURIER",
       });
-      setSuccess("Cadastro realizado com sucesso! Enviamos um email de confirmação para " + data.username + ". Por favor, verifique sua caixa de entrada e clique no link para ativar sua conta.");
-
-      // Redirecionar para aba de login após 5 segundos (tempo para ler a mensagem)
-      setTimeout(() => {
-        if (onSuccess) {
-          onSuccess();
-        }
-      }, 5000);
+      // O app do cadastro fica guardado: a confirmação do e-mail e a tela "Continue no
+      // app" mostram primeiro o app certo. Motorista/entregador é sempre Zapi10.
+      rememberSignupApp(data.role === "COURIER" ? "zapi10" : app ?? "zapi10");
+      setRegisteredEmail(data.username);
+      setSuccess("ok");
     } catch (err) {
       // Extrair mensagens de erro do backend
       let errorMessage = "";
@@ -145,11 +149,32 @@ export default function RegisterForm({ onSuccess, preselectedRole: rawPreselecte
     }
   };
 
-  // Cadastro público: só Cliente e Motorista/Entregador (loja, garçom e gerente entram por convite).
-  const roleOptions = [
-    { value: "CUSTOMER", label: "Cliente" },
-    { value: "COURIER", label: "Motorista / Entregador" },
-  ];
+  // Cadastro concluído: passo a passo claro até o app (a web não é usada por cliente/motorista).
+  if (success) {
+    const targetApp: AppId = role === "COURIER" ? "zapi10" : app ?? "zapi10";
+    return (
+      <div data-testid="signup-next-steps" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+        <div
+          style={{
+            color: "#065f46",
+            background: "#ecfdf5",
+            border: "1px solid #a7f3d0",
+            borderRadius: 10,
+            padding: 14,
+            fontSize: "0.95rem",
+          }}
+        >
+          <strong>Conta criada!</strong> Enviamos um link de confirmação para <strong>{registeredEmail}</strong>.
+        </div>
+        <ol style={{ margin: 0, paddingLeft: 20, color: "#374151", lineHeight: 1.7, fontSize: "0.95rem", textAlign: "left" }}>
+          <li>Abra o e-mail e toque no link para confirmar sua conta (veja também o spam).</li>
+          <li>Baixe o app {APPS[targetApp].name} no seu celular.</li>
+          <li>Entre no app com o mesmo e-mail e senha.</li>
+        </ol>
+        <AppDownloadCard app={targetApp} role={(role as PublicRole) || "CUSTOMER"} light highlight />
+      </div>
+    );
+  }
 
   return (
     <form
@@ -177,7 +202,10 @@ export default function RegisterForm({ onSuccess, preselectedRole: rawPreselecte
                 hasTwoWords: (value) => {
                   const words = value.trim().split(/\s+/).filter(word => word.length > 0);
                   return words.length >= 2 || "Informe nome e sobrenome";
-                }
+                },
+                // Mesmo limite do app (Pagar.me): menos de 30 caracteres.
+                maxLength: (value) =>
+                  value.trim().length < 30 || "Use menos de 30 caracteres (abrevie os sobrenomes do meio)",
               }
             })}
           />
@@ -194,6 +222,7 @@ export default function RegisterForm({ onSuccess, preselectedRole: rawPreselecte
                 value: /^\d{3}\.\d{3}\.\d{3}-\d{2}$/,
                 message: "CPF inválido",
               },
+              validate: (value) => validateCPF(value) || "CPF inválido",
               onChange: (e) => {
                 e.target.value = formatCPF(e.target.value);
               },
@@ -206,7 +235,7 @@ export default function RegisterForm({ onSuccess, preselectedRole: rawPreselecte
       <FormField label="E-mail" required error={errors.username?.message}>
         <FormInput
           type="email"
-          placeholder="admin@test.com"
+          placeholder="seu@email.com"
           {...register("username", {
             required: "E-mail é obrigatório",
             pattern: {
@@ -228,13 +257,12 @@ export default function RegisterForm({ onSuccess, preselectedRole: rawPreselecte
                 value: 6,
                 message: "Senha deve ter no mínimo 6 caracteres",
               },
+              // Mesmas regras do app (mvt-mobile/src/utils/passwordValidation.ts).
               validate: {
-                hasLetter: (value) => 
-                  /[a-zA-Z]/.test(value) || "Senha deve conter pelo menos uma letra",
-                hasNumber: (value) => 
-                  /[0-9]/.test(value) || "Senha deve conter pelo menos um número",
-                hasSpecialChar: (value) => 
-                  /[@#$%!&*]/.test(value) || "Senha deve conter um caractere especial (@#$%!&*)",
+                hasNumber: (value) =>
+                  /\d/.test(value) || "Senha deve conter pelo menos um número",
+                hasSpecialChar: (value) =>
+                  /[!@#$%^&*(),.?":{}|<>]/.test(value) || "Senha deve conter um caractere especial (!@#$%&*...)",
               }
             })}
           />
@@ -256,16 +284,38 @@ export default function RegisterForm({ onSuccess, preselectedRole: rawPreselecte
         </FormField>
       </div>
 
-      {/* Quarta linha - Tipo de usuário */}
-      <FormField label="Tipo de Usuário" required error={errors.role?.message}>
-        <FormSelect
-          options={roleOptions}
-          placeholder="Selecione o tipo de usuário"
-          {...register("role", {
-            required: "Tipo de usuário é obrigatório",
-          })}
-        />
-      </FormField>
+      {/* Perfil escolhido (na landing ou no passo anterior) — sem lista para não confundir. */}
+      <input type="hidden" {...register("role", { required: true })} />
+      <div
+        data-testid="signup-profile"
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: 12,
+          padding: "10px 14px",
+          borderRadius: 10,
+          background: "#eff6ff",
+          border: "1px solid #bfdbfe",
+          fontSize: "0.92rem",
+          color: "#1e3a8a",
+        }}
+      >
+        <span>
+          Cadastro como <strong>{ROLE_LABEL[(role as PublicRole) || "CUSTOMER"] ?? "Cliente"}</strong>
+          {" · app "}
+          <strong>{APPS[role === "COURIER" ? "zapi10" : app ?? "zapi10"].name}</strong>
+        </span>
+        {onChangeRole && (
+          <button
+            type="button"
+            onClick={onChangeRole}
+            style={{ background: "none", border: "none", color: "#2563eb", textDecoration: "underline", cursor: "pointer", padding: 0, fontSize: "0.88rem" }}
+          >
+            Trocar
+          </button>
+        )}
+      </div>
 
       <div style={{ marginTop: 8 }}>
         <FormButton
@@ -331,21 +381,6 @@ export default function RegisterForm({ onSuccess, preselectedRole: rawPreselecte
               </button>
             </div>
           )}
-        </div>
-      )}
-      {success && (
-        <div
-          style={{
-            color: "#10b981",
-            textAlign: "center",
-            fontSize: "0.9rem",
-            padding: 12,
-            background: "#f0fdf4",
-            borderRadius: 8,
-            border: "1px solid #bbf7d0",
-          }}
-        >
-          {success}
         </div>
       )}
     </form>

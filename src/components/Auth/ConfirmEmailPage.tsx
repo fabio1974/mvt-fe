@@ -3,6 +3,9 @@ import { useSearchParams, useNavigate } from "react-router-dom";
 import { api } from "../../services/api";
 import { FiCheckCircle, FiXCircle, FiLoader } from "react-icons/fi";
 import "./LoginRegisterPage.css";
+import AppDownloadCard from "../AppHandoff/AppDownloadCard";
+import "../LandingPage/AppsLanding.css";
+import { getSignupApp } from "../../config/apps";
 
 /**
  * Página de Confirmação de Email
@@ -40,7 +43,7 @@ export default function ConfirmEmailPage() {
       try {
         await api.get(`/auth/confirm?token=${token}`);
         setStatus("success");
-        setMessage("Seu email foi confirmado com sucesso! Agora você pode fazer login.");
+        setMessage("Seu e-mail foi confirmado! Agora é só entrar no app com seu e-mail e senha.");
       } catch (err) {
         setStatus("error");
         
@@ -77,7 +80,9 @@ export default function ConfirmEmailPage() {
 
   // Auto-redirect para o app no mobile após sucesso
   useEffect(() => {
-    if (status !== "success" || !isMobileDevice()) return;
+    // Cadastro feito para o Food (neste navegador): não abre o app Zapi10 — os cartões
+    // abaixo levam ao app certo.
+    if (status !== "success" || !isMobileDevice() || getSignupApp() === "food") return;
     setCountdown(3);
     const interval = setInterval(() => {
       setCountdown((prev) => {
@@ -214,6 +219,9 @@ export default function ConfirmEmailPage() {
               </button>
             ) : (
               <>
+                {/* Confirmado: o caminho é o app (cartões abaixo). O botão fica só no erro e,
+                    no celular, para abrir o app Zapi10 já instalado. */}
+                {(status !== "success" || (isMobileDevice() && getSignupApp() !== "food")) && (
                 <button
                   style={buttonStyle}
                   onClick={handleGoToLogin}
@@ -230,6 +238,16 @@ export default function ConfirmEmailPage() {
                     ? isMobileDevice() ? "Abrir App" : "Ir para Login"
                     : "Voltar para Login"}
                 </button>
+                )}
+                {status === "success" && (
+                  <div style={{ marginTop: 24, display: "grid", gap: 16, textAlign: "left" }}>
+                    {(getSignupApp() === "food" ? (["food", "zapi10"] as const) : (["zapi10", "food"] as const)).map(
+                      (app, i) => (
+                        <AppDownloadCard key={app} app={app} light highlight={i === 0 && !!getSignupApp()} />
+                      )
+                    )}
+                  </div>
+                )}
                 {status === "error" && (
                   <div style={{ marginTop: "24px", display: "flex", flexDirection: "column", gap: "12px", alignItems: "center" }}>
                     <button

@@ -2,6 +2,8 @@ import { describe, it, expect, beforeEach, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { BrowserRouter } from "react-router-dom";
 import RegisterForm from "../components/Auth/RegisterForm";
+import { PUBLIC_SIGNUP_ROLE_VALUES, sanitizePublicRole } from "../config/userTypes";
+import { APPS, signupPath } from "../config/apps";
 
 // Mock do módulo api
 vi.mock("../services/api", () => ({
@@ -42,57 +44,34 @@ describe("Role Consistency - RegisterForm", () => {
     vi.clearAllMocks();
   });
 
-  it("o select de role NAO contem ORGANIZER (gerente so por convite do admin)", () => {
-    render(
-      <BrowserRouter>
-        <RegisterForm />
-      </BrowserRouter>
-    );
-
-    const roleSelect = screen.getByRole("combobox");
-    const options = Array.from(
-      roleSelect.querySelectorAll("option")
-    ) as HTMLOptionElement[];
-    const optionValues = options.map((o) => o.value).filter((v) => v !== "");
-
-    expect(optionValues).not.toContain("ORGANIZER");
-    // todo papel oferecido existe no backend
-    optionValues.forEach((v) => expect(BACKEND_VALID_ROLES).toContain(v));
+  it("o cadastro público só oferece CUSTOMER e COURIER (gerente, loja e garçom só por convite)", () => {
+    expect(PUBLIC_SIGNUP_ROLE_VALUES).toEqual(["CUSTOMER", "COURIER"]);
+    PUBLIC_SIGNUP_ROLE_VALUES.forEach((v) => expect(BACKEND_VALID_ROLES).toContain(v));
   });
 
-  it("o select de role NAO contem MANAGER", () => {
-    render(
-      <BrowserRouter>
-        <RegisterForm />
-      </BrowserRouter>
-    );
-
-    const roleSelect = screen.getByRole("combobox");
-    const options = Array.from(
-      roleSelect.querySelectorAll("option")
-    ) as HTMLOptionElement[];
-    const optionValues = options.map((o) => o.value);
-
-    expect(optionValues).not.toContain("MANAGER");
+  it("papel de convite ou inexistente vindo do link é descartado", () => {
+    expect(sanitizePublicRole("ORGANIZER")).toBeUndefined();
+    expect(sanitizePublicRole("MANAGER")).toBeUndefined();
+    expect(sanitizePublicRole("CLIENT")).toBeUndefined();
+    expect(sanitizePublicRole("WAITER")).toBeUndefined();
+    expect(sanitizePublicRole("courier")).toBe("COURIER");
   });
 
-  it("todos os roles do select sao validos no backend", () => {
+  it("os links de cadastro da landing só usam papéis públicos, e o Food só cliente", () => {
+    Object.values(APPS).forEach((app) =>
+      app.roles.forEach((r) => expect(PUBLIC_SIGNUP_ROLE_VALUES).toContain(r))
+    );
+    expect(APPS.food.roles).toEqual(["CUSTOMER"]);
+    expect(signupPath("food", "CUSTOMER")).toBe("/login?tab=register&app=food&role=CUSTOMER&lockRole=true");
+  });
+
+  it("o formulário não tem mais lista de perfis (o perfil vem da landing ou do passo anterior)", () => {
     render(
       <BrowserRouter>
-        <RegisterForm />
+        <RegisterForm preselectedRole="COURIER" />
       </BrowserRouter>
     );
-
-    const roleSelect = screen.getByRole("combobox");
-    const options = Array.from(
-      roleSelect.querySelectorAll("option")
-    ) as HTMLOptionElement[];
-    const optionValues = options
-      .map((o) => o.value)
-      .filter((v) => v !== "");
-
-    for (const role of optionValues) {
-      expect(BACKEND_VALID_ROLES).toContain(role);
-    }
+    expect(screen.queryByRole("combobox")).not.toBeInTheDocument();
+    expect(screen.getByTestId("signup-profile")).toHaveTextContent(/Motorista/);
   });
 });

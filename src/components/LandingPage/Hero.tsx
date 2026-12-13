@@ -1,4 +1,4 @@
-import { ArrowDown, Car, UtensilsCrossed } from "lucide-react";
+import { ArrowDown, Car, UserPlus, UtensilsCrossed } from "lucide-react";
 import BrandName from "../Brand/BrandName";
 import FoodBrandName from "../Brand/FoodBrandName";
 import StoreButtons from "./StoreButtons";
@@ -54,13 +54,15 @@ const Hero = () => {
               Corrida de passageiro de carro ou de moto e entrega de objetos e encomendas.
             </p>
             <StoreButtons available appName="Zapi10" />
+            <button type="button" className="zl-cta-button" onClick={() => scrollTo("cadastro")} data-testid="hero-signup-zapi10">
+              <UserPlus size={18} /> Criar conta grátis
+            </button>
             <button type="button" className="zl-link-button" onClick={() => scrollTo("zapi10-corridas")}>
               Conhecer o <BrandName onDark /> <ArrowDown size={16} />
             </button>
           </article>
 
           <article className="zl-app-card zl-app-card-food">
-            <span className="zl-soon-ribbon">Já no Android</span>
             <div className="zl-app-card-head">
               <span className="zl-app-icon">
                 <img src={motoIcon} alt="Ícone do app Zapi10 Food" />
@@ -79,12 +81,14 @@ const Hero = () => {
               retirada no balcão.
             </p>
             <StoreButtons
-              available={false}
-              androidAvailable
+              available
               playStoreUrl={FOOD_PLAY_STORE_URL}
               appStoreUrl={FOOD_APP_STORE_URL}
               appName="Zapi10 Food"
             />
+            <button type="button" className="zl-cta-button zl-cta-button-food" onClick={() => scrollTo("cadastro")} data-testid="hero-signup-food">
+              <UserPlus size={18} /> Criar conta grátis
+            </button>
             <button type="button" className="zl-link-button" onClick={() => scrollTo("zapi10-food")}>
               Conhecer o <FoodBrandName onDark inline /> <ArrowDown size={16} />
             </button>
