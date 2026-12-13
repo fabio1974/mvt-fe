@@ -15,8 +15,8 @@ interface FoodBrandNameProps {
 }
 
 /**
- * Marca do app Zapi10 Food: "Zapi10" com o "i" laranja (#FB7600) e a palavra
- * "Food" em laranja. Espelha zapi10-food/src/components/brand/BrandName.tsx.
+ * Marca do app Zapi10 Food: "Zapi10" com o "i" e a palavra "Food" no laranja
+ * queimado (#E8510A). Espelha zapi10-food/src/components/brand/BrandName.tsx.
  */
 export default function FoodBrandName({ onDark = false, inline = false, className, style }: FoodBrandNameProps) {
   if (inline) {

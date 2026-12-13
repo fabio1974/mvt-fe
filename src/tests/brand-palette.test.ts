@@ -24,12 +24,18 @@ describe("lock da paleta de marca", () => {
       cyan: "#22d3ee",
       orange: "#f59e0b",
       orangeMark: "#fb7600",
+      foodMark: "#e8510a",
       muted: "#cbd5e1",
     });
   });
 
   it('BrandName usa o laranja do "i" do logo', () => {
     expect(lower(brandNameCss)).toContain(BRAND.orangeMark);
+  });
+
+  it('marca Food usa o laranja queimado no "i" e no "Food"', () => {
+    expect(lower(brandNameCss)).toContain(`.zapi-brand-food .zapi-brand-i`);
+    expect(lower(brandNameCss)).toContain(BRAND.foodMark);
   });
 
   it("Promotions.css declara os tokens da paleta (sem drift)", () => {

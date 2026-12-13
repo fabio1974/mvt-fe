@@ -38,7 +38,7 @@
   letter-spacing: 0.06em;
   line-height: 1;
   margin-top: 0.02em;
-  color: #fb7600;
+  color: #e8510a; /* laranja queimado do Food (mesmo do ícone do app) */
 }
 /* Variante em texto corrido: "Food" na mesma linha, também laranja. */
 .zapi-brand-food-inline {
@@ -46,5 +46,14 @@
 }
 .zapi-brand-food-inline .zapi-brand-food-word {
   font-weight: 800;
-  color: #fb7600;
+  color: #e8510a;
+}
+
+/* No Food o "i" também é o laranja queimado (o Zapi10 sozinho segue #fb7600). */
+.zapi-brand-food .zapi-brand-i,
+.zapi-brand-food-inline .zapi-brand-i,
+.zapi-brand-food .zapi-brand-ondark .zapi-brand-i,
+.zapi-brand-food-inline .zapi-brand-ondark .zapi-brand-i {
+  -webkit-text-fill-color: #e8510a;
+  color: #e8510a;
 }

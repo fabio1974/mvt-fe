@@ -20,6 +20,8 @@ export const BRAND = {
   orange: "#f59e0b",
   /** laranja do "i" do logo/wordmark (usado no BrandName) */
   orangeMark: "#fb7600",
+  /** laranja queimado da marca Zapi10 Food ("i" e "Food"; mesmo do ícone do app) */
+  foodMark: "#e8510a",
   /** texto suave sobre fundo escuro */
   muted: "#cbd5e1",
 } as const;
