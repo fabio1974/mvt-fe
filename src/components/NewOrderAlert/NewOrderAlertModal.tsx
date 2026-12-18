@@ -30,11 +30,15 @@ const NewOrderAlertModal: React.FC = () => {
 
   const order = pendingModal;
   const isTable = order.orderType === "TABLE";
+  const isPickup = order.orderType === "PICKUP";
+  const locationTitle = isTable ? "Mesa" : isPickup ? "Retirada" : "Entrega";
   const locationLabel = isTable
     ? order.tableNumber != null
       ? `Mesa #${order.tableNumber}`
       : "Mesa (sem número)"
-    : order.deliveryAddress ?? "Endereço não informado";
+    : isPickup
+      ? "Cliente retira no balcão"
+      : order.deliveryAddress ?? "Endereço não informado";
 
   const handleAccept = async () => {
     if (accepting) return;
@@ -78,7 +82,7 @@ const NewOrderAlertModal: React.FC = () => {
             </div>
           )}
           <div className="new-order-alert-row">
-            <span className="new-order-alert-label">{isTable ? "Mesa" : "Entrega"}</span>
+            <span className="new-order-alert-label">{locationTitle}</span>
             <span className="new-order-alert-value">{locationLabel}</span>
           </div>
           {order.items.length > 0 && (

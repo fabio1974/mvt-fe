@@ -21,6 +21,7 @@ interface StoreInfo {
   coverUrl: string | null;
   todayHours?: string | null;
   isOpenNow?: boolean;
+  openingHours?: Record<string, string[]> | null;
   serviceType?: string | null;
   address?: string | null;
   avgPreparationMinutes?: number | null;
@@ -33,8 +34,8 @@ const serviceTypeLabel = (t?: string | null): string =>
   t === "DELIVERY" ? "🍽️ Restaurante" : t === "PASSENGER_TRANSPORT" ? "💊 Farmácia" : "🏪 Loja";
 
 interface MyStoreCardProps {
-  /** Quando definido, o badge segue este estado (compartilhado com o switch do
-   * breadcrumb) em vez do isOpenNow vindo da própria busca — sincroniza ao vivo. */
+  /** Estado do switch do breadcrumb. Quando muda, o card busca a loja de novo para
+   * mostrar o mesmo isOpenNow que o cliente vê (botão ligado E dentro do horário). */
   isOpenOverride?: boolean | null;
 }
 
@@ -60,7 +61,7 @@ const MyStoreCard: React.FC<MyStoreCardProps> = ({ isOpenOverride }) => {
         setLoading(false);
       }
     })();
-  }, [userId]);
+  }, [userId, isOpenOverride]);
 
   if (loading) {
     return (
@@ -99,7 +100,18 @@ const MyStoreCard: React.FC<MyStoreCardProps> = ({ isOpenOverride }) => {
     );
   }
 
-  const openNow = isOpenOverride ?? store.isOpenNow ?? store.isOpen;
+  // Mesmo status que o cliente vê na lista: com o botão ligado, a loja só aparece aberta dentro
+  // do horário cadastrado (backend calcula isOpenNow). Backend antigo sem isOpenNow: só o botão.
+  const manualOpen = isOpenOverride ?? store.isOpen;
+  const openNow = manualOpen && (store.isOpenNow ?? true);
+  const hasOpeningHours = !!store.openingHours && Object.keys(store.openingHours).length > 0;
+  const closedHint = manualOpen && !openNow
+    ? hasOpeningHours
+      ? store.todayHours
+        ? `Fora do horário: os clientes veem a loja fechada agora. Hoje: ${store.todayHours.replace(/-/g, " às ")}.`
+        : "Fora do horário: hoje a loja não abre, os clientes veem a loja fechada."
+      : "Sem horário cadastrado: os clientes veem a loja fechada até você cadastrar o horário de funcionamento em Minha Loja."
+    : null;
 
   return (
     <div
@@ -187,6 +199,11 @@ const MyStoreCard: React.FC<MyStoreCardProps> = ({ isOpenOverride }) => {
         {store.todayHours && (
           <p style={{ fontSize: "0.78rem", color: "var(--text-muted)", marginTop: 8, fontStyle: "italic" }}>
             {openNow ? "Aberto" : "Horário"} das {store.todayHours.replace(/-/g, " às ")}
+          </p>
+        )}
+        {closedHint && (
+          <p style={{ fontSize: "0.8rem", color: "#b45309", background: "#fef3c7", borderRadius: 8, padding: "6px 10px", marginTop: 8 }}>
+            ⚠️ {closedHint}
           </p>
         )}
       </div>
