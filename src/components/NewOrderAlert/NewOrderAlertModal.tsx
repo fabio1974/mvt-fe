@@ -47,6 +47,8 @@ const NewOrderAlertModal: React.FC = () => {
       await accept(order.id);
       showToast(`Pedido #${order.id} aceito`, "success");
       navigate(`/pedidos?orderId=${order.id}`);
+      // Se o pedido já estava aberto no painel, a URL não muda: avisa para recarregar os botões.
+      window.dispatchEvent(new CustomEvent("food-order-changed", { detail: { id: order.id } }));
     } catch (e: any) {
       const msg = e?.response?.data?.message || e?.message || "Falha ao aceitar pedido";
       showToast(msg, "error");

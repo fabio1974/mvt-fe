@@ -68,6 +68,21 @@ interface FoodOrder {
   cancelledAt: string | null;
   cancellationReason: string | null;
   items: OrderItem[];
+  /** Entrega pelo Zapi10 (nasce quando a loja marca Pronto). */
+  activeDelivery?: {
+    id: number;
+    status: string | null;
+    acceptedAt: string | null;
+    pickedUpAt: string | null;
+    inTransitAt: string | null;
+    completedAt: string | null;
+    cancelledAt: string | null;
+    courierName?: string | null;
+    courierPhone?: string | null;
+    vehicleModel?: string | null;
+    vehiclePlate?: string | null;
+    vehicleColor?: string | null;
+  } | null;
 }
 
 interface Props {
@@ -195,6 +210,26 @@ const FoodOrderEditPanel: React.FC<Props> = ({ orderId, viewMode, onBack }) => {
   };
 
   useEffect(() => { fetchOrder(); }, [orderId]);
+  // Aceito pelo popup "Pedido novo!" com este pedido já aberto: a URL não muda, então recarrega aqui.
+  useEffect(() => {
+    const onChanged = (e: Event) => {
+      const id = (e as CustomEvent<{ id: number | string }>).detail?.id;
+      if (id != null && String(id) === String(orderId)) fetchOrder();
+    };
+    window.addEventListener("food-order-changed", onChanged);
+    return () => window.removeEventListener("food-order-changed", onChanged);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [orderId]);
+
+  // Entrega em andamento (aguardando motoboy, a caminho, em rota): atualiza sozinho a cada 15 s
+  // para a loja ver quem aceitou e quando saiu, sem recarregar a página.
+  const deliveryLive = order?.orderType === "DELIVERY"
+    && (order.status === "READY" || order.status === "DELIVERING");
+  useEffect(() => {
+    if (!deliveryLive) return;
+    const t = setInterval(() => { fetchOrder(); }, 15000);
+    return () => clearInterval(t);
+  }, [deliveryLive, orderId]);
 
   const togglePackaged = async (itemId: number, packaged: boolean) => {
     setPackagingItemId(itemId);
@@ -566,6 +601,59 @@ const FoodOrderEditPanel: React.FC<Props> = ({ orderId, viewMode, onBack }) => {
             </div>
           )}
         </FormContainer>
+
+        {order.orderType === "DELIVERY" && (() => {
+          const d = order.activeDelivery;
+          const hhmm = (iso: string | null | undefined) =>
+            iso ? new Date(iso).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) : "";
+          const st = d?.status;
+          const headline = !d
+            ? (order.status === "CANCELLED" ? "Pedido cancelado"
+              : order.status === "COMPLETED" ? "Entregue"
+              : "O motoboy é chamado quando você marcar Pronto")
+            : st === "PENDING" || st === "WAITING_PAYMENT" ? "Procurando motoboy…"
+            : st === "ACCEPTED" ? "Motoboy a caminho da loja"
+            : st === "PICKED_UP" || st === "IN_TRANSIT" ? `Saiu para entrega${d.inTransitAt || d.pickedUpAt ? ` às ${hhmm(d.inTransitAt || d.pickedUpAt)}` : ""}`
+            : st === "COMPLETED" ? `Entregue${d.completedAt ? ` às ${hhmm(d.completedAt)}` : ""}`
+            : st === "CANCELLED" ? "Entrega cancelada"
+            : "—";
+          const vehicle = d && [d.vehicleModel, d.vehiclePlate, d.vehicleColor].filter(Boolean).join(" · ");
+          return (
+            <FormContainer title="🛵 Entrega">
+              <div className="fop-pay-card" data-testid="order-delivery-card">
+                <div className="fop-pay-grid">
+                  <div className="fop-pay-row"><span>Situação</span><strong style={{ fontSize: 15, textAlign: "right" }}>{headline}</strong></div>
+                  {d?.courierName && (
+                    <div className="fop-pay-row"><span>Motoboy</span><strong>{d.courierName}</strong></div>
+                  )}
+                  {d?.courierPhone && (
+                    <div className="fop-pay-row">
+                      <span>Telefone</span>
+                      <strong>
+                        {d.courierPhone}
+                        <a href={whatsappLink(d.courierPhone) || "#"} target="_blank" rel="noopener noreferrer" className="fop-whatsapp-link">
+                          WhatsApp ↗
+                        </a>
+                      </strong>
+                    </div>
+                  )}
+                  {vehicle && (
+                    <div className="fop-pay-row"><span>Veículo</span><strong>{vehicle}</strong></div>
+                  )}
+                  {d?.acceptedAt && (
+                    <div className="fop-pay-row"><span>Aceitou</span><strong>{hhmm(d.acceptedAt)}</strong></div>
+                  )}
+                  {(d?.pickedUpAt || d?.inTransitAt) && (
+                    <div className="fop-pay-row"><span>Coletou</span><strong>{hhmm(d.pickedUpAt || d.inTransitAt)}</strong></div>
+                  )}
+                  {d?.completedAt && (
+                    <div className="fop-pay-row"><span>Entregou</span><strong>{hhmm(d.completedAt)}</strong></div>
+                  )}
+                </div>
+              </div>
+            </FormContainer>
+          );
+        })()}
 
         {/* Itens — tabela direta sem card wrapper */}
         <div className="fop-items-table-wrapper">
