@@ -193,11 +193,21 @@ async function latestDeliveries(): Promise<StoreDelivery[]> {
  * Se a consulta falhar ou o campo não vier, devolve o `fallback`.
  */
 export async function getMinOrderDistanceMeters(fallback: number): Promise<number> {
+  return readActiveConfigNumber("minOrderDistanceMeters", fallback, (v) => v >= 0);
+}
+
+/** Máximo de paradas por entrega de loja (storeMaxStops; o servidor recusa acima disso). */
+export async function getStoreMaxStops(fallback: number): Promise<number> {
+  return readActiveConfigNumber("storeMaxStops", fallback, (v) => v >= 1);
+}
+
+/** Um número da configuração ativa; se a consulta falhar, o campo não vier ou for inválido, o `fallback`. */
+async function readActiveConfigNumber(field: string, fallback: number, valid: (v: number) => boolean): Promise<number> {
   try {
     const res = await api.get<unknown>("/api/site-configuration/active");
-    const raw = (res.data as { minOrderDistanceMeters?: unknown } | null)?.minOrderDistanceMeters;
+    const raw = (res.data as Record<string, unknown> | null)?.[field];
     const value = typeof raw === "number" ? raw : typeof raw === "string" && raw.trim() !== "" ? Number(raw) : NaN;
-    return Number.isFinite(value) && value >= 0 ? value : fallback;
+    return Number.isFinite(value) && valid(value) ? value : fallback;
   } catch {
     return fallback;
   }

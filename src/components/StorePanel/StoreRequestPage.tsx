@@ -9,6 +9,7 @@ import {
   buildStoreDeliveryPayload,
   createStoreDelivery,
   getMinOrderDistanceMeters,
+  getStoreMaxStops,
   getMyOpen,
   getStoreOrigin,
   getStoreRequestMemory,
@@ -90,6 +91,8 @@ const StoreRequestPage: React.FC = () => {
   const [detailsOpen, setDetailsOpen] = useState<Record<string, boolean>>(() => initialDraft?.detailsOpen ?? {});
   /** Os cartões acabaram de mudar de lugar para seguir a rota. */
   const [minDistance, setMinDistance] = useState(MIN_DISTANCE_FALLBACK_METERS);
+  /** Máximo de paradas por entrega (configuração do servidor; 5 se não vier). */
+  const [maxStops, setMaxStops] = useState(5);
   /** Paradas que a cotação do servidor recusou (por chave). */
   const [serverStopErrors, setServerStopErrors] = useState<Record<string, string>>({});
   const [reordered, setReordered] = useState(false);
@@ -116,6 +119,7 @@ const StoreRequestPage: React.FC = () => {
       .catch((err) => setOriginError(toStorePanelError(err).message));
     getStoreRequestMemory(clientId).then(setMemory);
     getMinOrderDistanceMeters(MIN_DISTANCE_FALLBACK_METERS).then(setMinDistance);
+    getStoreMaxStops(5).then(setMaxStops);
     // Loja bloqueada por falta de pagamento: avisa antes de preencher tudo.
     getMyOpen()
       .then((s) => {
@@ -604,7 +608,10 @@ const StoreRequestPage: React.FC = () => {
         <button
           type="button"
           className="sp-btn sp-btn-dashed"
+          disabled={stops.length >= maxStops}
+          aria-describedby={stops.length >= maxStops ? "sp-stops-limit" : undefined}
           onClick={() => {
+            if (stops.length >= maxStops) return;
             setAttention(null);
             setMapNudge(false);
             setStops((prev) => [...prev, emptyStop()]);
@@ -612,6 +619,11 @@ const StoreRequestPage: React.FC = () => {
         >
           <FiPlus aria-hidden /> Adicionar outra parada
         </button>
+        {stops.length >= maxStops && (
+          <p id="sp-stops-limit" className="sp-hint-muted" data-testid="sp-stops-limit">
+            Máximo de {maxStops} paradas por entrega. Para mais, peça outra entrega.
+          </p>
+        )}
 
         {draftHasContent(stops) && (
           <button type="button" className="sp-link sp-link-danger sp-reset" onClick={handleReset} title="Apaga o que foi preenchido e começa de novo">

@@ -1243,6 +1243,21 @@ describe("Tela 'Pedir entrega'", () => {
     expect(screen.queryByText(/A entrega precisa ser a pelo menos/)).not.toBeInTheDocument();
   });
 
+  it("limite de paradas vem da configuração: no máximo, o botão de adicionar trava e explica", async () => {
+    mockRequestApis();
+    const base = apiGet.getMockImplementation() as (url: string) => Promise<unknown>;
+    apiGet.mockImplementation((url: string) =>
+      url === "/api/site-configuration/active" ? Promise.resolve({ data: { storeMaxStops: 2 } }) : base(url),
+    );
+    await pickFlores(await openPage());
+    const add = await screen.findByRole("button", { name: /Adicionar outra parada/ });
+    expect(add).toBeEnabled();
+    expect(screen.queryByTestId("sp-stops-limit")).not.toBeInTheDocument();
+    await userEvent.click(add);
+    await waitFor(() => expect(screen.getByRole("button", { name: /Adicionar outra parada/ })).toBeDisabled());
+    expect(screen.getByTestId("sp-stops-limit")).toHaveTextContent("Máximo de 2 paradas por entrega. Para mais, peça outra entrega.");
+  });
+
   it("distância mínima zero na configuração desliga o aviso", async () => {
     mockRequestApis();
     const base = apiGet.getMockImplementation() as (url: string) => Promise<unknown>;
