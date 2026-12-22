@@ -1,5 +1,6 @@
 import React, { useState, useCallback, useRef, useEffect } from "react";
-import { GoogleMap, useJsApiLoader } from "@react-google-maps/api";
+import { GoogleMap } from "@react-google-maps/api";
+import { createAddressAutocomplete, geocodeAddress as geocodeText, readAddressParts, reverseGeocode as reverseGeocodePoint, useGoogleMaps } from "../../services/maps/googleMaps";
 import "./AddressMapPicker.css";
 
 export interface AddressData {
@@ -27,7 +28,6 @@ interface AddressMapPickerProps {
   fallbackCenter?: { lat: number; lng: number } | null;
 }
 
-const libraries: ("places" | "geometry")[] = ["places", "geometry"];
 
 const mapContainerStyle = {
   width: "100%",
@@ -89,10 +89,7 @@ export const AddressMapPicker: React.FC<AddressMapPickerProps> = ({
   const mapRef = useRef<google.maps.Map | null>(null);
   const idleDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const { isLoaded, loadError } = useJsApiLoader({
-    googleMapsApiKey: import.meta.env.VITE_GOOGLE_MAPS_API_KEY || "",
-    libraries,
-  });
+  const { isLoaded, loadError } = useGoogleMaps();
 
   useEffect(() => {
     if (value.latitude && value.longitude) {
@@ -136,27 +133,20 @@ export const AddressMapPicker: React.FC<AddressMapPickerProps> = ({
     async (lat: number, lng: number) => {
       if (!isLoaded) return;
       try {
-        const geocoder = new google.maps.Geocoder();
-        const response = await geocoder.geocode({ location: { lat, lng } });
-        if (response.results && response.results[0]) {
-          const result = response.results[0];
-          const addressComponents = result.address_components;
-          const getComponent = (type: string) =>
-            addressComponents.find((c) => c.types.includes(type))?.long_name || "";
+        const result = await reverseGeocodePoint({ lat, lng });
+        if (result) {
+          const parts = readAddressParts(result.address_components);
 
           const newData: AddressData = {
             address: result.formatted_address,
             latitude: lat,
             longitude: lng,
-            city: getComponent("locality") || getComponent("administrative_area_level_2"),
-            state: getComponent("administrative_area_level_1"),
-            zipCode: getComponent("postal_code"),
-            street: getComponent("route"),
-            number: getComponent("street_number"),
-            neighborhood:
-              getComponent("sublocality_level_1") ||
-              getComponent("sublocality") ||
-              getComponent("neighborhood"),
+            city: parts.city,
+            state: parts.state,
+            zipCode: parts.zipCode,
+            street: parts.street,
+            number: parts.number,
+            neighborhood: parts.neighborhood,
           };
 
           // Só atualiza o texto se o usuário não escreveu manualmente
@@ -182,10 +172,8 @@ export const AddressMapPicker: React.FC<AddressMapPickerProps> = ({
     async (address: string) => {
       if (!isLoaded || !address) return;
       try {
-        const geocoder = new google.maps.Geocoder();
-        const response = await geocoder.geocode({ address });
-        if (response.results && response.results[0]) {
-          const result = response.results[0];
+        const result = await geocodeText(address);
+        if (result) {
           const location = result.geometry.location;
           const lat = location.lat();
           const lng = location.lng();
@@ -247,10 +235,7 @@ export const AddressMapPicker: React.FC<AddressMapPickerProps> = ({
           console.warn("Google Maps Places API não está carregada");
           return;
         }
-        const autocomplete = new google.maps.places.Autocomplete(inputRef.current, {
-          componentRestrictions: { country: "br" },
-          fields: ["formatted_address", "geometry", "address_components"],
-        });
+        const autocomplete = createAddressAutocomplete(inputRef.current);
         autocomplete.addListener("place_changed", () => {
           const place = autocomplete.getPlace();
           if (place.geometry?.location) {

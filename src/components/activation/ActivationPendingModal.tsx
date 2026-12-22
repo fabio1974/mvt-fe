@@ -278,7 +278,7 @@ const iconCircle: React.CSSProperties = {
 const label: React.CSSProperties = { display: "block", fontSize: 13, fontWeight: 600, color: "#374151", marginBottom: 6 };
 const input: React.CSSProperties = {
   width: "100%",
-  border: "1px solid #cbd5e1",
+  border: "1px solid var(--field-border)",
   borderRadius: 10,
   padding: "10px 12px",
   fontSize: 14,

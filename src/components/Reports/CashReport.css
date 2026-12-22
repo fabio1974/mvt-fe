@@ -31,7 +31,7 @@
 
 .filter-row input[type="time"] {
   padding: 0.5rem 0.75rem;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--field-border);
   border-radius: 6px;
   font-size: 0.95rem;
   min-width: 110px;
@@ -189,7 +189,7 @@
 
 [data-theme="dark"] .filter-row input[type="time"] {
   background: hsl(220, 25%, 10%);
-  border: 1px solid rgba(0, 153, 255, 0.3);
+  border: 1px solid var(--field-border);
   color: hsl(0, 0%, 92%);
 }
 
@@ -198,11 +198,11 @@
 }
 
 [data-theme="dark"] .cash-report-apply {
-  background: #0099ff;
+  background: var(--btn-primary-bg);
   color: #fff;
 }
 [data-theme="dark"] .cash-report-apply:hover {
-  background: #00bbff;
+  background: var(--btn-primary-bg-hover);
 }
 
 [data-theme="dark"] .cash-report-refresh {

@@ -75,7 +75,7 @@
 }
 
 .status-icon.queued {
-  color: #6c757d;
+  color: var(--text-muted);
 }
 
 .status-icon.completed {
@@ -176,7 +176,7 @@
 }
 
 .stat-item {
-  background: #f8f9fa;
+  background: var(--table-strip-bg);
   border-radius: 8px;
   padding: 1rem;
   display: flex;
@@ -235,7 +235,7 @@
 }
 
 .task-id code {
-  background: #f8f9fa;
+  background: var(--table-strip-bg);
   padding: 0.25rem 0.5rem;
   border-radius: 4px;
   font-family: monospace;

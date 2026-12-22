@@ -14,7 +14,7 @@
 .address-input {
   flex: 1;
   padding: 10px 12px;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--field-border);
   border-radius: 6px;
   font-size: 14px;
   transition: all 0.2s ease;
@@ -27,14 +27,14 @@
 }
 
 .address-input:disabled {
-  background-color: #f3f4f6;
-  color: #6b7280;
+  background-color: var(--table-strip-bg);
+  color: var(--text-muted);
   cursor: not-allowed;
 }
 
 .address-map-button {
   padding: 10px 12px;
-  background-color: #3b82f6;
+  background-color: var(--btn-primary-bg);
   color: white;
   border: none;
   border-radius: 6px;

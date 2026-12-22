@@ -27,8 +27,8 @@
   top: 100%;
   left: 0;
   right: 0;
-  background-color: white;
-  border: 1px solid #d1d5db;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-subtle);
   border-radius: 6px;
   margin-top: 4px;
   max-height: 200px;
@@ -42,10 +42,10 @@
 .entity-typeahead-item {
   padding: 8px 12px;
   cursor: pointer;
-  border-bottom: 1px solid #f3f4f6;
+  border-bottom: 1px solid var(--border-subtle);
   transition: background-color 0.15s ease;
   font-size: 14px;
-  color: #374151;
+  color: var(--text-label);
 }
 
 .entity-typeahead-item:last-child {
@@ -53,7 +53,7 @@
 }
 
 .entity-typeahead-item:hover {
-  background-color: #f3f4f6;
+  background-color: var(--table-strip-bg);
 }
 
 .entity-typeahead-item:active {
@@ -64,7 +64,7 @@
 .entity-typeahead-message {
   padding: 12px;
   text-align: center;
-  color: #6b7280;
+  color: var(--text-muted);
   font-size: 14px;
 }
 
@@ -77,7 +77,7 @@
   background: none;
   border: none;
   cursor: pointer;
-  color: #6b7280;
+  color: var(--text-muted);
   font-size: 18px;
   padding: 0 4px;
   transition: color 0.2s ease;
@@ -85,13 +85,13 @@
 }
 
 .entity-clear-button:hover {
-  color: #374151;
+  color: var(--text-label);
 }
 
 /* Mensagem de ajuda */
 .entity-help-text {
   font-size: 12px;
-  color: #6b7280;
+  color: var(--text-muted);
   margin-top: 4px;
   line-height: 1.4;
 }
@@ -99,7 +99,7 @@
 /* Mensagem de erro (dev mode) */
 .entity-error-text {
   font-size: 12px;
-  color: #ef4444;
+  color: var(--text-danger);
   margin-top: 4px;
   line-height: 1.4;
 }
@@ -110,7 +110,7 @@
 }
 
 .entity-typeahead-dropdown::-webkit-scrollbar-track {
-  background: #f9fafb;
+  background: var(--table-strip-bg);
   border-radius: 3px;
 }
 

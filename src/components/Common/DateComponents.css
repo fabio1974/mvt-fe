@@ -3,7 +3,7 @@
   width: 100%;
   height: 40px;
   padding: 8px 12px;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--field-border);
   border-radius: 6px;
   font-size: 14px;
   background-color: white;
@@ -55,7 +55,7 @@
   width: 100% !important;
   height: 40px !important;
   padding: 8px 12px !important;
-  border: 1px solid #d1d5db !important;
+  border: 1px solid var(--field-border) !important;
   border-radius: 6px !important;
   font-size: 14px !important;
   background-color: white !important;
@@ -69,7 +69,7 @@
   background-color: #f3f4f6 !important;
   cursor: not-allowed !important;
   color: #6b7280 !important;
-  border-color: #d1d5db !important;
+  border-color: var(--field-border) !important;
 }
 
 .form-datepicker:disabled,
@@ -82,13 +82,13 @@
 /* React DatePicker Custom Styles */
 .react-datepicker {
   font-family: inherit;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--field-border);
   border-radius: 8px;
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
 }
 
 .react-datepicker__header {
-  background-color: #0099ff;
+  background-color: var(--btn-primary-bg);
   border-bottom: 1px solid #d1d5db;
   border-radius: 8px 8px 0 0;
 }
@@ -122,7 +122,7 @@
 }
 
 .react-datepicker__day--selected {
-  background-color: #0099ff;
+  background-color: var(--btn-primary-bg);
   color: white;
   border-radius: 4px;
 }
@@ -149,7 +149,7 @@
 
 .react-datepicker__day--range-start,
 .react-datepicker__day--range-end {
-  background-color: #0099ff;
+  background-color: var(--btn-primary-bg);
   color: white;
 }
 
@@ -169,7 +169,7 @@
 }
 
 .react-datepicker__time-list-item--selected {
-  background-color: #0099ff;
+  background-color: var(--btn-primary-bg);
   color: white;
   font-weight: bold;
 }
@@ -306,7 +306,7 @@
    ================================================================ */
 [data-theme="dark"] .form-datepicker {
   background-color: hsl(220, 25%, 10%);
-  border: 1px solid rgba(0, 153, 255, 0.28);
+  border: 1px solid var(--field-border);
   color: hsl(0, 0%, 92%);
 }
 [data-theme="dark"] .form-datepicker:focus {
@@ -319,7 +319,7 @@
 
 [data-theme="dark"] .react-datepicker__input-container input {
   background-color: hsl(220, 25%, 10%) !important;
-  border: 1px solid rgba(0, 153, 255, 0.28) !important;
+  border: 1px solid var(--field-border) !important;
   color: hsl(0, 0%, 92%) !important;
 }
 
@@ -327,7 +327,7 @@
 [data-theme="dark"] .react-datepicker__input-container input[readonly] {
   background-color: hsl(220, 25%, 8%) !important;
   color: hsl(220, 15%, 55%) !important;
-  border-color: rgba(0, 153, 255, 0.15) !important;
+  border-color: var(--field-border) !important;
 }
 
 [data-theme="dark"] .form-datepicker:disabled,
@@ -338,7 +338,7 @@
 
 [data-theme="dark"] .react-datepicker {
   background-color: hsl(220, 25%, 13%);
-  border: 1px solid rgba(0, 153, 255, 0.3);
+  border: 1px solid var(--field-border);
   color: hsl(0, 0%, 92%);
 }
 

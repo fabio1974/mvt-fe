@@ -41,7 +41,7 @@
   left: -6rem;
   width: 28rem;
   height: 28rem;
-  background: #3b82f6;
+  background: var(--btn-primary-bg);
   filter: blur(120px);
 }
 .zl-glow-orange {

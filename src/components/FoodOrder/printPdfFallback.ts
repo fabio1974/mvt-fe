@@ -110,7 +110,6 @@ export async function printOrderAsPdf(orderId: number): Promise<{ ok: boolean; e
   html += `<div class="ph-info">${escapeHtml(tipo)}</div>`;
   if (order.customerName) html += `<div class="ph-info">Cliente: ${escapeHtml(order.customerName)}</div>`;
   if (order.deliveryAddress) html += `<div class="ph-info">${escapeHtml(order.deliveryAddress)}</div>`;
-  if (order.deliveryCode) html += `<div class="ph-info">Código: <strong>${escapeHtml(String(order.deliveryCode))}</strong></div>`;
   html += `<div class="ph-divider"></div>`;
   html += itemsHtml(order.items ?? []);
   html += `<div class="ph-divider"></div>`;
@@ -123,7 +122,7 @@ export async function printOrderAsPdf(orderId: number): Promise<{ ok: boolean; e
   html += `</body></html>`;
 
   const w = window.open("", "_blank", "width=420,height=640");
-  if (!w) return { ok: false, error: "Pop-up bloqueado — permita pop-ups para imprimir como PDF." };
+  if (!w) return { ok: false, error: "O navegador bloqueou a janela de impressão. Permita pop-ups para este site." };
   w.document.write(html);
   w.document.close();
   setTimeout(() => { w.focus(); w.print(); }, 150);

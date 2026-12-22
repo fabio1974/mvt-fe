@@ -79,7 +79,7 @@
 }
 
 .tracking-step.active .tracking-step-dot {
-  background: #3b82f6;
+  background: var(--btn-primary-bg);
   border-color: #1d4ed8;
 }
 
@@ -106,7 +106,7 @@
 }
 
 .tracking-step-line.active {
-  background: #3b82f6;
+  background: var(--btn-primary-bg);
 }
 
 /* Map */
@@ -234,7 +234,7 @@
 
 .tracking-home-link {
   padding: 10px 24px;
-  background: #3b82f6;
+  background: var(--btn-primary-bg);
   color: #fff;
   border-radius: 8px;
   text-decoration: none;

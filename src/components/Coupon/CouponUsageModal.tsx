@@ -68,21 +68,21 @@ const CouponUsageModal: React.FC<Props> = ({ couponId, couponCode, onClose }) =>
       <div
         onClick={(e) => e.stopPropagation()}
         style={{
-          background: "#fff", borderRadius: 8, width: "min(640px, 92vw)",
+          background: "var(--card-bg)", borderRadius: 8, width: "min(640px, 92vw)",
           maxHeight: "90vh", overflow: "auto", padding: 24,
           boxShadow: "0 10px 40px rgba(0,0,0,0.25)",
         }}
       >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
           <h2 style={{ margin: 0, fontSize: 20 }}>
-            Uso da Campanha {couponCode ? <span style={{ color: "#6b7280" }}>· {couponCode}</span> : null}
+            Uso da Campanha {couponCode ? <span style={{ color: "var(--text-muted)" }}>· {couponCode}</span> : null}
           </h2>
           <button onClick={onClose} aria-label="Fechar" style={{ background: "none", border: "none", cursor: "pointer", fontSize: 22 }}>
             <FiX />
           </button>
         </div>
 
-        {loading && <div style={{ padding: 16, color: "#6b7280" }}>Carregando...</div>}
+        {loading && <div style={{ padding: 16, color: "var(--text-muted)" }}>Carregando...</div>}
         {error && <div style={{ padding: 16, color: "#dc2626" }}>{error}</div>}
 
         {data && (
@@ -137,7 +137,7 @@ const CouponUsageModal: React.FC<Props> = ({ couponId, couponCode, onClose }) =>
 
 const Section: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
   <div style={{ marginBottom: 16 }}>
-    <h3 style={{ fontSize: 14, color: "#374151", margin: "0 0 8px", borderBottom: "1px solid #e5e7eb", paddingBottom: 4 }}>{title}</h3>
+    <h3 style={{ fontSize: 14, color: "var(--text-label)", margin: "0 0 8px", borderBottom: "1px solid var(--border-subtle)", paddingBottom: 4 }}>{title}</h3>
     <div>{children}</div>
   </div>
 );
@@ -153,7 +153,7 @@ const Row: React.FC<{ label: string; value: string; hint?: string; emphasized?: 
   }}>
     <div>
       {label}
-      {hint && <div style={{ fontSize: 11, color: "#6b7280", fontWeight: 400 }}>{hint}</div>}
+      {hint && <div style={{ fontSize: 11, color: "var(--text-muted)", fontWeight: 400 }}>{hint}</div>}
     </div>
     <div style={{ fontVariantNumeric: "tabular-nums" }}>{value}</div>
   </div>

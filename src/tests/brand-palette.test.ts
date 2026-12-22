@@ -23,14 +23,19 @@ describe("lock da paleta de marca", () => {
       navy2: "#1e293b",
       cyan: "#22d3ee",
       orange: "#f59e0b",
+      blueMark: "#2563eb",
+      blueMarkDark: "#60a5fa",
       orangeMark: "#fb7600",
       foodMark: "#e8510a",
       muted: "#cbd5e1",
     });
   });
 
-  it('BrandName usa o laranja do "i" do logo', () => {
-    expect(lower(brandNameCss)).toContain(BRAND.orangeMark);
+  it('BrandName usa o azul do "i" (claro e escuro), como no app, e não o laranja', () => {
+    const css = lower(brandNameCss);
+    expect(css).toContain(`color: ${BRAND.blueMark}`);
+    expect(css).toContain(`color: ${BRAND.blueMarkDark}`);
+    expect(css).not.toContain(BRAND.orangeMark);
   });
 
   it('marca Food usa o laranja queimado no "i" e no "Food"', () => {

@@ -381,7 +381,7 @@ const styles: Record<string, React.CSSProperties> = {
     maxHeight: "90vh", overflowY: "auto", boxShadow: "0 25px 50px -12px rgba(0,0,0,0.25)",
   },
   progressTrack: { height: 4, background: "#e5e7eb", borderRadius: 2, marginBottom: 20, overflow: "hidden" },
-  progressFill: { height: "100%", background: "linear-gradient(90deg, #5b4cfa, #4c9aff)", transition: "width 0.3s" },
+  progressFill: { height: "100%", background: "linear-gradient(90deg, #5b4cfa, #2563eb)", transition: "width 0.3s" },
   title: { margin: "0 0 6px", fontSize: "1.3rem", color: "#111827", fontWeight: 700 },
   subtitle: { margin: "0 0 18px", fontSize: "0.92rem", color: "#6b7280" },
   optionsList: { display: "flex", flexDirection: "column", gap: 10, marginBottom: 8 },
@@ -401,7 +401,7 @@ const styles: Record<string, React.CSSProperties> = {
   },
   primaryButton: {
     width: "100%", marginTop: 18, padding: "13px 0", borderRadius: 10, border: "none",
-    background: "linear-gradient(90deg, #5b4cfa, #4c9aff)", color: "#fff", fontWeight: 600,
+    background: "linear-gradient(90deg, #5b4cfa, #2563eb)", color: "#fff", fontWeight: 600,
     fontSize: "1rem", cursor: "pointer",
   },
   errorBox: {

@@ -69,7 +69,7 @@ const GeneratingModal: React.FC<Props> = ({ isOpen, variationsCount, mode = "gen
     >
       <div
         style={{
-          background: "white",
+          background: "var(--card-bg)",
           borderRadius: 16,
           padding: "28px 32px",
           maxWidth: 480,
@@ -81,8 +81,8 @@ const GeneratingModal: React.FC<Props> = ({ isOpen, variationsCount, mode = "gen
         <div style={{ fontSize: 64, marginBottom: 12, animation: "mktSpin 2.5s linear infinite", display: "inline-block" }}>
           {currentPhase.emoji}
         </div>
-        <h2 style={{ margin: 0, fontSize: 20, fontWeight: 700, color: "#0f172a" }}>{title}</h2>
-        <p style={{ margin: "12px 0 0", fontSize: 14, color: "#475569", minHeight: 40, lineHeight: 1.4 }}>
+        <h2 style={{ margin: 0, fontSize: 20, fontWeight: 700, color: "var(--text-strong)" }}>{title}</h2>
+        <p style={{ margin: "12px 0 0", fontSize: 14, color: "var(--text-label)", minHeight: 40, lineHeight: 1.4 }}>
           {currentPhase.label}
         </p>
 
@@ -99,7 +99,7 @@ const GeneratingModal: React.FC<Props> = ({ isOpen, variationsCount, mode = "gen
           </div>
         </div>
 
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12, color: "#64748b", marginTop: 8 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12, color: "var(--text-muted)", marginTop: 8 }}>
           <span>
             ⏱️ {mm}:{ss}
           </span>
@@ -108,7 +108,7 @@ const GeneratingModal: React.FC<Props> = ({ isOpen, variationsCount, mode = "gen
           </span>
         </div>
 
-        <p style={{ marginTop: 20, fontSize: 12, color: "#94a3b8", lineHeight: 1.5 }}>
+        <p style={{ marginTop: 20, fontSize: 12, color: "var(--text-muted)", lineHeight: 1.5 }}>
           Não feche esta janela.
           <br />
           Esse processo costuma levar de <b>30s</b> até <b>3min</b> dependendo do rate limit do Vertex AI.

@@ -1,0 +1,1478 @@
+/*
+ * Painel da loja (ROLE_CLIENT). Celular primeiro: coluna única de cartões,
+ * alvos de toque de 48px, campos com fonte de 16px (o iOS não dá zoom).
+ * Cores vêm das variáveis do tema do projeto (claro/escuro).
+ */
+
+.sp-page,
+.sp-modal-body {
+  --sp-primary: #2563eb;
+  --sp-primary-strong: #1d4ed8;
+  --sp-pay: #047857;
+  --sp-pay-strong: #065f46;
+  --sp-danger: #dc2626;
+  --sp-warn: #b45309;
+  --sp-ok: #047857;
+  --sp-line: rgba(100, 116, 139, 0.35);
+}
+
+.sp-page {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 4px 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: var(--text-strong, #1e293b);
+  box-sizing: border-box;
+  /* o #root do site centraliza o texto; aqui é leitura de formulário e lista */
+  text-align: left;
+}
+
+.sp-page *,
+.sp-modal-body * {
+  box-sizing: border-box;
+}
+
+.sp-page p {
+  margin: 0;
+}
+
+/* ---------- Atalhos ---------- */
+
+.sp-nav {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--card-bg, #fff);
+  border: 1px solid var(--sp-line);
+}
+
+.sp-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 52px;
+  padding: 4px 2px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-label, #475569);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.sp-nav-item span:last-child {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sp-nav-icon {
+  font-size: 1.15rem;
+  line-height: 1;
+  display: flex;
+}
+
+.sp-nav-item.is-active {
+  background: var(--sp-primary);
+  color: #fff;
+}
+
+.sp-nav-item:focus-visible,
+.sp-btn:focus-visible,
+.sp-link:focus-visible,
+.sp-cta:focus-visible,
+.sp-input:focus-visible,
+.sp-mini-list button:focus-visible,
+.sp-typeahead-list button:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.55);
+  outline-offset: 2px;
+}
+
+/* ---------- Texto ---------- */
+
+.sp-hello {
+  margin: 6px 0 0;
+  text-align: center;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-strong, #1e293b);
+}
+
+.sp-section-title {
+  margin: 10px 0 10px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-label, #475569);
+}
+
+.sp-muted {
+  color: var(--text-muted, #64748b);
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.sp-center {
+  text-align: center;
+}
+
+.sp-optional {
+  font-weight: 400;
+  color: var(--text-muted, #64748b);
+}
+
+.sp-summary {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-label, #475569);
+}
+
+/* ---------- Cartões ---------- */
+
+.sp-card {
+  background: var(--card-bg, #fff);
+  border: 1px solid var(--sp-line);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: var(--card-shadow-sm, 0 3px 10px rgba(15, 23, 42, 0.08));
+  min-width: 0;
+}
+
+.sp-card.sp-center {
+  align-items: center;
+}
+
+.sp-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sp-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.sp-card-kicker {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-label, #475569);
+}
+
+.sp-alert-card {
+  border-color: #f59e0b;
+  border-width: 2px;
+}
+
+.sp-empty {
+  align-items: center;
+  text-align: center;
+  padding: 28px 16px;
+}
+
+.sp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ---------- Botões ---------- */
+
+.sp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  width: 100%;
+  font-family: inherit;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.sp-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.sp-btn-big {
+  min-height: 56px;
+  font-size: 1.1rem;
+}
+
+.sp-btn-primary {
+  background: var(--sp-primary);
+  color: #fff;
+}
+
+.sp-btn-primary:hover:not(:disabled) {
+  background: var(--sp-primary-strong);
+}
+
+.sp-btn-pay {
+  background: var(--sp-pay);
+  color: #fff;
+}
+
+.sp-btn-pay:hover:not(:disabled) {
+  background: var(--sp-pay-strong);
+}
+
+.sp-btn-whatsapp {
+  background: #128c7e;
+  color: #fff;
+}
+
+.sp-btn-ghost {
+  background: transparent;
+  border-color: var(--sp-line);
+  color: var(--text-strong, #1e293b);
+}
+
+.sp-btn-danger {
+  background: var(--sp-danger);
+  color: #fff;
+}
+
+.sp-btn-danger-ghost {
+  background: transparent;
+  border-color: rgba(220, 38, 38, 0.5);
+  color: var(--sp-danger);
+}
+
+.sp-btn-dashed {
+  background: transparent;
+  border: 2px dashed var(--sp-line);
+  color: var(--sp-primary);
+}
+
+.sp-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--sp-primary);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+  font-family: inherit;
+  align-self: flex-start;
+}
+
+.sp-link-danger {
+  color: var(--sp-danger);
+}
+
+.sp-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ---------- Botão principal da tela inicial ---------- */
+
+.sp-cta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 84px;
+  padding: 16px 18px;
+  border: none;
+  border-radius: 18px;
+  background: var(--sp-primary);
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+}
+
+.sp-cta:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.sp-cta-emoji {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.sp-cta-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sp-cta-title {
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.sp-cta-sub {
+  font-size: 0.88rem;
+  opacity: 0.95;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* ---------- Quanto devo ---------- */
+
+.sp-debt-amount {
+  font-size: 2.2rem;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.sp-debt-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--sp-ok);
+}
+
+.sp-debt.is-clear.sp-center .sp-debt-title {
+  justify-content: center;
+}
+
+.sp-debt.is-blocked {
+  border-color: var(--sp-danger);
+  border-width: 2px;
+}
+
+/* ---------- Avisos ---------- */
+
+.sp-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.sp-alert > svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.sp-alert-danger {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.sp-alert-warning {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.sp-alert-success {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.sp-alert .sp-link {
+  color: inherit;
+  display: inline;
+  min-height: 0;
+}
+
+.sp-hint-error,
+.sp-hint-warn,
+.sp-hint-ok,
+.sp-hint-muted {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.sp-hint-error {
+  color: var(--sp-danger);
+}
+
+.sp-hint-warn {
+  color: var(--sp-warn);
+}
+
+.sp-hint-ok {
+  color: var(--sp-ok);
+}
+
+.sp-hint-muted {
+  color: var(--text-muted, #64748b);
+  font-weight: 400;
+}
+
+/* ---------- Selos de situação ---------- */
+
+.sp-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.sp-badge.is-waiting {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.sp-badge.is-active {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.sp-badge.is-done {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.sp-badge.is-cancelled {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* ---------- Formulário ---------- */
+
+.sp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  position: relative;
+}
+
+.sp-field label {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-strong, #1e293b);
+}
+
+.sp-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--field-border, #7d8898); /* token global: >= 3:1 sobre o fundo nos dois temas */
+  background: var(--card-bg, #fff);
+  color: var(--text-strong, #1e293b);
+  font-size: 16px;
+  font-family: inherit;
+}
+
+.sp-input::placeholder {
+  color: var(--field-placeholder, #6b7280); /* token global: >= 4.5:1 */
+  opacity: 1;
+}
+
+.sp-input.has-error {
+  border-color: var(--sp-danger);
+}
+
+.sp-grid-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.sp-address-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sp-address-hint {
+  min-height: 1.2rem;
+}
+
+.sp-origin-address {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.sp-quote-value {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Botão de envio sempre à mão no celular (acima do rodapé fixo do site). */
+.sp-submit-bar {
+  position: sticky;
+  bottom: 68px;
+  z-index: 5;
+  padding: 8px 0;
+  background: var(--app-bg-solid, #e2e8f0);
+  border-radius: 14px;
+}
+
+/* ---------- Typeahead ---------- */
+
+.sp-typeahead-box {
+  position: relative;
+}
+
+.sp-typeahead-box .sp-input {
+  padding-right: 44px;
+}
+
+.sp-typeahead-clear {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: none;
+  color: var(--text-muted, #64748b);
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+
+.sp-typeahead-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  margin: 4px 0 0;
+  padding: 4px;
+  list-style: none;
+  background: var(--card-bg, #fff);
+  border: 1px solid var(--sp-line);
+  border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.sp-typeahead-list button {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: var(--text-strong, #1e293b);
+  font-size: 1rem;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.sp-typeahead-list button:hover {
+  background: rgba(37, 99, 235, 0.12);
+}
+
+.sp-typeahead-empty {
+  padding: 10px;
+  color: var(--text-muted, #64748b);
+  font-size: 0.92rem;
+}
+
+/* ---------- Entrega ---------- */
+
+.sp-delivery-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sp-delivery-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.sp-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.sp-timeline li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  color: var(--text-muted, #64748b);
+  font-size: 0.95rem;
+}
+
+.sp-timeline li::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: -50%;
+  height: 100%;
+  width: 2px;
+  background: var(--sp-line);
+}
+
+.sp-timeline li:first-child::before {
+  display: none;
+}
+
+.sp-timeline-dot {
+  position: relative;
+  z-index: 1;
+  width: 14px;
+  height: 14px;
+  margin: 0 3px;
+  border-radius: 50%;
+  background: var(--card-bg, #fff);
+  border: 2px solid var(--sp-line);
+}
+
+.sp-timeline li.is-done {
+  color: var(--text-strong, #1e293b);
+  font-weight: 600;
+}
+
+.sp-timeline li.is-done::before {
+  background: var(--sp-ok);
+}
+
+.sp-timeline li.is-done .sp-timeline-dot {
+  background: var(--sp-ok);
+  border-color: var(--sp-ok);
+}
+
+.sp-timeline li.is-current {
+  color: var(--sp-primary);
+  font-weight: 700;
+}
+
+.sp-timeline li.is-current .sp-timeline-dot {
+  border-color: var(--sp-primary);
+  animation: sp-pulse 1.6s ease-in-out infinite;
+}
+
+.sp-timeline-time {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.88rem;
+}
+
+@keyframes sp-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.45); }
+  50% { box-shadow: 0 0 0 6px rgba(37, 99, 235, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-timeline li.is-current .sp-timeline-dot {
+    animation: none;
+  }
+}
+
+.sp-destinations {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sp-destinations li {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+  overflow-wrap: anywhere;
+}
+
+.sp-destination-index {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--sp-primary);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sp-destination-extra {
+  display: block;
+  color: var(--text-muted, #64748b);
+  font-size: 0.9rem;
+}
+
+.sp-facts {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sp-facts > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.95rem;
+}
+
+.sp-facts dt {
+  color: var(--text-muted, #64748b);
+  flex-shrink: 0;
+}
+
+.sp-facts dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.sp-code {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 2px dashed var(--sp-line);
+}
+
+.sp-code-value {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+/* ---------- Lista curta da tela inicial ---------- */
+
+.sp-mini-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.sp-mini-list li + li {
+  border-top: 1px solid var(--sp-line);
+}
+
+.sp-mini-list button {
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: none;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.sp-mini-list button > span:first-child {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sp-mini-list .sp-muted {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- Pix ---------- */
+
+.sp-qr {
+  padding: 12px;
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  line-height: 0;
+  max-width: 100%;
+}
+
+.sp-qr svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.sp-pix-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  word-break: break-all;
+  resize: none;
+}
+
+.sp-pix-validity {
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.sp-pay-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sp-pay-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 0;
+}
+
+.sp-pay-list li + li {
+  border-top: 1px solid var(--sp-line);
+}
+
+.sp-pay-list li > span:first-child {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.sp-pay-list-value {
+  font-weight: 700;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Modal de cancelamento ---------- */
+
+.sp-modal-body {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sp-modal-body p {
+  margin: 0;
+}
+
+/* ---------- Telas maiores ---------- */
+
+@media (min-width: 640px) {
+  .sp-page {
+    padding-top: 8px;
+    gap: 16px;
+  }
+
+  .sp-nav-item {
+    flex-direction: row;
+    gap: 8px;
+    font-size: 0.92rem;
+    min-height: 46px;
+  }
+
+  .sp-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sp-address-row {
+    flex-direction: row;
+  }
+
+  .sp-address-row .sp-input {
+    flex: 1;
+  }
+
+  .sp-address-map {
+    width: auto;
+    white-space: nowrap;
+  }
+
+  .sp-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .sp-actions .sp-btn {
+    width: auto;
+    flex: 1 1 auto;
+  }
+
+  .sp-code {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .sp-code .sp-btn {
+    width: auto;
+  }
+
+  .sp-empty .sp-btn,
+  .sp-card.sp-center .sp-btn {
+    width: auto;
+    min-width: 280px;
+  }
+}
+
+/* ---------- Tema escuro: textos coloridos mais claros para dar leitura ---------- */
+
+:root[data-theme="dark"] .sp-page,
+:root[data-theme="dark"] .sp-modal-body {
+  --sp-link: #7cb0ff;
+  --sp-danger-text: #fca5a5;
+  --sp-warn: #fbbf24;
+  --sp-ok: #34d399;
+  --sp-line: rgba(148, 163, 184, 0.35);
+}
+
+:root[data-theme="dark"] .sp-link,
+:root[data-theme="dark"] .sp-btn-dashed,
+:root[data-theme="dark"] .sp-timeline li.is-current {
+  color: var(--sp-link);
+}
+
+:root[data-theme="dark"] .sp-link-danger,
+:root[data-theme="dark"] .sp-hint-error,
+:root[data-theme="dark"] .sp-btn-danger-ghost {
+  color: var(--sp-danger-text);
+}
+
+:root[data-theme="dark"] .sp-timeline li.is-current .sp-timeline-dot {
+  border-color: var(--sp-link);
+}
+
+:root[data-theme="dark"] .sp-alert .sp-link {
+  color: inherit;
+}
+
+/* ---------- Seletor de endereço ---------- */
+
+.sp-field-label {
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.sp-address {
+  gap: 8px;
+}
+
+.sp-address-box {
+  position: relative;
+}
+
+.sp-address-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  margin: 4px 0 0;
+  padding: 4px;
+  list-style: none;
+  background: var(--card-bg, #fff);
+  border: 1.5px solid var(--sp-primary);
+  border-radius: 12px;
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.28);
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+.sp-address-list-title {
+  padding: 8px 10px 4px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-label, #475569);
+}
+
+.sp-address-option {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.sp-address-option + .sp-address-option {
+  border-top: 1px solid var(--sp-line);
+}
+
+.sp-address-option.is-active {
+  background: rgba(37, 99, 235, 0.16);
+}
+
+.sp-address-option-icon {
+  display: flex;
+  justify-content: center;
+  font-size: 1.1rem;
+  color: var(--text-muted, #64748b);
+}
+
+.sp-address-option-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.sp-address-option-text strong {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-strong, #1e293b);
+}
+
+.sp-address-option-text span {
+  font-size: 0.88rem;
+  color: var(--text-muted, #64748b);
+}
+
+.sp-spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--sp-line);
+  border-top-color: var(--sp-primary);
+  border-radius: 50%;
+  animation: sp-spin 0.8s linear infinite;
+  vertical-align: -2px;
+}
+
+@keyframes sp-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-spinner {
+    animation-duration: 2.4s;
+  }
+}
+
+.sp-marked,
+.sp-details,
+.sp-details-closed {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.sp-marked {
+  padding: 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--sp-ok);
+}
+
+.sp-marked.has-error {
+  border-color: var(--sp-danger);
+}
+
+.sp-marked-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--sp-ok);
+}
+
+.sp-marked-address {
+  display: flex;
+  flex-direction: column;
+  overflow-wrap: anywhere;
+}
+
+.sp-marked-address strong {
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.sp-marked-address span {
+  color: var(--text-muted, #64748b);
+  font-size: 0.95rem;
+}
+
+.sp-number-field {
+  max-width: 220px;
+}
+
+.sp-details {
+  padding-top: 4px;
+  gap: 12px;
+}
+
+/* botão de enviar que ainda vai explicar o que falta: clicável, mas mais discreto */
+.sp-btn-primary.is-waiting {
+  background: #64748b;
+}
+
+.sp-submit-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+@media (min-width: 640px) {
+  .sp-details-closed .sp-btn,
+  .sp-address > .sp-btn {
+    width: auto;
+    align-self: flex-start;
+  }
+
+}
+
+:root[data-theme="dark"] .sp-address-option.is-active {
+  background: rgba(124, 176, 255, 0.2);
+}
+
+/* Resultado de cada parada (entregue / não entregue) */
+.sp-stop-outcome {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+
+.sp-stop-outcome svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+
+.sp-stop-outcome.is-delivered {
+  color: var(--text-success, #15803d); /* token global de sucesso (AA nos dois temas) */
+}
+
+.sp-stop-outcome.is-skipped {
+  color: var(--sp-danger);
+}
+
+.sp-stop-outcome-note {
+  display: block;
+  font-style: italic;
+  color: var(--text-label, #475569);
+}
+
+:root[data-theme="dark"] .sp-stop-outcome.is-skipped {
+  color: #fca5a5;
+}
+
+:root[data-theme="dark"] .sp-stop-outcome-note {
+  color: #cbd5e1;
+}
+
+/* ------------------------------------------------------------------------
+   Mapa grande (Pedir entrega e Endereço da loja)
+   Celular: logo abaixo da busca, com quase metade da tela.
+   Desktop (>= 1024px): formulário à esquerda, mapa fixo à direita, alto como a janela.
+   ------------------------------------------------------------------------ */
+.sp-map {
+  position: relative;
+  width: 100%;
+  height: 48vh;
+  min-height: 300px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--sp-line);
+  background: #e5e7eb;
+  box-shadow: var(--card-shadow-sm, 0 1px 3px rgba(15, 23, 42, 0.12));
+}
+
+.sp-map-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.sp-map-hint {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100% - 24px);
+  padding: 6px 12px;
+  border-radius: 16px;
+  background: rgba(15, 23, 42, 0.86);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+  pointer-events: none;
+}
+
+.sp-map-fit {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #0f172a;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
+}
+
+.sp-map-hint.is-strong {
+  background: #b45309;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9), 0 4px 14px rgba(15, 23, 42, 0.35);
+  animation: sp-hint-nudge 0.45s ease-out;
+}
+
+@keyframes sp-hint-nudge {
+  0% { transform: translateX(-50%) scale(0.92); }
+  60% { transform: translateX(-50%) scale(1.05); }
+  100% { transform: translateX(-50%) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-map-hint.is-strong {
+    animation: none;
+  }
+}
+
+.sp-alert-info {
+  background: #dbeafe;
+  color: #1e3a8a;
+}
+
+:root[data-theme="dark"] .sp-alert-info {
+  background: rgba(96, 165, 250, 0.22);
+  color: #bfdbfe;
+}
+
+.sp-reset {
+  align-self: center;
+}
+
+@media (min-width: 1024px) {
+  .sp-page.is-wide {
+    max-width: 1320px;
+  }
+
+  /* os atalhos continuam na largura de leitura */
+  .sp-page.is-wide > .sp-nav {
+    max-width: 680px;
+  }
+
+  .sp-form.sp-split {
+    position: relative;
+    /* a coluna do mapa vai até o pé da janela mesmo com formulário curto */
+    min-height: max(520px, calc(100vh - 250px));
+    padding-right: calc(100% - 460px);
+  }
+
+  .sp-form.sp-split > .sp-split-map {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: calc(100% - 484px);
+  }
+
+  /* altura e posição vêm do StoreMapColumn (acompanha a rolagem); estes são os valores de partida */
+  .sp-split-map-inner {
+    height: calc(100vh - 120px);
+    min-height: 480px;
+    will-change: transform;
+  }
+
+  .sp-split-map-inner > .sp-map {
+    height: 100%;
+    min-height: 480px;
+  }
+}
+
+/* ---------- Várias paradas: progresso, parada alvo, código por parada, devolução ---------- */
+
+.sp-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.sp-progress {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--sp-text);
+}
+
+.sp-destinations li.is-target {
+  padding: 8px;
+  margin: 0 -8px;
+  border-radius: 10px;
+  background: #dbeafe;
+}
+
+:root[data-theme="dark"] .sp-destinations li.is-target {
+  background: rgba(96, 165, 250, 0.16);
+}
+
+.sp-stop-target {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #1e3a8a;
+}
+
+:root[data-theme="dark"] .sp-stop-target {
+  color: #bfdbfe;
+}
+
+.sp-stop-code {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 0.92rem;
+}
+
+.sp-btn.sp-btn-small {
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: 0.88rem;
+  width: auto;
+}
+
+.sp-return {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.sp-return > svg {
+  flex-shrink: 0;
+  font-size: 1.2rem;
+}
+
+.sp-return > div {
+  flex: 1 1 200px;
+}
+
+.sp-return-title {
+  margin: 0;
+  font-weight: 700;
+}
+
+.sp-return-text {
+  margin: 2px 0 0;
+  font-size: 0.88rem;
+}
+
+.sp-return .sp-btn {
+  width: auto;
+  flex: 0 0 auto;
+}
+
+:root[data-theme="dark"] .sp-return {
+  background: rgba(251, 191, 36, 0.16);
+  color: #fde68a;
+}
+
+/* Número do cartão de "Pedir entrega": mesma cor e mesmo número do pino no mapa */
+.sp-pin-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 26px;
+  margin-right: 8px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #ea4335;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  vertical-align: middle;
+}

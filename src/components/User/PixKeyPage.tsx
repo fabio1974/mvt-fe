@@ -75,7 +75,7 @@ const PixKeyPage: React.FC = () => {
 
   if (loading) {
     return (
-      <div style={{ padding: 40, textAlign: "center", color: "#6b7280" }}>
+      <div style={{ padding: 40, textAlign: "center", color: "var(--text-muted)" }}>
         Carregando…
       </div>
     );
@@ -86,7 +86,7 @@ const PixKeyPage: React.FC = () => {
   return (
     <div style={{ maxWidth: 560, margin: "0 auto", padding: 24 }}>
       <h2 style={{ marginBottom: 6 }}>Chave PIX</h2>
-      <p style={{ color: "#6b7280", marginTop: 0, marginBottom: 24 }}>
+      <p style={{ color: "var(--text-muted)", marginTop: 0, marginBottom: 24 }}>
         Cadastre a chave PIX onde você quer receber seus repasses. Todos os pagamentos da
         plataforma são feitos via PIX.
       </p>
@@ -100,7 +100,7 @@ const PixKeyPage: React.FC = () => {
           onChange={(e) => setPixKeyType(e.target.value)}
           style={{
             width: "100%", padding: "10px 12px", borderRadius: 8,
-            border: "1px solid #d1d5db", marginBottom: 16, fontSize: 14,
+            border: "1px solid var(--field-border)", marginBottom: 16, fontSize: 14,
           }}
         >
           {PIX_KEY_TYPES.map((t) => (
@@ -118,7 +118,7 @@ const PixKeyPage: React.FC = () => {
           placeholder={placeholder}
           style={{
             width: "100%", padding: "10px 12px", borderRadius: 8,
-            border: "1px solid #d1d5db", marginBottom: 24, fontSize: 14,
+            border: "1px solid var(--field-border)", marginBottom: 24, fontSize: 14,
             boxSizing: "border-box",
           }}
         />
@@ -140,7 +140,7 @@ const PixKeyPage: React.FC = () => {
           disabled={saving}
           style={{
             padding: "10px 20px", borderRadius: 8, border: "none",
-            background: "#10b981", color: "#fff", fontWeight: 600,
+            background: "var(--btn-success-bg)", color: "#fff", fontWeight: 600,
             cursor: saving ? "not-allowed" : "pointer", opacity: saving ? 0.6 : 1,
           }}
         >

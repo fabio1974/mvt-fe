@@ -44,7 +44,7 @@ export default function ProductView(props: Props) {
   if (!product) {
     return (
       <div style={{ padding: 24, textAlign: "center" }}>
-        <p style={{ color: "#94a3b8" }}>Produto não encontrado</p>
+        <p style={{ color: "var(--text-muted)" }}>Produto não encontrado</p>
         <button className="tom-payment-cancel" onClick={goBack}>Voltar</button>
       </div>
     );
@@ -112,7 +112,7 @@ export default function ProductView(props: Props) {
         <button className="tfe-back-btn" onClick={goBack}><FiArrowLeft size={20} /></button>
         <div style={{ flex: 1 }}>
           <h3 style={{ margin: 0 }}>{product.name}</h3>
-          <span style={{ fontSize: 13, color: "#64748b" }}>
+          <span style={{ fontSize: 13, color: "var(--text-muted)" }}>
             R$ {product.price.toFixed(2).replace(".", ",")}{editing ? " · editando" : ""}
           </span>
         </div>
@@ -120,7 +120,7 @@ export default function ProductView(props: Props) {
 
       <div className="tfe-view-body">
         {product.description && (
-          <p style={{ color: "#64748b", fontSize: 14, lineHeight: 1.5, marginTop: 0 }}>{product.description}</p>
+          <p style={{ color: "var(--text-muted)", fontSize: 14, lineHeight: 1.5, marginTop: 0 }}>{product.description}</p>
         )}
 
         {/* Quantidade */}
@@ -190,8 +190,8 @@ export default function ProductView(props: Props) {
           </div>
         ) : (
           <div style={{
-            padding: 16, border: "1px dashed #cbd5e1", borderRadius: 8,
-            color: "#94a3b8", fontStyle: "italic", fontSize: 13, textAlign: "center",
+            padding: 16, border: "1px dashed var(--border-subtle)", borderRadius: 8,
+            color: "var(--text-muted)", fontStyle: "italic", fontSize: 13, textAlign: "center",
           }}>
             Sem adicionais cadastrados
           </div>
@@ -213,7 +213,7 @@ export default function ProductView(props: Props) {
 
       <div className="tfe-view-footer">
         <div style={{ flex: 1 }}>
-          <div style={{ fontSize: 11, color: "#94a3b8" }}>
+          <div style={{ fontSize: 11, color: "var(--text-muted)" }}>
             Subtotal{selectedAddons.length > 0 ? ` · ${selectedAddons.reduce((s, a) => s + a.quantity, 0)} adicional(is)` : ""}
           </div>
           <div style={{ fontSize: 20, fontWeight: 800 }}>

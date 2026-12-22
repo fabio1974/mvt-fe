@@ -183,7 +183,7 @@ const DeliveryRouteMapModal: React.FC<DeliveryRouteMapModalProps> = ({
             </h2>
             {isLive && (
               <span style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "12px", color: "#10b981", backgroundColor: "#f0fdf4", border: "1px solid #10b981", borderRadius: "12px", padding: "2px 10px", fontWeight: 600 }}>
-                <span style={{ width: 6, height: 6, borderRadius: "50%", backgroundColor: "#10b981", animation: "pulse 1.5s ease-in-out infinite", display: "inline-block" }} />
+                <span style={{ width: 6, height: 6, borderRadius: "50%", backgroundColor: "var(--btn-success-bg)", animation: "pulse 1.5s ease-in-out infinite", display: "inline-block" }} />
                 AO VIVO
               </span>
             )}

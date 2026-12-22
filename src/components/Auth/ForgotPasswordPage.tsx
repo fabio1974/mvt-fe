@@ -49,7 +49,7 @@ export default function ForgotPasswordPage() {
   const linkButtonStyles: React.CSSProperties = {
     background: "none",
     border: "none",
-    color: "#3b82f6",
+    color: "#1d4ed8",
     fontWeight: 500,
     cursor: "pointer",
     textDecoration: "underline",
@@ -138,7 +138,7 @@ export default function ForgotPasswordPage() {
                   disabled={isSubmitting}
                   style={{
                     width: "100%",
-                    background: "linear-gradient(90deg, #5b4cfa, #4c9aff)",
+                    background: "linear-gradient(90deg, #5b4cfa, #2563eb)",
                     color: "#fff",
                     padding: "14px 0",
                     borderRadius: "10px",

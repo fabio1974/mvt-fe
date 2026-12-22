@@ -260,7 +260,7 @@ export default function OrganizationForm({
       style={{
         minHeight: "calc(100vh - 160px)",
         padding: "40px 20px",
-        backgroundColor: "#f8f9fa",
+        backgroundColor: "var(--table-strip-bg)",
       }}
     >
       <h2
@@ -325,11 +325,11 @@ export default function OrganizationForm({
                   required
                   value={slug}
                   onChange={(e) => setSlug(e.target.value)}
-                  style={{ backgroundColor: "#f8f9fa" }}
+                  style={{ backgroundColor: "var(--table-strip-bg)" }}
                   disabled={!isEditMode}
                 />
                 <small
-                  style={{ color: "#666", fontSize: "0.875rem", marginTop: 2 }}
+                  style={{ color: "var(--text-muted)", fontSize: "0.875rem", marginTop: 2 }}
                 >
                   Gerado automaticamente a partir do nome. Você pode editá-lo se
                   desejar.

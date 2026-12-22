@@ -24,7 +24,7 @@
 }
 
 .manager-modal-content {
-  background-color: white;
+  background-color: var(--card-bg);
   border-radius: 12px;
   width: 90%;
   max-width: 800px;
@@ -51,14 +51,14 @@
   justify-content: space-between;
   align-items: center;
   padding: 20px 24px;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .manager-modal-header h2 {
   margin: 0;
   font-size: 1.5rem;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--text-strong);
   display: flex;
   align-items: center;
 }
@@ -67,7 +67,7 @@
   background: none;
   border: none;
   cursor: pointer;
-  color: #6b7280;
+  color: var(--text-muted);
   padding: 4px;
   display: flex;
   align-items: center;
@@ -77,8 +77,8 @@
 }
 
 .manager-modal-close:hover {
-  background-color: #f3f4f6;
-  color: #1f2937;
+  background-color: var(--table-strip-bg);
+  color: var(--text-strong);
 }
 
 .manager-modal-body {

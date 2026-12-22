@@ -127,7 +127,7 @@ const CreditCardsPage: React.FC = () => {
         </div>
       ) : cards.length === 0 ? (
         <div className="cards-empty">
-          <FiCreditCard size={48} color="#9ca3af" />
+          <FiCreditCard size={48} color="var(--icon-muted)" />
           <p>Nenhum cartão cadastrado</p>
           <span>
             Para cadastrar um cartão, utilize o aplicativo móvel ou entre em

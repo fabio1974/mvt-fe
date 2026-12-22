@@ -50,7 +50,7 @@
 }
 
 .filter-button.active {
-  background-color: #0099ff;
+  background-color: var(--btn-primary-bg);
   color: white;
   box-shadow: 0 4px 12px rgba(0, 153, 255, 0.3);
 }
@@ -112,7 +112,7 @@
 }
 
 .empty-state-button {
-  background-color: #0099ff;
+  background-color: var(--btn-primary-bg);
   color: white;
   padding: 0.75rem 1.5rem;
   border-radius: 0.5rem;
@@ -291,7 +291,7 @@
 }
 
 .action-button.primary {
-  background: linear-gradient(135deg, #0099ff, #0080e6);
+  background: linear-gradient(135deg, #0077cc, #0080e6);
   color: white;
 }
 
@@ -313,7 +313,7 @@
 }
 
 .action-button.success {
-  background: linear-gradient(135deg, #10b981, #059669);
+  background: linear-gradient(135deg, #047857, #065f46);
   color: white;
 }
 
@@ -323,7 +323,7 @@
 }
 
 .action-button.warning {
-  background: linear-gradient(135deg, #f59e0b, #d97706);
+  background: linear-gradient(135deg, #b45309, #92400e);
   color: white;
 }
 

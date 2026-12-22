@@ -143,10 +143,10 @@ export default function ConfirmEmailPage() {
     justifyContent: "center",
     margin: "0 auto 24px",
     background: status === "loading" 
-      ? "linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)"
+      ? "linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)"
       : status === "success"
-      ? "linear-gradient(135deg, #10b981 0%, #059669 100%)"
-      : "linear-gradient(135deg, #ef4444 0%, #dc2626 100%)",
+      ? "linear-gradient(135deg, #047857 0%, #065f46 100%)"
+      : "linear-gradient(135deg, #dc2626 0%, #b91c1c 100%)",
   };
 
   const titleStyle: React.CSSProperties = {
@@ -164,7 +164,7 @@ export default function ConfirmEmailPage() {
   };
 
   const buttonStyle: React.CSSProperties = {
-    background: "linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)",
+    background: "linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)",
     color: "white",
     border: "none",
     borderRadius: "8px",
@@ -252,7 +252,7 @@ export default function ConfirmEmailPage() {
                   <div style={{ marginTop: "24px", display: "flex", flexDirection: "column", gap: "12px", alignItems: "center" }}>
                     <button
                       style={{
-                        background: "linear-gradient(135deg, #f59e0b 0%, #d97706 100%)",
+                        background: "linear-gradient(135deg, #b45309 0%, #92400e 100%)",
                         color: "white",
                         border: "none",
                         borderRadius: "8px",
@@ -276,7 +276,7 @@ export default function ConfirmEmailPage() {
                       style={{
                         background: "none",
                         border: "none",
-                        color: "#3b82f6",
+                        color: "#1d4ed8",
                         fontSize: "0.95rem",
                         cursor: "pointer",
                         textDecoration: "underline",

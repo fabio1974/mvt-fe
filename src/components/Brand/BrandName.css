@@ -1,4 +1,6 @@
-/* Nome "Zapi10" em texto corrido — segue a paleta do logo (o "i" laranja). */
+/* Nome "Zapi10" em texto corrido. Mesma regra do app (mvt-mobile BrandName):
+   "i" azul #2563eb em fundo claro e #60a5fa em fundo escuro; "Zap" e "10" na cor
+   do texto do tema. O laranja fica só para o Zapi10 Food (mais abaixo). */
 .zapi-brand {
   font-weight: 800;
   letter-spacing: -0.01em;
@@ -6,22 +8,50 @@
   color: inherit; /* "Zap" e "10" acompanham a cor do texto (claro/escuro) */
 }
 .zapi-brand-i {
-  color: #fb7600; /* mesmo laranja do "i" no logo */
+  -webkit-text-fill-color: #2563eb;
+  color: #2563eb; /* azul do "i" em fundo claro */
+}
+/* Sem onDark/onLight explícito, o "i" segue o tema do painel. */
+:root[data-theme="dark"] .zapi-brand-i {
+  -webkit-text-fill-color: #60a5fa;
+  color: #60a5fa;
+}
+/* Superfície clara fixa (cartão branco mesmo no tema escuro). */
+:root[data-theme="dark"] .zapi-brand-onlight .zapi-brand-i,
+.zapi-brand-onlight .zapi-brand-i {
+  -webkit-text-fill-color: #2563eb;
+  color: #2563eb;
+}
+
+/* Degradê nas letras, como na tela de boas-vindas do app: claro = azul escuro→azul. */
+.zapi-brand-gradient {
+  background: linear-gradient(180deg, #1e3a8a, #2563eb);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
 }
 
 /* Fundo escuro: degradê branco→azul sutil nas letras (igual ao logo escuro).
-   O "i" continua laranja chapado. */
-.zapi-brand-ondark {
+   O "i" fica no azul claro chapado. */
+.zapi-brand-ondark,
+:root[data-theme="dark"] .zapi-brand-gradient:not(.zapi-brand-onlight) {
   background: linear-gradient(180deg, #ffffff 38%, #bad2f2);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
 }
+:root[data-theme="dark"] .zapi-brand-ondark .zapi-brand-i,
 .zapi-brand-ondark .zapi-brand-i {
-  -webkit-text-fill-color: #fb7600;
-  color: #fb7600;
+  -webkit-text-fill-color: #60a5fa;
+  color: #60a5fa;
 }
+
+/* Logotipo (BrandMark): sem onDark explícito, troca a versão conforme o tema. */
+.zapi-mark--auto-dark { display: none !important; }
+:root[data-theme="dark"] .zapi-mark--auto-light { display: none !important; }
+:root[data-theme="dark"] .zapi-mark--auto-dark { display: block !important; }
 
 /* Marca "Zapi10 Food": "Zapi10" e, embaixo, "Food" menor em laranja, alinhado
    à direita sob o "10" (mesma regra do app zapi10-food). */
@@ -49,11 +79,13 @@
   color: #e8510a;
 }
 
-/* No Food o "i" também é o laranja queimado (o Zapi10 sozinho segue #fb7600). */
+/* No Food o "i" é o laranja queimado (no Zapi10 sozinho o "i" é azul). */
 .zapi-brand-food .zapi-brand-i,
 .zapi-brand-food-inline .zapi-brand-i,
 .zapi-brand-food .zapi-brand-ondark .zapi-brand-i,
-.zapi-brand-food-inline .zapi-brand-ondark .zapi-brand-i {
+.zapi-brand-food-inline .zapi-brand-ondark .zapi-brand-i,
+:root[data-theme="dark"] .zapi-brand-food .zapi-brand-i,
+:root[data-theme="dark"] .zapi-brand-food-inline .zapi-brand-i {
   -webkit-text-fill-color: #e8510a;
   color: #e8510a;
 }

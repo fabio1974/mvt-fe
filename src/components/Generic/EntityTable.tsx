@@ -645,9 +645,9 @@ const EntityTable: React.FC<EntityTableProps> = ({
                   gap: 6,
                   padding: "6px 12px",
                   borderRadius: 8,
-                  border: "1px solid #cbd5e1",
-                  background: "white",
-                  color: "#475569",
+                  border: "1px solid var(--border-subtle)",
+                  background: "var(--card-bg)",
+                  color: "var(--text-label)",
                   fontSize: 13,
                   cursor: "pointer",
                 }}
@@ -669,8 +669,8 @@ const EntityTable: React.FC<EntityTableProps> = ({
                     top: "100%",
                     marginTop: 4,
                     zIndex: 50,
-                    background: "white",
-                    border: "1px solid #e2e8f0",
+                    background: "var(--card-bg)",
+                    border: "1px solid var(--border-subtle)",
                     borderRadius: 8,
                     boxShadow: "0 8px 24px rgba(0,0,0,.12)",
                     padding: 8,
@@ -685,7 +685,7 @@ const EntityTable: React.FC<EntityTableProps> = ({
                       justifyContent: "space-between",
                       alignItems: "center",
                       padding: "4px 6px 8px",
-                      borderBottom: "1px solid #f1f5f9",
+                      borderBottom: "1px solid var(--border-subtle)",
                       marginBottom: 4,
                     }}
                   >
@@ -838,7 +838,7 @@ const EntityTable: React.FC<EntityTableProps> = ({
                         </td>
                       )}
                       {showIdColumn && (
-                        <td style={{ textAlign: "center", fontFamily: "monospace", fontWeight: "600", color: "#6b7280" }}>
+                        <td style={{ textAlign: "center", fontFamily: "monospace", fontWeight: "600", color: "var(--text-muted)" }}>
                           {customRenderers?.['id']
                             ? customRenderers['id'](row?.id, row)
                             : formatId(row?.id)

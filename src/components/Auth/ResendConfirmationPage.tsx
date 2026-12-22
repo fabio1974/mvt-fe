@@ -94,15 +94,15 @@ export default function ResendConfirmationPage() {
     justifyContent: "center",
     margin: "0 auto 24px",
     background: status === "success"
-      ? "linear-gradient(135deg, #10b981 0%, #059669 100%)"
-      : "linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)",
+      ? "linear-gradient(135deg, #047857 0%, #065f46 100%)"
+      : "linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)",
   };
 
   const inputStyle: React.CSSProperties = {
     width: "100%",
     padding: "14px 16px",
     fontSize: "1rem",
-    border: "1px solid #e2e8f0",
+    border: "1px solid var(--field-border)",
     borderRadius: "8px",
     outline: "none",
     transition: "border-color 0.2s, box-shadow 0.2s",
@@ -111,7 +111,7 @@ export default function ResendConfirmationPage() {
 
   const buttonStyle: React.CSSProperties = {
     width: "100%",
-    background: "linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)",
+    background: "linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)",
     color: "white",
     border: "none",
     borderRadius: "8px",
@@ -173,7 +173,7 @@ export default function ResendConfirmationPage() {
                 e.currentTarget.style.boxShadow = "0 0 0 3px rgba(59, 130, 246, 0.1)";
               }}
               onBlur={(e) => {
-                e.currentTarget.style.borderColor = "#e2e8f0";
+                e.currentTarget.style.borderColor = "var(--field-border)";
                 e.currentTarget.style.boxShadow = "none";
               }}
               disabled={status === "loading"}
@@ -218,7 +218,7 @@ export default function ResendConfirmationPage() {
             style={{
               background: "none",
               border: "none",
-              color: "#3b82f6",
+              color: "#1d4ed8",
               fontSize: "0.95rem",
               cursor: "pointer",
               textDecoration: "underline",

@@ -65,7 +65,7 @@ const MarketingPage: React.FC = () => {
         <h1 style={{ fontSize: 28, fontWeight: 600, marginBottom: 4 }}>
           Marketing — Zapi10
         </h1>
-        <p style={{ color: "#64748b", margin: 0 }}>
+        <p style={{ color: "var(--text-muted)", margin: 0 }}>
           Pipeline automatizado: briefing → IA gera variações → você aprova → publica no @zapi10oficial.
         </p>
       </div>
@@ -75,7 +75,7 @@ const MarketingPage: React.FC = () => {
       <div
         style={{
           display: "flex",
-          borderBottom: "1px solid #e2e8f0",
+          borderBottom: "1px solid var(--border-subtle)",
           marginBottom: 20,
         }}
       >
@@ -94,7 +94,7 @@ const MarketingPage: React.FC = () => {
                 background: "transparent",
                 border: "none",
                 borderBottom: isActive ? "2px solid #1d4ed8" : "2px solid transparent",
-                color: isActive ? "#1d4ed8" : "#475569",
+                color: isActive ? "var(--text-link)" : "var(--text-label)",
                 fontWeight: isActive ? 600 : 500,
                 cursor: "pointer",
                 fontSize: 15,
@@ -121,7 +121,7 @@ const MarketingPage: React.FC = () => {
       </div>
 
       {loading && (
-        <div style={{ color: "#64748b", padding: 12 }}>Carregando…</div>
+        <div style={{ color: "var(--text-muted)", padding: 12 }}>Carregando…</div>
       )}
 
       {activeTab === "new" && (

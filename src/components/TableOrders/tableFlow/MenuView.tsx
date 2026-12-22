@@ -50,7 +50,7 @@ export default function MenuView(props: Props) {
         <button className="tfe-back-btn" onClick={goBack}><FiArrowLeft size={20} /></button>
         <div style={{ flex: 1 }}>
           <h3 style={{ margin: 0 }}>{categoryName || "Cardápio"}</h3>
-          <span style={{ fontSize: 13, color: "#64748b" }}>
+          <span style={{ fontSize: 13, color: "var(--text-muted)" }}>
             {categoryName
               ? `${filteredProducts.length} produto${filteredProducts.length === 1 ? "" : "s"}`
               : `${categories.length} categoria${categories.length === 1 ? "" : "s"}`}
@@ -80,7 +80,7 @@ export default function MenuView(props: Props) {
           >
             <FiFolder size={18} color="#7c3aed" />
             <span style={{ flex: 1, fontWeight: 600 }}>{cat.name}</span>
-            <span style={{ color: "#94a3b8", fontSize: 12 }}>
+            <span style={{ color: "var(--text-muted)", fontSize: 12 }}>
               {cat.count} {cat.count === 1 ? "item" : "itens"}
             </span>
             <FiChevronRight size={18} color="#94a3b8" />
@@ -120,7 +120,7 @@ function ProductRow({ product, pendingCount, onClick }: { product: ProductSummar
           <span style={{ fontWeight: 600, fontSize: 15 }}>{product.name}</span>
           {highlight && (
             <span style={{
-              background: "#8b5cf6", color: "#fff",
+              background: "#7c3aed", color: "#fff",
               fontSize: 10, fontWeight: 800, padding: "1px 6px", borderRadius: 10,
             }}>
               +{pendingCount}
@@ -128,7 +128,7 @@ function ProductRow({ product, pendingCount, onClick }: { product: ProductSummar
           )}
         </div>
         {product.description && (
-          <div style={{ color: "#94a3b8", fontSize: 12, marginTop: 2 }}>{product.description}</div>
+          <div style={{ color: "var(--text-muted)", fontSize: 12, marginTop: 2 }}>{product.description}</div>
         )}
       </div>
       <span style={{ color: "#7c3aed", fontWeight: 700, fontSize: 14, marginLeft: 8 }}>
@@ -141,7 +141,7 @@ function ProductRow({ product, pendingCount, onClick }: { product: ProductSummar
 
 function EmptyState({ text }: { text: string }) {
   return (
-    <div style={{ padding: 48, textAlign: "center", color: "#94a3b8", fontSize: 14 }}>
+    <div style={{ padding: 48, textAlign: "center", color: "var(--text-muted)", fontSize: 14 }}>
       {text}
     </div>
   );

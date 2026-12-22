@@ -113,14 +113,14 @@ body.fullscreen-mesas .entity-crud-container {
 }
 .to-btn:hover { background: #f1f5f9; }
 
-.to-btn-primary { background: #3b82f6; color: #fff; border-color: #3b82f6; }
+.to-btn-primary { background: var(--btn-primary-bg); color: #fff; border-color: #3b82f6; }
 .to-btn-primary:hover { background: #2563eb; }
 
-.to-btn-warn { background: #f59e0b; color: #fff; border-color: #f59e0b; }
+.to-btn-warn { background: var(--btn-warning-bg); color: #fff; border-color: #f59e0b; }
 .to-btn-warn:hover { background: #d97706; }
 
 .to-btn-danger { background: transparent; color: #ef4444; border-color: #ef4444; }
-.to-btn-danger:hover { background: #ef4444; color: #fff; }
+.to-btn-danger:hover { background: var(--btn-danger-bg); color: #fff; }
 
 .to-btn-sm { padding: 3px 8px; font-size: 11px; }
 
@@ -151,7 +151,7 @@ body.fullscreen-mesas .entity-crud-container {
 
 .to-batch-row input {
   padding: 6px 10px;
-  border: 1.5px solid #cbd5e1;
+  border: 1.5px solid var(--field-border);
   border-radius: 6px;
   font-size: 13px;
   width: 120px;
@@ -196,7 +196,7 @@ body.fullscreen-mesas .entity-crud-container {
 .to-config-field input {
   width: 70px;
   padding: 4px 8px;
-  border: 1.5px solid #cbd5e1;
+  border: 1.5px solid var(--field-border);
   border-radius: 6px;
   font-size: 13px;
   text-align: center;
@@ -242,7 +242,7 @@ body.fullscreen-mesas .entity-crud-container {
 
 .to-initial-row input {
   padding: 6px 10px;
-  border: 1.5px solid #cbd5e1;
+  border: 1.5px solid var(--field-border);
   border-radius: 6px;
   font-size: 14px;
   width: 100px;
@@ -304,7 +304,7 @@ body.fullscreen-mesas .entity-crud-container {
   border-color: rgba(255,255,255,0.4);
 }
 .to-adj-minus:hover:not(:disabled) {
-  background: #ef4444;
+  background: var(--btn-danger-bg);
   border-color: #ef4444;
   color: #fff;
 }
@@ -314,7 +314,7 @@ body.fullscreen-mesas .entity-crud-container {
   border-color: rgba(255,255,255,0.4);
 }
 .to-adj-plus:hover:not(:disabled) {
-  background: #22c55e;
+  background: var(--btn-success-bg);
   border-color: #22c55e;
   color: #fff;
 }
@@ -371,7 +371,7 @@ body.fullscreen-mesas .entity-crud-container {
   display: inline-block;
 }
 
-.to-grid-stats .stat-dot.active { background: #22c55e; }
+.to-grid-stats .stat-dot.active { background: var(--btn-success-bg); }
 .to-grid-stats .stat-dot.inactive { background: #e2e8f0; }
 
 /* Grid de mesas — colunas definidas via style inline para formar quadrado */
@@ -651,7 +651,7 @@ body.fullscreen-mesas .entity-crud-container {
   border-color: #f59e0b;
 }
 .to-action-reserve:hover {
-  background: #f59e0b;
+  background: var(--btn-warning-bg);
   color: #fff;
 }
 
@@ -660,7 +660,7 @@ body.fullscreen-mesas .entity-crud-container {
   border-color: #22c55e;
 }
 .to-action-free:hover {
-  background: #22c55e;
+  background: var(--btn-success-bg);
   color: #fff;
 }
 
@@ -669,7 +669,7 @@ body.fullscreen-mesas .entity-crud-container {
   border-color: #ef4444;
 }
 .to-action-unavail:hover {
-  background: #ef4444;
+  background: var(--btn-danger-bg);
   color: #fff;
 }
 
@@ -712,7 +712,7 @@ body.fullscreen-mesas .entity-crud-container {
 .to-table-edit input {
   width: 80%;
   padding: 2px 6px;
-  border: 1.5px solid #cbd5e1;
+  border: 1.5px solid var(--field-border);
   border-radius: 5px;
   font-size: 11px;
   text-align: center;
@@ -779,12 +779,12 @@ body.fullscreen-mesas .entity-crud-container {
 }
 
 [data-theme="dark"] .to-btn-primary {
-  background: #0099ff;
+  background: var(--btn-primary-bg);
   color: #fff;
   border-color: #0099ff;
 }
 [data-theme="dark"] .to-btn-primary:hover {
-  background: #00bbff;
+  background: var(--btn-primary-bg-hover);
   border-color: #00bbff;
 }
 
@@ -807,7 +807,7 @@ body.fullscreen-mesas .entity-crud-container {
 [data-theme="dark"] .to-initial-row input,
 [data-theme="dark"] .to-config-field input {
   background: hsl(220, 25%, 10%);
-  border: 1.5px solid rgba(0, 153, 255, 0.3);
+  border: 1.5px solid var(--field-border);
   color: hsl(0, 0%, 92%);
 }
 
@@ -913,7 +913,7 @@ body.fullscreen-mesas .entity-crud-container {
 
 [data-theme="dark"] .to-table-edit input {
   background: hsl(220, 25%, 10%);
-  border: 1.5px solid rgba(0, 153, 255, 0.3);
+  border: 1.5px solid var(--field-border);
   color: hsl(0, 0%, 92%);
 }
 [data-theme="dark"] .to-table-edit input:focus {

@@ -1517,7 +1517,7 @@ const EntityForm: React.FC<EntityFormProps> = ({
                 disabled
                 placeholder=""
                 style={{
-                  backgroundColor: "#f3f4f6",
+                  backgroundColor: "var(--field-disabled-bg)",
                   cursor: "not-allowed",
                   textAlign: "center",
                 }}
@@ -1603,7 +1603,7 @@ const EntityForm: React.FC<EntityFormProps> = ({
                     disabled
                     placeholder=""
                     style={{
-                      backgroundColor: "#f3f4f6",
+                      backgroundColor: "var(--field-disabled-bg)",
                       cursor: "not-allowed",
                       textAlign: "center",
                     }}
@@ -2090,7 +2090,7 @@ const EntityForm: React.FC<EntityFormProps> = ({
   if (loadingData) {
     return (
       <FormContainer title={metadata.title}>
-        <div style={{ textAlign: "center", padding: "40px", color: "#6b7280" }}>
+        <div style={{ textAlign: "center", padding: "40px", color: "var(--text-muted)" }}>
           Carregando dados...
         </div>
       </FormContainer>

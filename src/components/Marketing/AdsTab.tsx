@@ -15,10 +15,10 @@ const brl = (cents: number) => `R$ ${(cents / 100).toFixed(2).replace(".", ",")}
 const fmtK = (n: number) => (n >= 1000 ? `${Math.round(n / 1000)} mil` : String(n));
 
 const STATUS_STYLE: Record<string, { bg: string; color: string; label: string }> = {
-  DRAFT: { bg: "#f1f5f9", color: "#475569", label: "Rascunho" },
+  DRAFT: { bg: "#f1f5f9", color: "var(--text-label)", label: "Rascunho" },
   CREATED: { bg: "#dbeafe", color: "#1d4ed8", label: "Criada (pausada)" },
   ACTIVE: { bg: "#dcfce7", color: "#15803d", label: "Ativa" },
-  PAUSED: { bg: "#f1f5f9", color: "#475569", label: "Pausada" },
+  PAUSED: { bg: "#f1f5f9", color: "var(--text-label)", label: "Pausada" },
   FAILED: { bg: "#fee2e2", color: "#b91c1c", label: "Falhou" },
 };
 
@@ -120,17 +120,17 @@ const AdsTab: React.FC<Props> = ({ published }) => {
   return (
     <div style={{ display: "grid", gap: 20 }}>
       {/* Promover vencedor */}
-      <div style={{ background: "white", padding: 16, borderRadius: 12, border: "1px solid #e2e8f0" }}>
+      <div style={{ background: "var(--card-bg)", padding: 16, borderRadius: 12, border: "1px solid var(--border-subtle)" }}>
         <h3 style={{ margin: "0 0 4px", fontSize: 16 }}>Promover um post vencedor 📣</h3>
-        <p style={{ margin: "0 0 12px", fontSize: 13, color: "#64748b" }}>
+        <p style={{ margin: "0 0 12px", fontSize: 13, color: "var(--text-muted)" }}>
           Cria uma campanha paga <strong>PAUSADA</strong> (não gasta nada até você ativar), mandando
           tráfego pro link de destino.
         </p>
         <div style={{ display: "grid", gap: 10, maxWidth: 560 }}>
           <div>
-            <label style={{ fontSize: 13, color: "#475569" }}>Post (dos publicados)</label>
+            <label style={{ fontSize: 13, color: "var(--text-label)" }}>Post (dos publicados)</label>
             {published.length === 0 ? (
-              <div style={{ fontSize: 13, color: "#94a3b8", marginTop: 4 }}>
+              <div style={{ fontSize: 13, color: "var(--text-muted)", marginTop: 4 }}>
                 Nenhum post publicado ainda. Publique um na aba "Publicados".
               </div>
             ) : (
@@ -143,7 +143,7 @@ const AdsTab: React.FC<Props> = ({ published }) => {
                   gridTemplateColumns: "repeat(auto-fill, minmax(140px, 1fr))",
                   gap: 8,
                   padding: 4,
-                  border: "1px solid #e2e8f0",
+                  border: "1px solid var(--border-subtle)",
                   borderRadius: 8,
                 }}
               >
@@ -158,7 +158,7 @@ const AdsTab: React.FC<Props> = ({ published }) => {
                       style={{
                         textAlign: "left",
                         padding: 0,
-                        background: "white",
+                        background: "var(--card-bg)",
                         border: selected ? "2px solid #1d4ed8" : "1px solid #e2e8f0",
                         borderRadius: 8,
                         overflow: "hidden",
@@ -167,7 +167,7 @@ const AdsTab: React.FC<Props> = ({ published }) => {
                         flexDirection: "column",
                       }}
                     >
-                      <div style={{ position: "relative", width: "100%", aspectRatio: "1/1", background: "#f1f5f9" }}>
+                      <div style={{ position: "relative", width: "100%", aspectRatio: "1/1", background: "var(--table-strip-bg)" }}>
                         {c.assetUrl && (
                           <img
                             src={c.assetUrl}
@@ -211,14 +211,14 @@ const AdsTab: React.FC<Props> = ({ published }) => {
                             🏪 {c.storeName}
                           </div>
                         ) : (
-                          <div style={{ fontSize: 11, fontWeight: 600, color: "#94a3b8" }}>
+                          <div style={{ fontSize: 11, fontWeight: 600, color: "var(--text-muted)" }}>
                             Zapi10 (institucional)
                           </div>
                         )}
                         <div
                           style={{
                             fontSize: 11,
-                            color: "#64748b",
+                            color: "var(--text-muted)",
                             marginTop: 2,
                             display: "-webkit-box",
                             WebkitLineClamp: 2,
@@ -236,7 +236,7 @@ const AdsTab: React.FC<Props> = ({ published }) => {
             )}
           </div>
           <div style={{ display: "flex", gap: 10 }}>
-            <label style={{ fontSize: 13, color: "#475569", flex: 1 }}>
+            <label style={{ fontSize: 13, color: "var(--text-label)", flex: 1 }}>
               Verba diária (R$)
               <input
                 type="number"
@@ -246,16 +246,16 @@ const AdsTab: React.FC<Props> = ({ published }) => {
                 style={inputStyle}
               />
             </label>
-            <label style={{ fontSize: 13, color: "#475569", flex: 1 }}>
+            <label style={{ fontSize: 13, color: "var(--text-label)", flex: 1 }}>
               Início
               <input type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} style={inputStyle} />
             </label>
-            <label style={{ fontSize: 13, color: "#475569", flex: 1 }}>
+            <label style={{ fontSize: 13, color: "var(--text-label)", flex: 1 }}>
               Fim
               <input type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)} style={inputStyle} />
             </label>
           </div>
-          <label style={{ fontSize: 13, color: "#475569" }}>
+          <label style={{ fontSize: 13, color: "var(--text-label)" }}>
             Link de destino
             <input
               value={link}
@@ -272,11 +272,11 @@ const AdsTab: React.FC<Props> = ({ published }) => {
             </div>
           )}
           {estimate?.scheduleSummary && (
-            <div style={{ fontSize: 12, color: "#475569", marginTop: -2 }}>
+            <div style={{ fontSize: 12, color: "var(--text-label)", marginTop: -2 }}>
               ⏰ Veicula: <strong>{estimate.scheduleSummary}</strong>
             </div>
           )}
-          <div style={{ fontSize: 12, color: "#94a3b8" }}>
+          <div style={{ fontSize: 12, color: "var(--text-muted)" }}>
             ⏰ Período fixo de <strong>{days} dia(s)</strong> · total ≈ <strong>R$ {totalReais.toFixed(2).replace(".", ",")}</strong>{" "}
             (verba/dia × dias). Só veicula no <strong>horário de funcionamento da loja</strong> e <strong>para sozinho no fim</strong>.
           </div>
@@ -284,9 +284,9 @@ const AdsTab: React.FC<Props> = ({ published }) => {
             <div
               style={{
                 fontSize: 12,
-                color: "#475569",
-                background: "#f8fafc",
-                border: "1px solid #e2e8f0",
+                color: "var(--text-label)",
+                background: "var(--table-strip-bg)",
+                border: "1px solid var(--border-subtle)",
                 borderRadius: 8,
                 padding: "8px 10px",
               }}
@@ -296,7 +296,7 @@ const AdsTab: React.FC<Props> = ({ published }) => {
                 ~{fmtK(estimate.lowerBound)}–{fmtK(estimate.upperBound)} pessoas
               </strong>{" "}
               (raio {estimate.radiusKm}km, 18–65).{" "}
-              <span style={{ color: "#94a3b8" }}>
+              <span style={{ color: "var(--text-muted)" }}>
                 É o total da região (pool); quanto você alcança disso depende da verba e do período.
               </span>
             </div>
@@ -315,16 +315,16 @@ const AdsTab: React.FC<Props> = ({ published }) => {
       {/* Lista de campanhas pagas — tabela responsiva paginada */}
       <div>
         <h3 style={{ margin: "0 0 10px", fontSize: 16 }}>Campanhas pagas</h3>
-        {loading && <div style={{ color: "#64748b" }}>Carregando…</div>}
+        {loading && <div style={{ color: "var(--text-muted)" }}>Carregando…</div>}
         {!loading && campaigns.length === 0 && (
           <div
             style={{
               padding: 28,
               textAlign: "center",
-              color: "#64748b",
-              background: "white",
+              color: "var(--text-muted)",
+              background: "var(--card-bg)",
               borderRadius: 12,
-              border: "1px dashed #cbd5e1",
+              border: "1px dashed var(--border-subtle)",
             }}
           >
             Nenhuma campanha paga ainda.
@@ -362,7 +362,7 @@ const AdsTab: React.FC<Props> = ({ published }) => {
                   gap: 10,
                   padding: "10px 4px",
                   fontSize: 13,
-                  color: "#64748b",
+                  color: "var(--text-muted)",
                 }}
               >
                 <span>
@@ -435,7 +435,7 @@ const PaidRow: React.FC<{
             style={{ width: 44, height: 44, objectFit: "cover", borderRadius: 6, display: "block" }}
           />
         ) : (
-          <div style={{ width: 44, height: 44, borderRadius: 6, background: "#f1f5f9" }} />
+          <div style={{ width: 44, height: 44, borderRadius: 6, background: "var(--table-strip-bg)" }} />
         )}
       </td>
       <td>
@@ -467,7 +467,7 @@ const PaidRow: React.FC<{
           <div
             style={{
               fontSize: 11,
-              color: "#94a3b8",
+              color: "var(--text-muted)",
               overflow: "hidden",
               textOverflow: "ellipsis",
               whiteSpace: "nowrap",
@@ -492,19 +492,19 @@ const PaidRow: React.FC<{
           )}
         </div>
       </td>
-      <td style={{ fontSize: 12, color: "#475569", whiteSpace: "nowrap" }}>
+      <td style={{ fontSize: 12, color: "var(--text-label)", whiteSpace: "nowrap" }}>
         {pc.scheduleSummary || "—"}
       </td>
-      <td style={{ fontSize: 13, color: "#64748b", whiteSpace: "nowrap" }}>{brl(pc.dailyBudgetCents)}</td>
+      <td style={{ fontSize: 13, color: "var(--text-muted)", whiteSpace: "nowrap" }}>{brl(pc.dailyBudgetCents)}</td>
       <td style={{ fontSize: 12, whiteSpace: "nowrap" }}>
         {spend ? (
-          <div style={{ color: "#475569", lineHeight: 1.5 }}>
+          <div style={{ color: "var(--text-label)", lineHeight: 1.5 }}>
             <div>💸 {brl(spend.spendCents)}</div>
             <div>🖱️ {spend.clicks} · CPC {brl(spend.cpcCents)}</div>
             <div>👁️ {spend.reach}</div>
           </div>
         ) : (
-          <span style={{ color: "#94a3b8" }}>{busy ? "atualizando…" : "—"}</span>
+          <span style={{ color: "var(--text-muted)" }}>{busy ? "atualizando…" : "—"}</span>
         )}
       </td>
       <td style={{ textAlign: "center" }}>
@@ -540,7 +540,7 @@ const inputStyle: React.CSSProperties = {
   width: "100%",
   marginTop: 4,
   padding: "8px 10px",
-  border: "1px solid #cbd5e1",
+  border: "1px solid var(--border-subtle)",
   borderRadius: 8,
   fontSize: 14,
   boxSizing: "border-box",
@@ -568,8 +568,8 @@ const btnAction: React.CSSProperties = {
 const btnGhost: React.CSSProperties = {
   padding: "6px 12px",
   background: "transparent",
-  color: "#475569",
-  border: "1px solid #cbd5e1",
+  color: "var(--text-label)",
+  border: "1px solid var(--border-subtle)",
   borderRadius: 6,
   fontSize: 12,
   cursor: "pointer",

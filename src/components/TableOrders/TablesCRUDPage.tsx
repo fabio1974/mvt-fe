@@ -32,12 +32,12 @@ const ORDER_STATUS_LABELS: Record<string, string> = {
 };
 
 const ORDER_STATUS_COLORS: Record<string, string> = {
-  PLACED: "#94a3b8",
-  ACCEPTED: "#3b82f6",
-  PREPARING: "#f59e0b",
-  READY: "#22c55e",
-  DELIVERING: "#8b5cf6",
-  AWAITING_PAYMENT: "#f97316",
+  PLACED: "#64748b",
+  ACCEPTED: "#2563eb",
+  PREPARING: "#b45309",
+  READY: "#15803d",
+  DELIVERING: "#7c3aed",
+  AWAITING_PAYMENT: "#c2410c",
 };
 
 const TABLE_STATUS_LABELS: Record<string, string> = {
@@ -48,10 +48,10 @@ const TABLE_STATUS_LABELS: Record<string, string> = {
 };
 
 const TABLE_STATUS_COLORS: Record<string, string> = {
-  AVAILABLE: "#22c55e",
-  RESERVED: "#f59e0b",
-  OCCUPIED: "#8b5cf6",
-  UNAVAILABLE: "#ef4444",
+  AVAILABLE: "#15803d",
+  RESERVED: "#b45309",
+  OCCUPIED: "#7c3aed",
+  UNAVAILABLE: "#dc2626",
 };
 
 const TablesCRUDPage: React.FC = () => {
@@ -267,14 +267,14 @@ const TablesCRUDPage: React.FC = () => {
                 <div className="to-table-info" onClick={() => setSelectedTable(table)} style={{ cursor: "pointer" }}>
                   <div
                     className="to-table-status"
-                    style={{ background: TABLE_STATUS_COLORS[table.status] || "#94a3b8" }}
+                    style={{ background: TABLE_STATUS_COLORS[table.status] || "#64748b" }}
                   >
                     {TABLE_STATUS_LABELS[table.status] || table.status}
                   </div>
                   {orderStatusMap[table.id] && (
                     <div
                       className="to-table-status"
-                      style={{ background: ORDER_STATUS_COLORS[orderStatusMap[table.id].status] || "#94a3b8", marginTop: 4 }}
+                      style={{ background: ORDER_STATUS_COLORS[orderStatusMap[table.id].status] || "#64748b", marginTop: 4 }}
                     >
                       {ORDER_STATUS_LABELS[orderStatusMap[table.id].status] || orderStatusMap[table.id].status} #{orderStatusMap[table.id].orderId}
                     </div>

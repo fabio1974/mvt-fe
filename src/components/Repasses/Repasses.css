@@ -141,7 +141,7 @@
 
 .repasses-total strong {
   font-size: 1.5rem;
-  color: #f59e0b;
+  color: var(--text-warning);
 }
 
 .transfers-table {

@@ -91,14 +91,14 @@ const CharactersTab: React.FC = () => {
       <form
         onSubmit={handleUpload}
         style={{
-          background: "white",
+          background: "var(--card-bg)",
           padding: 20,
           borderRadius: 12,
-          border: "1px solid #e2e8f0",
+          border: "1px solid var(--border-subtle)",
           marginBottom: 24,
         }}
       >
-        <h3 style={{ margin: "0 0 16px", fontSize: 16, color: "#0f172a" }}>Cadastrar novo personagem</h3>
+        <h3 style={{ margin: "0 0 16px", fontSize: 16, color: "var(--text-strong)" }}>Cadastrar novo personagem</h3>
 
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 12 }}>
           <div>
@@ -153,21 +153,21 @@ const CharactersTab: React.FC = () => {
         </div>
       )}
 
-      <h3 style={{ margin: "0 0 12px", fontSize: 16, color: "#0f172a" }}>
+      <h3 style={{ margin: "0 0 12px", fontSize: 16, color: "var(--text-strong)" }}>
         Personagens cadastrados {!loading && `(${characters.length})`}
       </h3>
 
-      {loading && <div style={{ color: "#64748b" }}>Carregando…</div>}
+      {loading && <div style={{ color: "var(--text-muted)" }}>Carregando…</div>}
 
       {!loading && characters.length === 0 && (
         <div
           style={{
             padding: 32,
             textAlign: "center",
-            color: "#64748b",
-            background: "#f8fafc",
+            color: "var(--text-muted)",
+            background: "var(--table-strip-bg)",
             borderRadius: 12,
-            border: "1px dashed #cbd5e1",
+            border: "1px dashed var(--border-subtle)",
           }}
         >
           Nenhum personagem cadastrado ainda. Use o formulário acima.
@@ -186,9 +186,9 @@ const CharactersTab: React.FC = () => {
             <div
               key={c.id}
               style={{
-                background: "white",
+                background: "var(--card-bg)",
                 borderRadius: 12,
-                border: "1px solid #e2e8f0",
+                border: "1px solid var(--border-subtle)",
                 overflow: "hidden",
                 display: "flex",
                 flexDirection: "column",
@@ -199,7 +199,7 @@ const CharactersTab: React.FC = () => {
                   width: "100%",
                   paddingBottom: "100%",
                   position: "relative",
-                  background: "#f1f5f9",
+                  background: "var(--table-strip-bg)",
                 }}
               >
                 <img
@@ -215,14 +215,14 @@ const CharactersTab: React.FC = () => {
                 />
               </div>
               <div style={{ padding: 12, flex: 1, display: "flex", flexDirection: "column" }}>
-                <div style={{ fontWeight: 600, color: "#0f172a", fontSize: 15 }}>{c.name}</div>
+                <div style={{ fontWeight: 600, color: "var(--text-strong)", fontSize: 15 }}>{c.name}</div>
                 {c.description && (
-                  <div style={{ fontSize: 12, color: "#64748b", marginTop: 4, lineHeight: 1.4, flex: 1 }}>
+                  <div style={{ fontSize: 12, color: "var(--text-muted)", marginTop: 4, lineHeight: 1.4, flex: 1 }}>
                     {c.description}
                   </div>
                 )}
                 <div style={{ marginTop: 12, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                  <span style={{ fontSize: 11, color: "#94a3b8" }}>ID #{c.id}</span>
+                  <span style={{ fontSize: 11, color: "var(--text-muted)" }}>ID #{c.id}</span>
                   <button
                     onClick={() => handleDelete(c)}
                     disabled={deletingId === c.id}
@@ -248,14 +248,14 @@ const labelStyle: React.CSSProperties = {
   display: "block",
   fontSize: 12,
   fontWeight: 600,
-  color: "#475569",
+  color: "var(--text-label)",
   marginBottom: 6,
 };
 
 const inputStyle: React.CSSProperties = {
   width: "100%",
   padding: 10,
-  border: "1px solid #cbd5e1",
+  border: "1px solid var(--field-border)",
   borderRadius: 8,
   fontSize: 14,
   fontFamily: "inherit",

@@ -64,7 +64,7 @@ const FunnelTab: React.FC = () => {
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12, flexWrap: "wrap", gap: 8 }}>
         <div>
           <h3 style={{ margin: 0, fontSize: 16 }}>📊 Funil do cardápio (web)</h3>
-          <p style={{ margin: "2px 0 0", fontSize: 13, color: "#64748b" }}>
+          <p style={{ margin: "2px 0 0", fontSize: 13, color: "var(--text-muted)" }}>
             Sessões que chegaram <b>pelo menos</b> até cada etapa (cumulativo). Login é ramo à parte —
             quem já entra logado pula. Só mede o cardápio web (<code>/c/&lt;loja&gt;</code>), não o app.
           </p>
@@ -90,10 +90,10 @@ const FunnelTab: React.FC = () => {
         </div>
       </div>
 
-      {loading && <div style={{ color: "#64748b" }}>Carregando…</div>}
+      {loading && <div style={{ color: "var(--text-muted)" }}>Carregando…</div>}
 
       {!loading && base === 0 && (
-        <div style={{ padding: 28, textAlign: "center", color: "#64748b", background: "white", borderRadius: 12, border: "1px dashed #cbd5e1" }}>
+        <div style={{ padding: 28, textAlign: "center", color: "var(--text-muted)", background: "var(--card-bg)", borderRadius: 12, border: "1px dashed var(--border-subtle)" }}>
           Ainda sem dados de funil {days === 0 ? "hoje" : `nos últimos ${days} dias`}. Os eventos aparecem conforme os visitantes
           abrem os cardápios (precisa do build novo no ar).
         </div>
@@ -102,7 +102,7 @@ const FunnelTab: React.FC = () => {
       {!loading && base > 0 && (
         <>
           {/* Funil total */}
-          <div style={{ background: "white", border: "1px solid #e2e8f0", borderRadius: 12, padding: 16, marginBottom: 20 }}>
+          <div style={{ background: "var(--card-bg)", border: "1px solid var(--border-subtle)", borderRadius: 12, padding: 16, marginBottom: 20 }}>
             <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 10 }}>Total (todas as lojas)</div>
             <div style={{ display: "grid", gap: 4 }}>
               {STAGES.map((s) => {
@@ -127,7 +127,7 @@ const FunnelTab: React.FC = () => {
                     <div style={{ width: 280, fontSize: s.sub ? 12 : 13, color: s.bad ? "#b91c1c" : s.sub ? "#64748b" : "#0f172a", fontWeight: s.main ? 600 : 400 }}>
                       {s.sub ? "└ " : ""}{s.label}
                     </div>
-                    <div style={{ flex: 1, background: "#f1f5f9", borderRadius: 6, height: s.sub ? 14 : 20, position: "relative", overflow: "hidden" }}>
+                    <div style={{ flex: 1, background: "var(--table-strip-bg)", borderRadius: 6, height: s.sub ? 14 : 20, position: "relative", overflow: "hidden" }}>
                       <div
                         style={{
                           width: widthPct + "%",
@@ -138,7 +138,7 @@ const FunnelTab: React.FC = () => {
                         }}
                       />
                     </div>
-                    <div style={{ width: 110, fontSize: 12, color: "#475569", textAlign: "right" }}>
+                    <div style={{ width: 110, fontSize: 12, color: "var(--text-label)", textAlign: "right" }}>
                       <strong>{n}</strong> ({pct(n, base)}%)
                       {drop != null && drop > 0 && (
                         <span style={{ color: drop >= 50 ? "#b91c1c" : "#d97706", marginLeft: 6 }}>↓{drop}%</span>
@@ -148,19 +148,19 @@ const FunnelTab: React.FC = () => {
                 );
               })}
             </div>
-            <div style={{ fontSize: 12, color: "#94a3b8", marginTop: 10 }}>
+            <div style={{ fontSize: 12, color: "var(--text-muted)", marginTop: 10 }}>
               ↓ = queda vs. etapa principal anterior · └ cinza = ramo (login) / sub-evento · vermelho = erro/abandono.
               {" "}<b>Sucesso</b> = pagamento confirmado na tela; PIX pago após fechar a página não conta — a verdade de pagos está em <b>Pedidos</b>.
             </div>
           </div>
 
           {/* Por loja */}
-          <div style={{ background: "white", border: "1px solid #e2e8f0", borderRadius: 12, padding: 16 }}>
+          <div style={{ background: "var(--card-bg)", border: "1px solid var(--border-subtle)", borderRadius: 12, padding: 16 }}>
             <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 10 }}>Por loja</div>
             <div style={{ overflowX: "auto" }}>
               <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
                 <thead>
-                  <tr style={{ background: "#f8fafc", textAlign: "left" }}>
+                  <tr style={{ background: "var(--table-strip-bg)", textAlign: "left" }}>
                     <th style={th}>Loja</th>
                     {MILESTONES.map((m) => (
                       <th key={m.key} style={{ ...th, textAlign: "right" }}>{m.label}</th>
@@ -171,7 +171,7 @@ const FunnelTab: React.FC = () => {
                   {report!.stores.map((st) => {
                     const sbase = st.counts["cardapio_view"] || 0;
                     return (
-                      <tr key={st.slug || st.name} style={{ borderTop: "1px solid #f1f5f9" }}>
+                      <tr key={st.slug || st.name} style={{ borderTop: "1px solid var(--border-subtle)" }}>
                         <td style={{ ...td, fontWeight: 600 }}>{st.name}</td>
                         {MILESTONES.map((m) => {
                           const n = st.counts[m.key] || 0;
@@ -179,7 +179,7 @@ const FunnelTab: React.FC = () => {
                             <td key={m.key} style={{ ...td, textAlign: "right" }}>
                               {n}
                               {m.key !== "cardapio_view" && sbase > 0 && (
-                                <span style={{ color: "#94a3b8", fontSize: 11 }}> ({pct(n, sbase)}%)</span>
+                                <span style={{ color: "var(--text-muted)", fontSize: 11 }}> ({pct(n, sbase)}%)</span>
                               )}
                             </td>
                           );
@@ -197,7 +197,7 @@ const FunnelTab: React.FC = () => {
   );
 };
 
-const th: React.CSSProperties = { padding: "8px 10px", fontSize: 12, color: "#64748b", fontWeight: 600, whiteSpace: "nowrap" };
+const th: React.CSSProperties = { padding: "8px 10px", fontSize: 12, color: "var(--text-muted)", fontWeight: 600, whiteSpace: "nowrap" };
 const td: React.CSSProperties = { padding: "8px 10px", whiteSpace: "nowrap" };
 
 export default FunnelTab;

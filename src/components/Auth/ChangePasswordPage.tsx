@@ -46,8 +46,8 @@ export default function ChangePasswordPage() {
   };
 
   return (
-    <div className="login-register-layout" style={{ gridTemplateColumns: "1fr" }}>
-      <div className="auth-panel" style={{ background: "#f9f9f9" }}>
+    <div className="login-register-layout login-register-layout--in-panel" style={{ gridTemplateColumns: "1fr" }}>
+      <div className="auth-panel auth-panel--in-panel">
         <div className="auth-tabs">
           <div className="auth-tab active" style={{ cursor: "default", flex: 1 }}>
             ALTERAR SENHA
@@ -123,7 +123,7 @@ export default function ChangePasswordPage() {
               disabled={isSubmitting}
               style={{
                 flex: 2,
-                background: "linear-gradient(90deg, #5b4cfa, #4c9aff)",
+                background: "linear-gradient(90deg, #5b4cfa, #2563eb)",
                 color: "#fff",
                 padding: "14px 0",
                 borderRadius: "10px",

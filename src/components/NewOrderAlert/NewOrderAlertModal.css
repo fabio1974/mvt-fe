@@ -170,7 +170,7 @@
 }
 
 .new-order-alert-btn-accept {
-  background: #f59e0b;
+  background: var(--btn-warning-bg);
   color: #fff;
 }
 

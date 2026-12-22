@@ -183,7 +183,7 @@
 .no-data {
   text-align: center;
   padding: 48px 24px;
-  color: #6b7280;
+  color: var(--text-muted);
 }
 
 /* Actions */
@@ -286,7 +286,7 @@
 
 .pagination-info-text {
   font-size: 0.875rem;
-  color: #6b7280;
+  color: var(--text-muted);
   font-weight: 500;
 }
 
@@ -314,7 +314,7 @@
 }
 
 .pagination-btn:disabled {
-  opacity: 0.5;
+  opacity: 0.65;
   cursor: not-allowed;
 }
 
@@ -327,13 +327,13 @@
 
 .page-size-label {
   font-size: 0.875rem;
-  color: #6b7280;
+  color: var(--text-muted);
   font-weight: 500;
 }
 
 .page-size-select {
   padding: 6px 10px;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--field-border);
   border-radius: 6px;
   font-size: 0.875rem;
   background: white;
@@ -342,7 +342,7 @@
 }
 
 .page-size-select:hover {
-  border-color: #9ca3af;
+  border-color: var(--field-border-hover);
 }
 
 .page-size-select:focus {
@@ -499,11 +499,11 @@
 
 [data-theme="dark"] .page-size-select {
   background: hsl(220, 25%, 17%);
-  border-color: rgba(0, 153, 255, 0.25);
+  border-color: var(--field-border);
   color: hsl(0, 0%, 92%);
 }
 [data-theme="dark"] .page-size-select:hover {
-  border-color: rgba(0, 153, 255, 0.5);
+  border-color: var(--field-border-hover);
 }
 [data-theme="dark"] .page-size-select:focus {
   border-color: #0099ff;

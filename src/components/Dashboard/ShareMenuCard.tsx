@@ -54,20 +54,20 @@ const ShareMenuCard: React.FC = () => {
   return (
     <div
       style={{
-        background: "#fff", border: "1px solid #e5e7eb", borderRadius: 12,
+        background: "var(--card-bg)", border: "1px solid var(--border-subtle)", borderRadius: 12,
         padding: 16, marginTop: 12,
       }}
     >
-      <div style={{ fontSize: 15, fontWeight: 700, color: "#111827", marginBottom: 4 }}>
+      <div style={{ fontSize: 15, fontWeight: 700, color: "var(--text-strong)", marginBottom: 4 }}>
         📣 Compartilhe o link do seu cardápio
       </div>
-      <div style={{ fontSize: 13, color: "#6b7280", marginBottom: 10 }}>
+      <div style={{ fontSize: 13, color: "var(--text-muted)", marginBottom: 10 }}>
         Mande pros seus clientes no WhatsApp, Instagram e onde quiser.
       </div>
       <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
         <code style={{
-          flex: "1 1 240px", background: "#f3f4f6", borderRadius: 6, padding: "8px 12px",
-          fontSize: 13, color: "#374151", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap",
+          flex: "1 1 240px", background: "var(--table-strip-bg)", borderRadius: 6, padding: "8px 12px",
+          fontSize: 13, color: "var(--text-label)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap",
         }}>
           {url}
         </code>
@@ -86,7 +86,7 @@ const ShareMenuCard: React.FC = () => {
           style={{
             display: "flex", alignItems: "center", gap: 6, border: "none", borderRadius: 6,
             padding: "8px 14px", cursor: "pointer", fontSize: 14,
-            background: "#16a34a", color: "#fff",
+            background: "var(--btn-success-bg)", color: "#fff",
           }}
         >
           <FiShare2 /> Compartilhar

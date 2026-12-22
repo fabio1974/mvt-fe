@@ -156,7 +156,7 @@ const MyStoreCard: React.FC<MyStoreCardProps> = ({ isOpenOverride }) => {
             />
           ) : (
             <div
-              style={{ width: 44, height: 44, borderRadius: "50%", background: "#f59e0b", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: 20, flexShrink: 0 }}
+              style={{ width: 44, height: 44, borderRadius: "50%", background: "var(--btn-warning-bg)", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: 20, flexShrink: 0 }}
             >
               {store.name.charAt(0)}
             </div>

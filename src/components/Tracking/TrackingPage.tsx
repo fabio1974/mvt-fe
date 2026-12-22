@@ -1,6 +1,7 @@
 import { useEffect, useState, useCallback, useRef } from "react";
 import { useParams } from "react-router-dom";
-import { GoogleMap, useJsApiLoader, Marker, Polyline } from "@react-google-maps/api";
+import { GoogleMap, Marker, Polyline } from "@react-google-maps/api";
+import { useGoogleMaps } from "../../services/maps/googleMaps";
 import BrandMark from "../Brand/BrandMark";
 import BrandName from "../Brand/BrandName";
 import "./TrackingPage.css";
@@ -96,9 +97,8 @@ function TrackingPage() {
   const [loading, setLoading] = useState(true);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  const { isLoaded } = useJsApiLoader({
-    googleMapsApiKey: import.meta.env.VITE_GOOGLE_MAPS_API_KEY || "",
-  });
+  // Mesmo carregador (e mesmas opções) das outras telas: opções diferentes quebram o carregamento.
+  const { isLoaded } = useGoogleMaps();
 
   const fetchTracking = useCallback(async () => {
     if (!token) return;
@@ -150,7 +150,7 @@ function TrackingPage() {
         <div className="tracking-error-icon">📦</div>
         <h2>Rastreamento não encontrado</h2>
         <p>{error || "Este link de rastreamento é inválido ou expirou."}</p>
-        <a href="/" className="tracking-home-link">Ir para o <BrandName /></a>
+        <a href="/" className="tracking-home-link">Ir para o Zapi10</a>
       </div>
     );
   }

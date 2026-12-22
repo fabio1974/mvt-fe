@@ -79,7 +79,7 @@
   color: #ef4444;
 }
 .wallet-retry-btn {
-  background: #10b981;
+  background: var(--btn-success-bg);
   color: white;
   border: none;
   border-radius: 8px;
@@ -91,7 +91,7 @@
 
 /* Total card */
 .wallet-total-card {
-  background: #10b981;
+  background: var(--btn-success-bg);
   border-radius: 16px;
   padding: 24px;
   display: flex;

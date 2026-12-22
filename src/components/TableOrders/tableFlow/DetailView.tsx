@@ -3,7 +3,7 @@ import { FiArrowLeft, FiEdit2, FiPlus, FiSend, FiX } from "react-icons/fi";
 import { useNavigate } from "react-router-dom";
 import { api } from "../../../services/api";
 import { getUserId, getUserName } from "../../../utils/auth";
-import { printRound, getSavedBridgeUrl } from "../../../services/printBridge";
+import { printOrNotify } from "../../../services/printBridge";
 import ItemsTableSection from "./ItemsTableSection";
 import {
   ORDER_STATUS_COLORS,
@@ -163,8 +163,9 @@ export default function DetailView(props: FlowViewProps) {
       const printSource = workingOrder ?? created;
       // Flag do estabelecimento (server-side): se false, pula toda impressão automática.
       const autoPrintEnabled = (printSource as { storeAutoPrintEnabled?: boolean })?.storeAutoPrintEnabled !== false;
-      if (autoPrintEnabled && getSavedBridgeUrl()) {
-        const r = await printRound({
+      if (autoPrintEnabled) {
+        // Não segura o envio: se a rodada não sair, fica um aviso na tela com "Imprimir pelo navegador".
+        void printOrNotify({ type: "round", data: {
           orderId: printSource?.id ?? null,
           tableNumber: table.number,
           establishmentName: printSource?.storeName ?? "",
@@ -184,8 +185,7 @@ export default function DetailView(props: FlowViewProps) {
             commandLabel: labelForCommand(it.commandId),
           })),
           notes: receiptNotes,
-        });
-        if (!r.ok) console.warn("[BridgePrint] round print falhou:", r.error);
+        } }, { label: `Rodada da mesa ${table.number}`, whenNoBridge: "skip" });
       }
 
       // 4. Reset + refresh
@@ -462,7 +462,7 @@ export default function DetailView(props: FlowViewProps) {
       {hasChanges && (
         <div className="tfe-footer">
           <div style={{ flex: 1 }}>
-            <div style={{ fontSize: 11, color: "#64748b" }}>
+            <div style={{ fontSize: 11, color: "var(--text-muted)" }}>
               {pendingCount > 0 && <span style={{ color: "#8b5cf6", fontWeight: 700 }}>+{pendingCount}</span>}
               {pendingCount > 0 && cancelledItemIds.size > 0 && " | "}
               {cancelledItemIds.size > 0 && <span style={{ color: "#ef4444", fontWeight: 700 }}>−{cancelledItemIds.size}</span>}

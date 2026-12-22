@@ -69,15 +69,15 @@ const MultiSelectDropdown: React.FC<MultiSelectDropdownProps> = ({
       {open && (
         <div style={{
           position: "absolute", top: "100%", left: 0, minWidth: "100%", zIndex: 50,
-          marginTop: "4px", border: "1px solid #d1d5db", borderRadius: "6px",
-          backgroundColor: "#fff", boxShadow: "0 4px 6px -1px rgba(0,0,0,0.1)",
+          marginTop: "4px", border: "1px solid var(--border-subtle)", borderRadius: "6px",
+          backgroundColor: "var(--card-bg)", boxShadow: "0 4px 6px -1px rgba(0,0,0,0.1)",
           maxHeight: "240px", overflowY: "auto",
         }}>
           <label style={{
             display: "flex", alignItems: "center", gap: "8px",
             padding: "8px 12px", cursor: "pointer", fontSize: "13px",
-            fontWeight: 600, color: "#4b5563", whiteSpace: "nowrap",
-            borderBottom: "1px solid #e5e7eb", backgroundColor: "#f9fafb",
+            fontWeight: 600, color: "var(--text-label)", whiteSpace: "nowrap",
+            borderBottom: "1px solid var(--border-subtle)", backgroundColor: "var(--table-strip-bg)",
           }}>
             <input
               type="checkbox"

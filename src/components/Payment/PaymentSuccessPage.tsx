@@ -62,7 +62,7 @@ export default function PaymentSuccessPage() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#f8f9fa",
+          backgroundColor: "var(--table-strip-bg)",
         }}
       >
         <div className="text-center space-y-4">
@@ -80,7 +80,7 @@ export default function PaymentSuccessPage() {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        backgroundColor: "#f8f9fa",
+        backgroundColor: "var(--table-strip-bg)",
         padding: "20px",
       }}
     >

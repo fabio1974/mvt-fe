@@ -19,11 +19,13 @@
 
 a {
   font-weight: 500;
-  color: #646cff;
+  color: var(--text-link, #1d4ed8); /* #646cff dava 4.3:1 no claro */
   text-decoration: inherit;
 }
-a:hover {
-  color: #747bff;
+/* :where() zera a especificidade: antes `a:hover` ganhava da classe do link-botão
+   e pintava o texto de lilás sobre o fundo azul/laranja (1.3:1). */
+:where(a:hover) {
+  color: var(--text-link, #1d4ed8);
 }
 
 html {
@@ -59,6 +61,11 @@ button {
 }
 button:hover {
   border-color: #646cff;
+}
+/* Tema escuro: botão sem estilo próprio não pode herdar o fundo claro acima
+   (o texto herdado agora é claro). :where() mantém a especificidade de `button`. */
+:where(:root[data-theme="dark"]) button {
+  background-color: hsl(220, 25%, 17%);
 }
 button:focus,
 button:focus-visible {
@@ -127,8 +134,9 @@ button:focus-visible {
     --sidebar-group-header-hover-bg: linear-gradient(135deg, rgba(59, 130, 246, 0.25), rgba(245, 158, 11, 0.15));
     --sidebar-text: hsl(220, 20%, 30%);
     --sidebar-text-sub: hsl(220, 20%, 35%);
-    --sidebar-text-hover: #3b82f6;
+    --sidebar-text-hover: #1d4ed8; /* #3b82f6 dava 2.5:1 sobre o item em hover */
     --sidebar-accent: #3b82f6;
+    --sidebar-accent-text: #1d4ed8; /* texto/ícone de destaque sobre o item */
     --sidebar-accent-strong: #2563eb;
     --sidebar-accent-2: #f59e0b;
     --sidebar-shadow: 4px 0 16px -4px rgba(0,0,0,0.08);
@@ -141,9 +149,57 @@ button:focus-visible {
     --table-strip-bg: #f1f5f9;
     --text-strong: #1e293b;
     --text-label: #475569;
-    --text-muted: #64748b;
+    --text-muted: #566275; /* >= 4.5:1 até sobre #e2e8f0 */
     --surface-inset: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+
+    /* Tokens de contraste (WCAG AA), tema claro. Use-os em vez de hex soltos:
+       texto >= 4.5:1, ícone e borda de campo >= 3:1 sobre o fundo do tema. */
+    --text-faint: #6b7280;          /* texto de apoio (ids, "—", dicas) */
+    --border-subtle: #e2e8f0;       /* divisórias e contornos de cartão (não de campo) */
+    --surface-selected: #eff6ff;    /* item selecionado / hover azul */
+    --surface-danger: #fef2f2;      /* hover de ação destrutiva */
+    --surface-success: #ecfdf5;
+    /* Apelidos usados em telas antigas (antes ficavam indefinidos e caíam no fallback) */
+    --text-primary: var(--text-strong);
+    --text-secondary: var(--text-muted);
+    --primary-color: var(--btn-primary-bg);
+    --primary-dark: var(--btn-primary-bg-hover);
+    --danger: var(--text-danger);
+    --text-link: #1d4ed8;
+    --text-danger: #b91c1c;
+    --text-success: #15803d;
+    --text-warning: #b45309;
+    --field-border: #7d8898;
+    --field-border-hover: #5b6778;
+    --field-placeholder: #6b7280;
+    --field-disabled-bg: #f3f4f6;
+    --field-disabled-text: #4b5563;
+    --icon-muted: #6b7280;
+    --btn-primary-bg: #2563eb;      /* texto branco: 5.2:1 */
+    --btn-primary-bg-hover: #1d4ed8;
+    --btn-primary-bg-active: #1e40af;
+    --btn-success-bg: #047857;
+    --btn-success-bg-hover: #065f46;
+    --btn-danger-bg: #dc2626;
+    --btn-danger-bg-hover: #b91c1c;
+    --btn-warning-bg: #b45309;
+    --btn-warning-bg-hover: #92400e;
+    --badge-count-bg: #dc2626;      /* bolinha de contagem, texto branco */
+    /* Ícones coloridos do menu lateral (>= 3:1 sobre o fundo do item, inclusive no hover) */
+    --sb-ic-blue: #2563eb;
+    --sb-ic-blue-strong: #1d4ed8;
+    --sb-ic-purple: #7c3aed;
+    --sb-ic-green: #15803d;
+    --sb-ic-emerald: #047857;
+    --sb-ic-amber: #b45309;
+    --sb-ic-cyan: #0e7490;
+    --sb-ic-indigo: #4f46e5;
+    --sb-ic-orange: #c2410c;
+    --sb-ic-red: #dc2626;
+    --sb-ic-pink: #be185d;
   }
+
+
 
   /* Dark theme body/html background (aplica sempre que data-theme="dark") */
   :root[data-theme="dark"],
@@ -169,9 +225,10 @@ button:focus-visible {
     --sidebar-group-header-hover-bg: linear-gradient(135deg, rgba(0, 153, 255, 0.32), rgba(245, 158, 11, 0.18));
     --sidebar-text: hsl(0, 0%, 95%);
     --sidebar-text-sub: hsl(220, 15%, 78%);
-    --sidebar-text-hover: #0099ff;
+    --sidebar-text-hover: #8fd0ff; /* #0099ff dava 3.3:1 sobre o item em hover */
     --sidebar-accent: #0099ff;
     --sidebar-accent-strong: #00bbff;
+    --sidebar-accent-text: #8fd0ff;
     --sidebar-accent-2: #f59e0b;
     --sidebar-shadow: 4px 0 24px -4px rgba(0, 153, 255, 0.15);
 
@@ -193,8 +250,67 @@ button:focus-visible {
     --text-muted: hsl(220, 15%, 75%);
     --surface-inset: linear-gradient(135deg, rgba(0, 153, 255, 0.15) 0%, rgba(0, 153, 255, 0.25) 100%);
 
+    /* Tokens de contraste (WCAG AA), tema escuro */
+    --text-faint: hsl(220, 15%, 70%);
+    --border-subtle: rgba(0, 153, 255, 0.22);
+    --surface-selected: rgba(0, 153, 255, 0.16);
+    --surface-danger: rgba(239, 68, 68, 0.16);
+    --surface-success: rgba(16, 185, 129, 0.16);
+    --text-link: #7cc4ff;
+    --text-danger: #fca5a5;
+    --text-success: #6ee7b7;
+    --text-warning: #fcd34d;
+    --field-border: #6583ad;
+    --field-border-hover: #8fb0de;
+    --field-placeholder: hsl(220, 15%, 68%);
+    --field-disabled-bg: hsl(220, 25%, 8%);
+    --field-disabled-text: hsl(220, 15%, 70%);
+    --icon-muted: hsl(220, 15%, 70%);
+    --btn-primary-bg: #0077cc;      /* texto branco: 4.7:1 (o #0099ff dava 3.0) */
+    --btn-primary-bg-hover: #0066b3;
+    --btn-primary-bg-active: #005999;
+    --btn-success-bg: #047857;
+    --btn-success-bg-hover: #065f46;
+    --btn-danger-bg: #dc2626;
+    --btn-danger-bg-hover: #b91c1c;
+    --btn-warning-bg: #b45309;
+    --btn-warning-bg-hover: #92400e;
+    --badge-count-bg: #dc2626;
+    --sb-ic-blue: #60a5fa;
+    --sb-ic-blue-strong: #60a5fa;
+    --sb-ic-purple: #b79cfb;
+    --sb-ic-green: #4ade80;
+    --sb-ic-emerald: #34d399;
+    --sb-ic-amber: #fbbf24;
+    --sb-ic-cyan: #22d3ee;
+    --sb-ic-indigo: #a5b4fc;
+    --sb-ic-orange: #fb923c;
+    --sb-ic-red: #f87171;
+    --sb-ic-pink: #f472b6;
+
     color-scheme: dark;
   }
+}
+
+/* Tema escuro, FORA do @layer: o `:root` lá do topo não tem camada e ganhava das
+   regras em camada, então o texto herdado continuava navy (1.2:1) e os controles
+   nativos continuavam claros. */
+:root[data-theme="dark"] {
+  color: hsl(0, 0%, 92%);
+  color-scheme: dark;
+}
+/* Campo sem classe própria no tema escuro (especificidade zero: classe e inline ganham). */
+:where(:root[data-theme="dark"]) :where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]), select, textarea) {
+  background-color: hsl(220, 25%, 10%);
+  color: hsl(0, 0%, 92%);
+  border-color: var(--field-border);
+}
+
+/* Placeholder com contraste nos dois temas (o padrão do navegador, #757575, dava 3.9:1 no escuro). */
+input::placeholder,
+textarea::placeholder {
+  color: var(--field-placeholder);
+  opacity: 1;
 }
 
 /* Utility Classes for Landing Page */

@@ -24,7 +24,7 @@ const ManagerCRUDPage: React.FC = () => {
         deliveryNegotiatedPercentage: (value: unknown) => {
           if (value == null || value === "") {
             return (
-              <span style={{ color: "#94a3b8", fontStyle: "italic" }}>
+              <span style={{ color: "var(--text-muted)", fontStyle: "italic" }}>
                 padrão site
               </span>
             );

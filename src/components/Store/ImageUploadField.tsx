@@ -57,11 +57,11 @@ const ImageUploadField: React.FC<ImageUploadFieldProps> = ({
         position: "relative",
         width: "100%",
         aspectRatio: String(aspectRatio),
-        border: "2px dashed #cbd5e1",
+        border: "2px dashed var(--border-subtle)",
         borderRadius: 12,
         overflow: "hidden",
         cursor: uploading ? "default" : "pointer",
-        background: "#f8fafc",
+        background: "var(--table-strip-bg)",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -88,7 +88,7 @@ const ImageUploadField: React.FC<ImageUploadFieldProps> = ({
           style={{ width: "100%", height: "100%", objectFit: "cover" }}
         />
       ) : (
-        <div style={{ textAlign: "center", color: "#64748b" }}>
+        <div style={{ textAlign: "center", color: "var(--text-muted)" }}>
           <FiCamera size={28} />
           <div style={{ fontSize: 13, marginTop: 4 }}>{label}</div>
         </div>

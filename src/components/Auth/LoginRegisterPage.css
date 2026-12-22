@@ -188,3 +188,16 @@
     padding: 10px 0;
   }
 }
+
+/* "Alterar senha" roda dentro do painel logado: segue o tema (no escuro o cartão
+   claro deixava os rótulos claros do formulário sobre fundo claro, 1.2:1). */
+.auth-panel--in-panel {
+  background: #f9f9f9;
+}
+[data-theme="dark"] .login-register-layout--in-panel,
+[data-theme="dark"] .auth-panel--in-panel {
+  background: transparent;
+}
+[data-theme="dark"] .auth-panel--in-panel .auth-tab.active {
+  color: #a5b4fc;
+}

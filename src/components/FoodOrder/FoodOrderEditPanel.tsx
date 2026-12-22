@@ -4,7 +4,7 @@ import { api } from "../../services/api";
 import { FormContainer, FormField, FormInput } from "../Common/FormComponents";
 import { buildStoreHeader, escapeHtml as escapeHtmlShared, PRINT_STYLES } from "./printHeader";
 import BridgePrintButton from "../Common/BridgePrintButton";
-import { printOrder as printOrderViaBridge, getSavedBridgeUrl } from "../../services/printBridge";
+import { printOrNotify } from "../../services/printBridge";
 import { getUserRole } from "../../utils/auth";
 import "./FoodOrderEditPanel.css";
 
@@ -157,8 +157,8 @@ const PAY_BADGE: Record<string, { label: string; bg: string; color: string }> = 
   PENDING: { label: "Pendente", bg: "#fef3c7", color: "#b45309" },
   PROCESSING: { label: "Processando", bg: "#fef3c7", color: "#b45309" },
   FAILED: { label: "Falhou", bg: "#fee2e2", color: "#b91c1c" },
-  CANCELLED: { label: "Cancelado", bg: "#f1f5f9", color: "#475569" },
-  EXPIRED: { label: "Expirado", bg: "#f1f5f9", color: "#475569" },
+  CANCELLED: { label: "Cancelado", bg: "#f1f5f9", color: "var(--text-label)" },
+  EXPIRED: { label: "Expirado", bg: "#f1f5f9", color: "var(--text-label)" },
   REFUNDED: { label: "Estornado", bg: "#f3e8ff", color: "#7e22ce" },
   PARTIALLY_REFUNDED: { label: "Estorno parcial", bg: "#f3e8ff", color: "#7e22ce" },
   SUCCEEDED: { label: "Concluído", bg: "#dcfce7", color: "#15803d" },
@@ -166,8 +166,8 @@ const PAY_BADGE: Record<string, { label: string; bg: string; color: string }> = 
   EXECUTED: { label: "Executado", bg: "#dcfce7", color: "#15803d" },
 };
 const payBadge = (status: string | null | undefined): React.ReactNode => {
-  if (!status) return <span style={{ color: "#94a3b8" }}>—</span>;
-  const ui = PAY_BADGE[status] ?? { label: status, bg: "#f1f5f9", color: "#475569" };
+  if (!status) return <span style={{ color: "var(--text-muted)" }}>—</span>;
+  const ui = PAY_BADGE[status] ?? { label: status, bg: "#f1f5f9", color: "var(--text-label)" };
   return <span className="fop-pay-badge" style={{ background: ui.bg, color: ui.color }}>{ui.label}</span>;
 };
 const PAY_METHOD: Record<string, string> = {
@@ -344,11 +344,9 @@ const FoodOrderEditPanel: React.FC<Props> = ({ orderId, viewMode, onBack }) => {
     if (shouldPrint && order) silentPrintViaBridge(order.id);
   };
 
-  /** Auto-print silencioso via bridge (sem alert se falhar). */
-  const silentPrintViaBridge = async (id: number) => {
-    if (!getSavedBridgeUrl()) return;
-    const r = await printOrderViaBridge(id, "80mm");
-    if (!r.ok) console.warn("[BridgePrint] auto-print falhou:", r.error);
+  /** Impressão no aceite. Não segura a tela; se não sair, fica um aviso com "Imprimir pelo navegador". */
+  const silentPrintViaBridge = (id: number) => {
+    void printOrNotify({ type: "order", orderId: id }, { label: `Pedido #${id}`, whenNoBridge: "browser" });
   };
 
   const handleAction = async (action: string) => {
@@ -390,7 +388,7 @@ const FoodOrderEditPanel: React.FC<Props> = ({ orderId, viewMode, onBack }) => {
 
   const currentIdx = STATUS_ORDER.indexOf(order.status);
   const isTerminal = order.status === "COMPLETED" || order.status === "CANCELLED";
-  const statusInfo = STATUS_LABELS[order.status] || { label: order.status, color: "#6b7280", icon: "📋" };
+  const statusInfo = STATUS_LABELS[order.status] || { label: order.status, color: "var(--text-muted)", icon: "📋" };
 
   return (
     <div className="fop-layout">
@@ -476,7 +474,7 @@ const FoodOrderEditPanel: React.FC<Props> = ({ orderId, viewMode, onBack }) => {
               className="fop-status-btn next"
               style={{
                 borderColor: "#10b981",
-                backgroundColor: "#10b981",
+                backgroundColor: "var(--btn-success-bg)",
                 color: "#fff",
               }}
               disabled={updating}
@@ -505,7 +503,7 @@ const FoodOrderEditPanel: React.FC<Props> = ({ orderId, viewMode, onBack }) => {
             style={{
               borderColor: "#94a3b8",
               backgroundColor: "transparent",
-              color: "#475569",
+              color: "var(--text-label)",
             }}
             disabled={updating}
             onClick={onBack}
@@ -521,7 +519,7 @@ const FoodOrderEditPanel: React.FC<Props> = ({ orderId, viewMode, onBack }) => {
         <div className="fop-header">
           <h2>Pedido #{order.id}</h2>
           {order.status !== "PLACED" && order.status !== "CANCELLED" && (
-            <BridgePrintButton orderId={order.id} paperWidth="80mm" label="Imprimir" />
+            <BridgePrintButton orderId={order.id} label="Imprimir" />
           )}
           <span className="fop-badge" style={{ backgroundColor: statusInfo.color }}>
             {statusInfo.icon} {statusInfo.label}
@@ -734,16 +732,16 @@ const FoodOrderEditPanel: React.FC<Props> = ({ orderId, viewMode, onBack }) => {
                         <td>
                           <div style={{ display: "flex", alignItems: "stretch", gap: 16 }}>
                             {/* Split esquerdo (50%): nome principal centralizado horizontal e verticalmente */}
-                            <div style={{ flex: 1, minWidth: 0, display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center", fontWeight: 600, color: "#1e293b" }}>
+                            <div style={{ flex: 1, minWidth: 0, display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center", fontWeight: 600, color: "var(--text-strong)" }}>
                               {cleanName}
                             </div>
                             {/* Split direito (50%): composição, alinhada à esquerda */}
-                            <div style={{ flex: 1, minWidth: 0, textAlign: "left", fontSize: 13, lineHeight: 1.55, color: "#475569", borderLeft: "1px solid #e2e8f0", paddingLeft: 16 }}>
+                            <div style={{ flex: 1, minWidth: 0, textAlign: "left", fontSize: 13, lineHeight: 1.55, color: "var(--text-label)", borderLeft: "1px solid var(--border-subtle)", paddingLeft: 16 }}>
                               {detailLines.map((d) => (
                                 <div key={d.id}>{d.text}</div>
                               ))}
                               {obsText && (
-                                <div style={{ marginTop: 2, fontStyle: "italic", color: "#64748b" }}>
+                                <div style={{ marginTop: 2, fontStyle: "italic", color: "var(--text-muted)" }}>
                                   📝 {obsText}
                                 </div>
                               )}

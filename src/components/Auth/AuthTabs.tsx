@@ -241,7 +241,7 @@ export default function AuthTabs() {
   const linkButtonStyles: React.CSSProperties = {
     background: "none",
     border: "none",
-    color: "#3b82f6",
+    color: "#1d4ed8",
     fontWeight: 500,
     cursor: "pointer",
     textDecoration: "underline",
@@ -264,7 +264,7 @@ export default function AuthTabs() {
     margin: "16px 0",
   };
   const dividerLine: React.CSSProperties = { flex: 1, height: 1, background: "#e5e7eb" };
-  const dividerText: React.CSSProperties = { color: "#9ca3af", fontSize: "0.85rem" };
+  const dividerText: React.CSSProperties = { color: "#6b7280", fontSize: "0.85rem" };
 
   // Botão secundário "Preencher Cadastro" — neutro/outline pra não competir com o do Google.
   const fillFormButtonStyles: React.CSSProperties = {

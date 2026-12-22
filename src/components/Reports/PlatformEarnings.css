@@ -8,7 +8,7 @@
 .pe-tabs {
   display: flex;
   gap: 0.5rem;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--border-subtle);
   margin-bottom: 1rem;
 }
 .pe-tab {
@@ -20,11 +20,11 @@
   border-bottom: 2px solid transparent;
   padding: 0.6rem 0.9rem;
   font-weight: 600;
-  color: #6b7280;
+  color: var(--text-muted);
   cursor: pointer;
 }
 .pe-tab.active {
-  color: #1d4ed8;
+  color: var(--text-link);
   border-bottom-color: #1d4ed8;
 }
 
@@ -38,16 +38,16 @@
 }
 .pe-seg {
   display: inline-flex;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--border-subtle);
   border-radius: 8px;
   overflow: hidden;
 }
 .pe-seg-btn {
-  background: #fff;
+  background: var(--card-bg);
   border: none;
   padding: 0.5rem 0.9rem;
   font-weight: 600;
-  color: #475569;
+  color: var(--text-label);
   cursor: pointer;
 }
 .pe-seg-btn.active {
@@ -64,17 +64,17 @@
   flex-direction: column;
   font-size: 0.78rem;
   font-weight: 600;
-  color: #64748b;
+  color: var(--text-muted);
   gap: 0.25rem;
 }
 .pe-dates input,
 .pe-select {
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--field-border);
   border-radius: 6px;
   padding: 0.45rem 0.6rem;
   font-size: 0.9rem;
-  color: #0f172a;
-  background: #fff;
+  color: var(--text-strong);
+  background: var(--card-bg);
 }
 .pe-select {
   min-width: 220px;
@@ -128,8 +128,8 @@
   margin-bottom: 1.25rem;
 }
 .pe-card {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: var(--table-strip-bg);
+  border: 1px solid var(--border-subtle);
   border-radius: 10px;
   padding: 0.85rem 1rem;
   display: flex;
@@ -138,29 +138,29 @@
 }
 .pe-card span {
   font-size: 0.78rem;
-  color: #64748b;
+  color: var(--text-muted);
   font-weight: 600;
 }
 .pe-card strong {
   font-size: 1.4rem;
-  color: #0f172a;
+  color: var(--text-strong);
 }
 .pe-card small {
   font-size: 0.72rem;
-  color: #94a3b8;
+  color: var(--text-muted);
 }
 .pe-card.highlight {
-  background: #ecfdf5;
+  background: var(--surface-success);
   border-color: #a7f3d0;
 }
 .pe-card.highlight strong {
-  color: #047857;
+  color: var(--text-success);
 }
 
 /* Tabela */
 .pe-table-wrap {
   overflow-x: auto;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--border-subtle);
   border-radius: 10px;
 }
 .pe-table {
@@ -172,11 +172,11 @@
 .pe-table td {
   padding: 0.6rem 0.85rem;
   text-align: left;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid var(--border-subtle);
 }
 .pe-table thead th {
-  background: #f8fafc;
-  color: #475569;
+  background: var(--table-strip-bg);
+  color: var(--text-label);
   font-weight: 700;
   font-size: 0.78rem;
   text-transform: uppercase;
@@ -189,16 +189,16 @@
 }
 .pe-table td.strong {
   font-weight: 700;
-  color: #047857;
+  color: var(--text-success);
 }
 .pe-table tfoot td {
-  background: #f8fafc;
+  background: var(--table-strip-bg);
   font-weight: 700;
-  color: #0f172a;
-  border-top: 2px solid #e2e8f0;
+  color: var(--text-strong);
+  border-top: 2px solid var(--border-subtle);
 }
 .pe-empty {
   text-align: center;
-  color: #94a3b8;
+  color: var(--text-muted);
   padding: 1.25rem;
 }

@@ -83,7 +83,7 @@ export default function SwitchAccountModal({ onClose, onSwitched }: Props) {
 
         <div style={{ display: "flex", alignItems: "center", gap: 12, margin: "14px 0" }}>
           <span style={{ flex: 1, height: 1, background: "#e5e7eb" }} />
-          <span style={{ color: "#9ca3af", fontSize: 13 }}>ou com e-mail</span>
+          <span style={{ color: "#6b7280", fontSize: 13 }}>ou com e-mail</span>
           <span style={{ flex: 1, height: 1, background: "#e5e7eb" }} />
         </div>
 
@@ -141,7 +141,7 @@ const iconBtn: React.CSSProperties = { border: "none", background: "transparent"
 const input: React.CSSProperties = {
   width: "100%",
   padding: "11px 12px",
-  border: "1px solid #d1d5db",
+  border: "1px solid var(--field-border)",
   borderRadius: 10,
   fontSize: 15,
   boxSizing: "border-box",

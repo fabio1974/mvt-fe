@@ -31,6 +31,8 @@ import {
   FiBookOpen,
   FiShoppingCart,
   FiUserPlus,
+  FiPlusCircle,
+  FiClock,
 } from "react-icons/fi";
 import "./Sidebar.css";
 
@@ -53,31 +55,31 @@ const menuStructure: (MenuItem | MenuGroup)[] = [
   // Início - visível para todos
   {
     label: "Início",
-    icon: <FiHome size={22} color="#60a5fa" />,
+    icon: <FiHome size={22} color="var(--sb-ic-blue)" />,
     path: "/",
   },
   // Grupo - promovido para menu principal (apenas ORGANIZER)
   {
     label: "Grupo",
-    icon: <FiSettings size={22} color="#60a5fa" />,
+    icon: <FiSettings size={22} color="var(--sb-ic-blue)" />,
     path: "/organizacao",
     roles: ["ROLE_ORGANIZER"],
   },
   // Gerente convida loja e motorista (já entram no grupo dele)
   {
     label: "Convidar",
-    icon: <FiUserPlus size={22} color="#8b5cf6" />,
+    icon: <FiUserPlus size={22} color="var(--sb-ic-purple)" />,
     roles: ["ROLE_ORGANIZER"],
     items: [
       {
         label: "Convidar estabelecimento",
-        icon: <FiUserPlus size={22} color="#16a34a" />,
+        icon: <FiUserPlus size={22} color="var(--sb-ic-green)" />,
         path: "/estabelecimentos/convidar",
         roles: ["ROLE_ORGANIZER"],
       },
       {
         label: "Convidar motorista",
-        icon: <FiUserPlus size={22} color="#60a5fa" />,
+        icon: <FiUserPlus size={22} color="var(--sb-ic-blue)" />,
         path: "/motoristas/convidar",
         roles: ["ROLE_ORGANIZER"],
       },
@@ -86,61 +88,94 @@ const menuStructure: (MenuItem | MenuGroup)[] = [
   // Itens de primeiro nível (ordem alfabética)
   {
     label: "Corridas",
-    icon: <FiPackage size={22} color="#60a5fa" />,
+    icon: <FiPackage size={22} color="var(--sb-ic-blue)" />,
     path: "/deliveries",
-    roles: ["ROLE_ADMIN", "ROLE_ORGANIZER", "ROLE_COURIER", "ROLE_CLIENT", "CLIENT", "ROLE_CUSTOMER", "CUSTOMER"],
+    // ROLE_CLIENT (loja) usa o grupo "Entregas" abaixo, do painel novo.
+    roles: ["ROLE_ADMIN", "ROLE_ORGANIZER", "ROLE_COURIER", "CLIENT", "ROLE_CUSTOMER", "CUSTOMER"],
+  },
+  // Painel da loja (só ROLE_CLIENT): pedir, acompanhar, pagar e histórico
+  {
+    label: "Entregas",
+    icon: <FiPackage size={22} color="var(--sb-ic-blue)" />,
+    roles: ["ROLE_CLIENT"],
+    items: [
+      {
+        label: "Pedir entrega",
+        icon: <FiPlusCircle size={22} color="var(--sb-ic-blue-strong)" />,
+        path: "/loja/pedir-entrega",
+        roles: ["ROLE_CLIENT"],
+      },
+      {
+        label: "Minhas entregas",
+        icon: <FiTruck size={22} color="var(--sb-ic-blue)" />,
+        path: "/loja/entregas",
+        roles: ["ROLE_CLIENT"],
+      },
+      {
+        label: "Pagar entregas",
+        icon: <FiDollarSign size={22} color="var(--sb-ic-emerald)" />,
+        path: "/loja/pagar",
+        roles: ["ROLE_CLIENT"],
+      },
+      {
+        label: "Histórico de entregas",
+        icon: <FiClock size={22} color="var(--sb-ic-purple)" />,
+        path: "/loja/historico",
+        roles: ["ROLE_CLIENT"],
+      },
+    ],
   },
   // Grupo Pessoas (apenas ADMIN)
   {
     label: "Pessoas",
-    icon: <FiUsers size={22} color="#60a5fa" />,
+    icon: <FiUsers size={22} color="var(--sb-ic-blue)" />,
     roles: ["ROLE_ADMIN"],
     items: [
       {
         label: "Clientes",
-        icon: <FiShoppingBag size={22} color="#60a5fa" />,
+        icon: <FiShoppingBag size={22} color="var(--sb-ic-blue)" />,
         path: "/estabelecimentos",
         roles: ["ROLE_ADMIN"],
       },
       {
         label: "Gerentes",
-        icon: <FiUsers size={22} color="#8b5cf6" />,
+        icon: <FiUsers size={22} color="var(--sb-ic-purple)" />,
         path: "/gerentes",
         roles: ["ROLE_ADMIN"],
       },
       {
         label: "Convidar gerente",
-        icon: <FiUserPlus size={22} color="#8b5cf6" />,
+        icon: <FiUserPlus size={22} color="var(--sb-ic-purple)" />,
         path: "/gerentes/convidar",
         roles: ["ROLE_ADMIN"],
       },
       {
         label: "Convidar estabelecimento",
-        icon: <FiUserPlus size={22} color="#16a34a" />,
+        icon: <FiUserPlus size={22} color="var(--sb-ic-green)" />,
         path: "/estabelecimentos/convidar",
         roles: ["ROLE_ADMIN"],
       },
       {
         label: "Convidar motorista",
-        icon: <FiUserPlus size={22} color="#60a5fa" />,
+        icon: <FiUserPlus size={22} color="var(--sb-ic-blue)" />,
         path: "/motoristas/convidar",
         roles: ["ROLE_ADMIN"],
       },
       {
         label: "Convidar garçom",
-        icon: <FiUserPlus size={22} color="#f59e0b" />,
+        icon: <FiUserPlus size={22} color="var(--sb-ic-amber)" />,
         path: "/garcons/convidar",
         roles: ["ROLE_ADMIN"],
       },
       {
         label: "Grupos",
-        icon: <FiBriefcase size={22} color="#60a5fa" />,
+        icon: <FiBriefcase size={22} color="var(--sb-ic-blue)" />,
         path: "/organizacao/gerenciar",
         roles: ["ROLE_ADMIN"],
       },
       {
         label: "Motoristas / Entregadores",
-        icon: <FiTruck size={22} color="#60a5fa" />,
+        icon: <FiTruck size={22} color="var(--sb-ic-blue)" />,
         path: "/motoboy",
         roles: ["ROLE_ADMIN"],
       },
@@ -148,31 +183,31 @@ const menuStructure: (MenuItem | MenuGroup)[] = [
   },
   {
     label: "Pedidos",
-    icon: <FiShoppingBag size={22} color="#f59e0b" />,
+    icon: <FiShoppingBag size={22} color="var(--sb-ic-amber)" />,
     path: "/pedidos",
     roles: ["ROLE_ADMIN", "ROLE_CLIENT", "CLIENT"],
   },
   // Grupo Minha Loja (apenas CLIENT) — autogestão do estabelecimento
   {
     label: "Minha Loja",
-    icon: <FiShoppingCart size={22} color="#16a34a" />,
+    icon: <FiShoppingCart size={22} color="var(--sb-ic-green)" />,
     roles: ["ROLE_CLIENT", "CLIENT"],
     items: [
       {
         label: "Meu Cardápio",
-        icon: <FiBookOpen size={22} color="#f59e0b" />,
+        icon: <FiBookOpen size={22} color="var(--sb-ic-amber)" />,
         path: "/cardapio",
         roles: ["ROLE_CLIENT", "CLIENT"],
       },
       {
         label: "Configurar Loja",
-        icon: <FiSettings size={22} color="#60a5fa" />,
+        icon: <FiSettings size={22} color="var(--sb-ic-blue)" />,
         path: "/configurar-loja",
         roles: ["ROLE_CLIENT", "CLIENT"],
       },
       {
         label: "Convidar garçom",
-        icon: <FiUserPlus size={22} color="#f59e0b" />,
+        icon: <FiUserPlus size={22} color="var(--sb-ic-amber)" />,
         path: "/garcons/convidar",
         roles: ["ROLE_CLIENT", "CLIENT"],
       },
@@ -180,24 +215,24 @@ const menuStructure: (MenuItem | MenuGroup)[] = [
   },
   {
     label: "Caixa/Mesas",
-    icon: <FiInbox size={22} color="#16a34a" />,
+    icon: <FiInbox size={22} color="var(--sb-ic-green)" />,
     roles: ["ROLE_CLIENT", "CLIENT"],
     items: [
       {
         label: "Caixa",
-        icon: <FiInbox size={22} color="#16a34a" />,
+        icon: <FiInbox size={22} color="var(--sb-ic-green)" />,
         path: "/caixa",
         roles: ["ROLE_CLIENT", "CLIENT"],
       },
       {
         label: "Mesas",
-        icon: <FiGrid size={22} color="#8b5cf6" />,
+        icon: <FiGrid size={22} color="var(--sb-ic-purple)" />,
         path: "/mesas",
         roles: ["ROLE_CLIENT", "CLIENT"],
       },
       {
         label: "Relatório de Caixa",
-        icon: <FiFileText size={22} color="#10b981" />,
+        icon: <FiFileText size={22} color="var(--sb-ic-emerald)" />,
         path: "/relatorios/caixa",
         roles: ["ROLE_CLIENT", "CLIENT"],
       },
@@ -205,98 +240,98 @@ const menuStructure: (MenuItem | MenuGroup)[] = [
   },
   {
     label: "Pagamentos",
-    icon: <FiDollarSign size={22} color="#06b6d4" />,
+    icon: <FiDollarSign size={22} color="var(--sb-ic-cyan)" />,
     path: "/pagamentos",
     roles: ["ROLE_ADMIN", "ROLE_ORGANIZER", "ROLE_COURIER", "ROLE_CLIENT", "CLIENT", "ROLE_CUSTOMER", "CUSTOMER"],
   },
   {
     label: "Balanço Financeiro",
-    icon: <FiDollarSign size={22} color="#10b981" />,
+    icon: <FiDollarSign size={22} color="var(--sb-ic-emerald)" />,
     path: "/balanco-financeiro",
     roles: ["ROLE_ORGANIZER", "ORGANIZER"],
   },
   {
     label: "Meus Ganhos",
-    icon: <FiTrendingUp size={22} color="#10b981" />,
+    icon: <FiTrendingUp size={22} color="var(--sb-ic-emerald)" />,
     path: "/meus-ganhos",
     roles: ["ROLE_COURIER", "COURIER"],
   },
   {
     label: "Minha Carteira",
-    icon: <FiCreditCard size={22} color="#6366f1" />,
+    icon: <FiCreditCard size={22} color="var(--sb-ic-indigo)" />,
     path: "/minha-carteira",
     roles: ["ROLE_COURIER", "COURIER"],
   },
   {
     label: "Chave PIX",
-    icon: <FiZap size={22} color="#10b981" />,
+    icon: <FiZap size={22} color="var(--sb-ic-emerald)" />,
     path: "/chave-pix",
     roles: ["ROLE_COURIER", "COURIER", "ROLE_ORGANIZER", "ORGANIZER", "ROLE_CLIENT", "CLIENT"],
   },
   {
     label: "Meus Cartões",
-    icon: <FiCreditCard size={22} color="#8b5cf6" />,
+    icon: <FiCreditCard size={22} color="var(--sb-ic-purple)" />,
     path: "/meus-cartoes",
     roles: ["ROLE_CUSTOMER", "CUSTOMER"],
   },
   {
     label: "Preferências de Pagamento",
-    icon: <FiSettings size={22} color="#06b6d4" />,
+    icon: <FiSettings size={22} color="var(--sb-ic-cyan)" />,
     path: "/preferencias-pagamento",
     roles: ["ROLE_CUSTOMER", "CUSTOMER"],
   },
   {
     label: "Processar Pagamentos",
-    icon: <FiDollarSign size={22} color="#8b5cf6" />,
+    icon: <FiDollarSign size={22} color="var(--sb-ic-purple)" />,
     path: "/processar-pagamentos",
     roles: ["ROLE_ADMIN"],
   },
   {
     label: "Repasses",
-    icon: <FiAlertCircle size={22} color="#f97316" />,
+    icon: <FiAlertCircle size={22} color="var(--sb-ic-orange)" />,
     path: "/repasses",
     roles: ["ROLE_ADMIN"],
   },
   {
     label: "Ganhos",
-    icon: <FiTrendingUp size={22} color="#10b981" />,
+    icon: <FiTrendingUp size={22} color="var(--sb-ic-emerald)" />,
     path: "/ganhos",
     roles: ["ROLE_ADMIN"],
   },
   {
     label: "Zonas Especiais",
-    icon: <FiMapPin size={22} color="#ef4444" />,
+    icon: <FiMapPin size={22} color="var(--sb-ic-red)" />,
     path: "/zonas-especiais",
     roles: ["ROLE_ADMIN"],
   },
   {
     label: "Anúncios",
-    icon: <FiBell size={22} color="#3b82f6" />,
+    icon: <FiBell size={22} color="var(--sb-ic-blue)" />,
     path: "/anuncios",
     roles: ["ROLE_ADMIN"],
   },
   {
     label: "Marketing",
-    icon: <FiInstagram size={22} color="#ec4899" />,
+    icon: <FiInstagram size={22} color="var(--sb-ic-pink)" />,
     path: "/marketing",
     roles: ["ROLE_ADMIN"],
   },
   {
     label: "Cupons",
-    icon: <FiTag size={22} color="#10b981" />,
+    icon: <FiTag size={22} color="var(--sb-ic-emerald)" />,
     path: "/cupons",
     roles: ["ROLE_ADMIN"],
   },
   {
     label: "Versões Mobile",
-    icon: <FiSmartphone size={22} color="#06b6d4" />,
+    icon: <FiSmartphone size={22} color="var(--sb-ic-cyan)" />,
     path: "/versoes-mobile",
     roles: ["ROLE_ADMIN"],
   },
   // Fale Conosco / Suporte — visível pra todos os roles autenticados
   {
     label: "Fale Conosco",
-    icon: <FiMessageSquare size={22} color="#3b82f6" />,
+    icon: <FiMessageSquare size={22} color="var(--sb-ic-blue)" />,
     path: "/suporte",
   },
 ].sort((a, b) => {

@@ -16,10 +16,10 @@ import {
   type StatusFilter,
 } from "./organizerInvites";
 
-const cell: React.CSSProperties = { padding: "10px 12px", borderBottom: "1px solid #e5e7eb", textAlign: "left" };
+const cell: React.CSSProperties = { padding: "10px 12px", borderBottom: "1px solid var(--border-subtle)", textAlign: "left" };
 const card: React.CSSProperties = {
   background: "var(--card-bg, #fff)",
-  border: "1px solid #e5e7eb",
+  border: "1px solid var(--border-subtle)",
   borderRadius: 12,
   padding: 20,
   marginBottom: 20,
@@ -28,7 +28,7 @@ const input: React.CSSProperties = {
   width: "100%",
   boxSizing: "border-box",
   padding: "10px 12px",
-  border: "1px solid #cbd5e1",
+  border: "1px solid var(--field-border)",
   borderRadius: 8,
   fontSize: 14,
 };
@@ -91,7 +91,7 @@ const StoreTypeahead: React.FC<{ value: StoreOption | null; onChange: (s: StoreO
           role="listbox"
           style={{
             position: "absolute", zIndex: 10, left: 0, right: 0, margin: 0, padding: 0, listStyle: "none",
-            background: "#fff", border: "1px solid #cbd5e1", borderRadius: 8, maxHeight: 220, overflowY: "auto",
+            background: "var(--card-bg)", border: "1px solid var(--border-subtle)", borderRadius: 8, maxHeight: 220, overflowY: "auto",
           }}
         >
           {options.map((o) => (
@@ -106,7 +106,7 @@ const StoreTypeahead: React.FC<{ value: StoreOption | null; onChange: (s: StoreO
                 setOptions([]);
               }}
             >
-              {o.name} <span style={{ color: "#64748b" }}>({o.username})</span>
+              {o.name} <span style={{ color: "var(--text-muted)" }}>({o.username})</span>
             </li>
           ))}
         </ul>
@@ -219,7 +219,7 @@ const AccountInvitesPage: React.FC<{ kind?: InviteKind }> = ({ kind = "organizer
       <div style={{ padding: "0 4px" }}>
         <form style={card} onSubmit={send} aria-label={cfg.title}>
           <h3 style={{ marginTop: 0 }}>{cfg.title}</h3>
-          <p style={{ color: "#64748b", marginTop: 0 }}>{cfg.description}</p>
+          <p style={{ color: "var(--text-muted)", marginTop: 0 }}>{cfg.description}</p>
           {(target === "organization-optional" || target === "organization-required") && (
             <>
               <label style={{ display: "block", fontWeight: 600, marginBottom: 6 }} htmlFor="invite-org">
@@ -284,7 +284,7 @@ const AccountInvitesPage: React.FC<{ kind?: InviteKind }> = ({ kind = "organizer
                 borderRadius: 8,
                 color: "#fff",
                 fontWeight: 600,
-                background: "linear-gradient(90deg, #5b4cfa, #4c9aff)",
+                background: "linear-gradient(90deg, #5b4cfa, #2563eb)",
                 cursor: sending ? "not-allowed" : "pointer",
               }}
             >
@@ -304,7 +304,7 @@ const AccountInvitesPage: React.FC<{ kind?: InviteKind }> = ({ kind = "organizer
                 {result.convites.map((r) => {
                   const l = resultLabel(r);
                   return (
-                    <li key={r.email} style={{ padding: "6px 0", borderBottom: "1px solid #f1f5f9" }}>
+                    <li key={r.email} style={{ padding: "6px 0", borderBottom: "1px solid var(--border-subtle)" }}>
                       <strong>{r.email}</strong> — <span style={{ color: l.color }}>{l.text}</span>
                     </li>
                   );
@@ -351,7 +351,7 @@ const AccountInvitesPage: React.FC<{ kind?: InviteKind }> = ({ kind = "organizer
               type="button"
               onClick={load}
               title="Atualizar"
-              style={{ padding: "10px 12px", borderRadius: 8, border: "1px solid #cbd5e1", background: "transparent", cursor: "pointer" }}
+              style={{ padding: "10px 12px", borderRadius: 8, border: "1px solid var(--border-subtle)", background: "transparent", cursor: "pointer" }}
             >
               <FiRefreshCw />
             </button>
@@ -388,7 +388,7 @@ const AccountInvitesPage: React.FC<{ kind?: InviteKind }> = ({ kind = "organizer
                           {o.temporaryPassword ? (
                             <span style={{ color: "#b45309", fontWeight: 600 }}>Aguardando troca de senha</span>
                           ) : (
-                            <span style={{ color: "#16a34a", fontWeight: 600 }}>Ativo</span>
+                            <span style={{ color: "var(--text-success)", fontWeight: 600 }}>Ativo</span>
                           )}
                         </td>
                         <td style={cell}>{fmtDate(o.lastLogin)}</td>

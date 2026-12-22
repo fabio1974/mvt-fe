@@ -14,7 +14,7 @@ const StoreProfilePage: React.FC = () => {
 
   if (!isClient) {
     return (
-      <div style={{ padding: 20, textAlign: "center", color: "#64748b" }}>
+      <div style={{ padding: 20, textAlign: "center", color: "var(--text-muted)" }}>
         <p>Esta página é exclusiva para estabelecimentos (CLIENT).</p>
       </div>
     );

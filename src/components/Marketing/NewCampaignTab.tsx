@@ -137,10 +137,10 @@ const NewCampaignTab: React.FC<Props> = ({ campaigns, onCreated }) => {
       <form
         onSubmit={handleSubmit}
         style={{
-          background: "white",
+          background: "var(--card-bg)",
           padding: 20,
           borderRadius: 12,
-          border: "1px solid #e2e8f0",
+          border: "1px solid var(--border-subtle)",
           marginBottom: 24,
         }}
       >
@@ -201,7 +201,7 @@ const NewCampaignTab: React.FC<Props> = ({ campaigns, onCreated }) => {
                 ))}
               </select>
               {characters.length === 0 && (
-                <div style={{ fontSize: 11, color: "#94a3b8", marginTop: 4 }}>
+                <div style={{ fontSize: 11, color: "var(--text-muted)", marginTop: 4 }}>
                   Nenhum personagem cadastrado. Vá na aba <b>🎭 Personagens</b> primeiro.
                 </div>
               )}
@@ -227,7 +227,7 @@ const NewCampaignTab: React.FC<Props> = ({ campaigns, onCreated }) => {
               Estabelecimentos (opcional) — cria 1 campanha por loja, personalizada com nome + produtos
             </label>
             {stores.length === 0 ? (
-              <div style={{ fontSize: 12, color: "#94a3b8" }}>
+              <div style={{ fontSize: 12, color: "var(--text-muted)" }}>
                 Nenhuma loja ativa com cardápio (slug) encontrada.
               </div>
             ) : (
@@ -258,7 +258,7 @@ const NewCampaignTab: React.FC<Props> = ({ campaigns, onCreated }) => {
                   style={{
                     maxHeight: 180,
                     overflowY: "auto",
-                    border: "1px solid #e2e8f0",
+                    border: "1px solid var(--border-subtle)",
                     borderRadius: 8,
                     padding: 8,
                     display: "grid",
@@ -335,10 +335,10 @@ const NewCampaignTab: React.FC<Props> = ({ campaigns, onCreated }) => {
             <div
               key={c.id}
               style={{
-                background: "white",
+                background: "var(--card-bg)",
                 padding: 14,
                 borderRadius: 10,
-                border: "1px solid #e2e8f0",
+                border: "1px solid var(--border-subtle)",
                 marginBottom: 8,
                 display: "flex",
                 justifyContent: "space-between",
@@ -352,7 +352,7 @@ const NewCampaignTab: React.FC<Props> = ({ campaigns, onCreated }) => {
                 </div>
                 <div
                   style={{
-                    color: "#64748b",
+                    color: "var(--text-muted)",
                     fontSize: 13,
                     marginTop: 2,
                     overflow: "hidden",
@@ -415,14 +415,14 @@ const labelStyle: React.CSSProperties = {
   display: "block",
   fontSize: 13,
   fontWeight: 500,
-  color: "#475569",
+  color: "var(--text-label)",
   marginBottom: 4,
 };
 
 const inputStyle: React.CSSProperties = {
   width: "100%",
   padding: "8px 10px",
-  border: "1px solid #cbd5e1",
+  border: "1px solid var(--field-border)",
   borderRadius: 6,
   fontSize: 14,
   fontFamily: "inherit",

@@ -919,7 +919,7 @@ export const ArrayField: React.FC<ArrayFieldProps> = ({
               alignItems: "center",
               gap: "6px",
               padding: "8px 12px",
-              backgroundColor: "#3b82f6",
+              backgroundColor: "var(--btn-primary-bg)",
               color: "white",
               border: "none",
               borderRadius: "6px",
@@ -928,10 +928,10 @@ export const ArrayField: React.FC<ArrayFieldProps> = ({
               transition: "background-color 0.2s",
             }}
             onMouseOver={(e) =>
-              (e.currentTarget.style.backgroundColor = "#2563eb")
+              (e.currentTarget.style.backgroundColor = "var(--btn-primary-bg-hover)")
             }
             onMouseOut={(e) =>
-              (e.currentTarget.style.backgroundColor = "#3b82f6")
+              (e.currentTarget.style.backgroundColor = "var(--btn-primary-bg)")
             }
           >
             <FiPlus size={14} />
@@ -973,7 +973,7 @@ export const ArrayField: React.FC<ArrayFieldProps> = ({
                     {/* Drag handle */}
                     <FiMenu
                       size={14}
-                      style={{ color: "#9ca3af", cursor: "grab" }}
+                      style={{ color: "var(--text-muted)", cursor: "grab" }}
                     />
 
                     {/* Label do item */}
@@ -999,7 +999,7 @@ export const ArrayField: React.FC<ArrayFieldProps> = ({
                         backgroundColor: "transparent",
                         border: "none",
                         cursor: "pointer",
-                        color: "#6b7280",
+                        color: "var(--text-muted)",
                         display: "flex",
                         alignItems: "center",
                       }}

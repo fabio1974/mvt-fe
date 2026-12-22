@@ -74,7 +74,7 @@
   transition: all 0.2s;
 }
 .earnings-filter-tab.active {
-  background: #10b981;
+  background: var(--btn-success-bg);
   color: white;
 }
 
@@ -125,7 +125,7 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  background: #10b981;
+  background: var(--btn-success-bg);
   border-radius: 16px;
   padding: 20px 24px;
   margin-bottom: 20px;
@@ -261,8 +261,8 @@
   border-radius: 50%;
   flex-shrink: 0;
 }
-.earnings-dot.from { background: #10b981; }
-.earnings-dot.to   { background: #ef4444; }
+.earnings-dot.from { background: var(--btn-success-bg); }
+.earnings-dot.to   { background: var(--btn-danger-bg); }
 
 /* Chips */
 .earnings-card-chips {

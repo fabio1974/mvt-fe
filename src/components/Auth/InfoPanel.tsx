@@ -7,7 +7,7 @@ export default function InfoPanel() {
         Bem-vindo ao <BrandName />,{" "}
         <span
           style={{
-            background: "linear-gradient(90deg, #5b4cfa, #4c9aff)",
+            background: "linear-gradient(90deg, #5b4cfa, #2563eb)",
             WebkitBackgroundClip: "text",
             backgroundClip: "text",
             color: "transparent",

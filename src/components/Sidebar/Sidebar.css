@@ -65,7 +65,7 @@
 .sidebar-site-name {
   font-size: 1.1rem;
   font-weight: 700;
-  background: linear-gradient(135deg, #3b82f6, #f59e0b);
+  background: linear-gradient(135deg, #2563eb, #b45309);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -234,13 +234,13 @@
   background: var(--sidebar-sub-item-hover-bg);
   border-left-color: var(--sidebar-accent);
   transform: translateX(6px);
-  color: var(--sidebar-accent-strong);
+  color: var(--sidebar-accent-text);
 }
 
 .sidebar-sub-item.active {
   background: var(--sidebar-sub-item-active-bg);
   border-left-color: var(--sidebar-accent-2);
-  color: var(--sidebar-accent);
+  color: var(--sidebar-accent-text);
   font-weight: 600;
 }
 
@@ -302,7 +302,7 @@
 
 /* Item Eventos (Admin) com destaque especial */
 .sidebar-menu-item[data-item="Eventos"] {
-  background: linear-gradient(135deg, #3b82f6, #f59e0b);
+  background: linear-gradient(135deg, #2563eb, #b45309);
   border-color: transparent;
   color: #ffffff;
   font-weight: 600;
@@ -310,7 +310,7 @@
 }
 
 .sidebar-menu-item[data-item="Eventos"]:hover {
-  background: linear-gradient(135deg, #2563eb, #d97706);
+  background: linear-gradient(135deg, #1d4ed8, #92400e);
   color: #ffffff;
   transform: translateX(6px) translateY(-2px);
   box-shadow: 0 12px 28px -6px rgba(59, 130, 246, 0.8);
@@ -359,7 +359,7 @@
   width: 32px;
   height: 32px;
   padding: 0;
-  color: #0099ff;
+  color: var(--sidebar-accent-text);
   transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
   box-shadow: 0 2px 8px -2px var(--sidebar-border-strong);
 }
@@ -396,7 +396,7 @@
   height: 22px;
   padding: 0 6px;
   border-radius: 11px;
-  background: #ef4444;
+  background: var(--badge-count-bg);
   color: #fff;
   font-size: 12px;
   font-weight: 700;

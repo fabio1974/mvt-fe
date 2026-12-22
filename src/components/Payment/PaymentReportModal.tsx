@@ -150,7 +150,7 @@ const PaymentReportModal: React.FC<PaymentReportModalProps> = ({
     >
       <div
         style={{
-          backgroundColor: "white",
+          backgroundColor: "var(--card-bg)",
           borderRadius: "12px",
           maxWidth: "900px",
           width: "100%",
@@ -164,18 +164,18 @@ const PaymentReportModal: React.FC<PaymentReportModalProps> = ({
         <div
           style={{
             padding: "24px",
-            borderBottom: "1px solid #e5e7eb",
+            borderBottom: "1px solid var(--border-subtle)",
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            backgroundColor: "#f9fafb",
+            backgroundColor: "var(--table-strip-bg)",
           }}
         >
           <div>
-            <h2 style={{ margin: 0, fontSize: "24px", fontWeight: 700, color: "#111827" }}>
+            <h2 style={{ margin: 0, fontSize: "24px", fontWeight: 700, color: "var(--text-strong)" }}>
               Relatório de Pagamento #{report.paymentId}
             </h2>
-            <p style={{ margin: "4px 0 0 0", fontSize: "14px", color: "#6b7280" }}>
+            <p style={{ margin: "4px 0 0 0", fontSize: "14px", color: "var(--text-muted)" }}>
               {formatDateTime(report.createdAt)}
             </p>
           </div>
@@ -186,7 +186,7 @@ const PaymentReportModal: React.FC<PaymentReportModalProps> = ({
               border: "none",
               fontSize: "24px",
               cursor: "pointer",
-              color: "#9ca3af",
+              color: "var(--text-muted)",
               padding: "4px",
               display: "flex",
               alignItems: "center",
@@ -201,7 +201,7 @@ const PaymentReportModal: React.FC<PaymentReportModalProps> = ({
           {/* Resumo do Pagamento */}
           <div
             style={{
-              backgroundColor: "#f9fafb",
+              backgroundColor: "var(--table-strip-bg)",
               borderRadius: "8px",
               padding: "20px",
               marginBottom: "24px",
@@ -215,7 +215,7 @@ const PaymentReportModal: React.FC<PaymentReportModalProps> = ({
               }}
             >
               <div>
-                <div style={{ fontSize: "12px", color: "#6b7280", marginBottom: "4px" }}>
+                <div style={{ fontSize: "12px", color: "var(--text-muted)", marginBottom: "4px" }}>
                   Status
                 </div>
                 <div
@@ -233,19 +233,19 @@ const PaymentReportModal: React.FC<PaymentReportModalProps> = ({
                 </div>
               </div>
               <div>
-                <div style={{ fontSize: "12px", color: "#6b7280", marginBottom: "4px" }}>
+                <div style={{ fontSize: "12px", color: "var(--text-muted)", marginBottom: "4px" }}>
                   Valor Total
                 </div>
-                <div style={{ fontSize: "20px", fontWeight: 700, color: "#111827" }}>
+                <div style={{ fontSize: "20px", fontWeight: 700, color: "var(--text-strong)" }}>
                   {formatCurrency(report.totalAmount)}
                 </div>
               </div>
               {report.pagarmeOrderId && (
                 <div>
-                  <div style={{ fontSize: "12px", color: "#6b7280", marginBottom: "4px" }}>
+                  <div style={{ fontSize: "12px", color: "var(--text-muted)", marginBottom: "4px" }}>
                     Order ID Stone
                   </div>
-                  <div style={{ fontSize: "14px", color: "#111827", fontFamily: "monospace" }}>
+                  <div style={{ fontSize: "14px", color: "var(--text-strong)", fontFamily: "monospace" }}>
                     {report.pagarmeOrderId}
                   </div>
                 </div>
@@ -259,7 +259,7 @@ const PaymentReportModal: React.FC<PaymentReportModalProps> = ({
               style={{
                 fontSize: "18px",
                 fontWeight: 600,
-                color: "#111827",
+                color: "var(--text-strong)",
                 marginBottom: "12px",
                 display: "flex",
                 alignItems: "center",
@@ -270,21 +270,21 @@ const PaymentReportModal: React.FC<PaymentReportModalProps> = ({
             </h3>
             <div
               style={{
-                border: "1px solid #e5e7eb",
+                border: "1px solid var(--border-subtle)",
                 borderRadius: "8px",
                 overflow: "hidden",
               }}
             >
               <table style={{ width: "100%", borderCollapse: "collapse" }}>
                 <thead>
-                  <tr style={{ backgroundColor: "#f9fafb" }}>
+                  <tr style={{ backgroundColor: "var(--table-strip-bg)" }}>
                     <th
                       style={{
                         padding: "12px",
                         textAlign: "left",
                         fontSize: "12px",
                         fontWeight: 600,
-                        color: "#6b7280",
+                        color: "var(--text-muted)",
                         textTransform: "uppercase",
                       }}
                     >
@@ -296,7 +296,7 @@ const PaymentReportModal: React.FC<PaymentReportModalProps> = ({
                         textAlign: "left",
                         fontSize: "12px",
                         fontWeight: 600,
-                        color: "#6b7280",
+                        color: "var(--text-muted)",
                         textTransform: "uppercase",
                       }}
                     >
@@ -308,7 +308,7 @@ const PaymentReportModal: React.FC<PaymentReportModalProps> = ({
                         textAlign: "right",
                         fontSize: "12px",
                         fontWeight: 600,
-                        color: "#6b7280",
+                        color: "var(--text-muted)",
                         textTransform: "uppercase",
                       }}
                     >
@@ -320,7 +320,7 @@ const PaymentReportModal: React.FC<PaymentReportModalProps> = ({
                         textAlign: "right",
                         fontSize: "12px",
                         fontWeight: 600,
-                        color: "#6b7280",
+                        color: "var(--text-muted)",
                         textTransform: "uppercase",
                       }}
                     >
@@ -332,7 +332,7 @@ const PaymentReportModal: React.FC<PaymentReportModalProps> = ({
                         textAlign: "center",
                         fontSize: "12px",
                         fontWeight: 600,
-                        color: "#6b7280",
+                        color: "var(--text-muted)",
                         textTransform: "uppercase",
                       }}
                     >
@@ -345,14 +345,14 @@ const PaymentReportModal: React.FC<PaymentReportModalProps> = ({
                     <tr
                       key={index}
                       style={{
-                        borderTop: "1px solid #e5e7eb",
+                        borderTop: "1px solid var(--border-subtle)",
                         backgroundColor: index % 2 === 0 ? "white" : "#f9fafb",
                       }}
                     >
-                      <td style={{ padding: "12px", fontSize: "14px", color: "#111827" }}>
+                      <td style={{ padding: "12px", fontSize: "14px", color: "var(--text-strong)" }}>
                         {split.recipientName}
                       </td>
-                      <td style={{ padding: "12px", fontSize: "14px", color: "#6b7280" }}>
+                      <td style={{ padding: "12px", fontSize: "14px", color: "var(--text-muted)" }}>
                         {getRoleLabel(split.recipientRole)}
                       </td>
                       <td
@@ -360,7 +360,7 @@ const PaymentReportModal: React.FC<PaymentReportModalProps> = ({
                           padding: "12px",
                           textAlign: "right",
                           fontSize: "14px",
-                          color: "#6b7280",
+                          color: "var(--text-muted)",
                         }}
                       >
                         {split.percentage.toFixed(1)}%
@@ -371,7 +371,7 @@ const PaymentReportModal: React.FC<PaymentReportModalProps> = ({
                           textAlign: "right",
                           fontSize: "14px",
                           fontWeight: 600,
-                          color: "#111827",
+                          color: "var(--text-strong)",
                         }}
                       >
                         {formatCurrency(split.amount)}
@@ -404,7 +404,7 @@ const PaymentReportModal: React.FC<PaymentReportModalProps> = ({
                 style={{
                   fontSize: "18px",
                   fontWeight: 600,
-                  color: "#111827",
+                  color: "var(--text-strong)",
                   marginBottom: "12px",
                   display: "flex",
                   alignItems: "center",
@@ -418,10 +418,10 @@ const PaymentReportModal: React.FC<PaymentReportModalProps> = ({
                   <div
                     key={index}
                     style={{
-                      border: "1px solid #e5e7eb",
+                      border: "1px solid var(--border-subtle)",
                       borderRadius: "8px",
                       padding: "16px",
-                      backgroundColor: "#fafafa",
+                      backgroundColor: "var(--table-strip-bg)",
                     }}
                   >
                     <div
@@ -432,7 +432,7 @@ const PaymentReportModal: React.FC<PaymentReportModalProps> = ({
                         marginBottom: "12px",
                       }}
                     >
-                      <h4 style={{ fontSize: "16px", fontWeight: 600, color: "#111827", margin: 0 }}>
+                      <h4 style={{ fontSize: "16px", fontWeight: 600, color: "var(--text-strong)", margin: 0 }}>
                         Pedido #{order.orderId}
                       </h4>
                       <div style={{ fontSize: "16px", fontWeight: 700, color: "#10b981" }}>
@@ -442,10 +442,10 @@ const PaymentReportModal: React.FC<PaymentReportModalProps> = ({
 
                     {order.clientName && (
                       <div style={{ marginBottom: "12px" }}>
-                        <div style={{ fontSize: "12px", color: "#6b7280", marginBottom: "4px" }}>
+                        <div style={{ fontSize: "12px", color: "var(--text-muted)", marginBottom: "4px" }}>
                           Restaurante
                         </div>
-                        <div style={{ fontSize: "14px", color: "#111827" }}>
+                        <div style={{ fontSize: "14px", color: "var(--text-strong)" }}>
                           {order.clientName}
                         </div>
                       </div>
@@ -453,12 +453,12 @@ const PaymentReportModal: React.FC<PaymentReportModalProps> = ({
 
                     {order.items && order.items.length > 0 && (
                       <div style={{ marginBottom: "12px" }}>
-                        <div style={{ fontSize: "12px", color: "#6b7280", marginBottom: "4px" }}>
+                        <div style={{ fontSize: "12px", color: "var(--text-muted)", marginBottom: "4px" }}>
                           Itens
                         </div>
                         <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
                           {order.items.map((it, i) => (
-                            <div key={i} style={{ fontSize: "13px", color: "#111827" }}>
+                            <div key={i} style={{ fontSize: "13px", color: "var(--text-strong)" }}>
                               {it.quantity}x {it.productName} — {formatCurrency(it.unitPrice)}
                             </div>
                           ))}
@@ -466,11 +466,11 @@ const PaymentReportModal: React.FC<PaymentReportModalProps> = ({
                       </div>
                     )}
 
-                    <div style={{ marginTop: "12px", paddingTop: "12px", borderTop: "1px solid #e5e7eb" }}>
+                    <div style={{ marginTop: "12px", paddingTop: "12px", borderTop: "1px solid var(--border-subtle)" }}>
                       <div
                         style={{
                           fontSize: "12px",
-                          color: "#6b7280",
+                          color: "var(--text-muted)",
                           marginBottom: "8px",
                           display: "flex",
                           alignItems: "center",
@@ -487,15 +487,15 @@ const PaymentReportModal: React.FC<PaymentReportModalProps> = ({
                               display: "flex",
                               justifyContent: "space-between",
                               padding: "6px 8px",
-                              backgroundColor: "white",
+                              backgroundColor: "var(--card-bg)",
                               borderRadius: "4px",
                               fontSize: "13px",
                             }}
                           >
-                            <span style={{ color: "#6b7280" }}>
+                            <span style={{ color: "var(--text-muted)" }}>
                               {split.recipientName} ({getRoleLabel(split.recipientRole)})
                             </span>
-                            <span style={{ fontWeight: 600, color: "#111827" }}>
+                            <span style={{ fontWeight: 600, color: "var(--text-strong)" }}>
                               {formatCurrency(split.amount)} ({split.percentage}%)
                             </span>
                           </div>
@@ -514,7 +514,7 @@ const PaymentReportModal: React.FC<PaymentReportModalProps> = ({
               style={{
                 fontSize: "18px",
                 fontWeight: 600,
-                color: "#111827",
+                color: "var(--text-strong)",
                 marginBottom: "12px",
                 display: "flex",
                 alignItems: "center",
@@ -528,10 +528,10 @@ const PaymentReportModal: React.FC<PaymentReportModalProps> = ({
                 <div
                   key={index}
                   style={{
-                    border: "1px solid #e5e7eb",
+                    border: "1px solid var(--border-subtle)",
                     borderRadius: "8px",
                     padding: "16px",
-                    backgroundColor: "#fafafa",
+                    backgroundColor: "var(--table-strip-bg)",
                   }}
                 >
                   <div
@@ -546,7 +546,7 @@ const PaymentReportModal: React.FC<PaymentReportModalProps> = ({
                       style={{
                         fontSize: "16px",
                         fontWeight: 600,
-                        color: "#111827",
+                        color: "var(--text-strong)",
                         margin: 0,
                       }}
                     >
@@ -564,38 +564,38 @@ const PaymentReportModal: React.FC<PaymentReportModalProps> = ({
                   </div>
 
                   <div style={{ marginBottom: "12px" }}>
-                    <div style={{ fontSize: "12px", color: "#6b7280", marginBottom: "4px" }}>
+                    <div style={{ fontSize: "12px", color: "var(--text-muted)", marginBottom: "4px" }}>
                       Cliente
                     </div>
-                    <div style={{ fontSize: "14px", color: "#111827" }}>
+                    <div style={{ fontSize: "14px", color: "var(--text-strong)" }}>
                       {delivery.clientName}
                     </div>
                   </div>
 
                   <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px", marginBottom: "12px" }}>
                     <div>
-                      <div style={{ fontSize: "12px", color: "#6b7280", marginBottom: "4px" }}>
+                      <div style={{ fontSize: "12px", color: "var(--text-muted)", marginBottom: "4px" }}>
                         Origem
                       </div>
-                      <div style={{ fontSize: "13px", color: "#111827" }}>
+                      <div style={{ fontSize: "13px", color: "var(--text-strong)" }}>
                         {delivery.pickupAddress}
                       </div>
                     </div>
                     <div>
-                      <div style={{ fontSize: "12px", color: "#6b7280", marginBottom: "4px" }}>
+                      <div style={{ fontSize: "12px", color: "var(--text-muted)", marginBottom: "4px" }}>
                         Destino
                       </div>
-                      <div style={{ fontSize: "13px", color: "#111827" }}>
+                      <div style={{ fontSize: "13px", color: "var(--text-strong)" }}>
                         {delivery.deliveryAddress}
                       </div>
                     </div>
                   </div>
 
-                  <div style={{ marginTop: "12px", paddingTop: "12px", borderTop: "1px solid #e5e7eb" }}>
+                  <div style={{ marginTop: "12px", paddingTop: "12px", borderTop: "1px solid var(--border-subtle)" }}>
                     <div
                       style={{
                         fontSize: "12px",
-                        color: "#6b7280",
+                        color: "var(--text-muted)",
                         marginBottom: "8px",
                         display: "flex",
                         alignItems: "center",
@@ -612,15 +612,15 @@ const PaymentReportModal: React.FC<PaymentReportModalProps> = ({
                             display: "flex",
                             justifyContent: "space-between",
                             padding: "6px 8px",
-                            backgroundColor: "white",
+                            backgroundColor: "var(--card-bg)",
                             borderRadius: "4px",
                             fontSize: "13px",
                           }}
                         >
-                          <span style={{ color: "#6b7280" }}>
+                          <span style={{ color: "var(--text-muted)" }}>
                             {split.recipientName} ({getRoleLabel(split.recipientRole)})
                           </span>
-                          <span style={{ fontWeight: 600, color: "#111827" }}>
+                          <span style={{ fontWeight: 600, color: "var(--text-strong)" }}>
                             {formatCurrency(split.amount)} ({split.percentage.toFixed(1)}%)
                           </span>
                         </div>

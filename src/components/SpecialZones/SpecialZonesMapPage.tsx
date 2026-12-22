@@ -419,10 +419,10 @@ const SpecialZonesMapPage = () => {
   if (loadError) {
     return (
       <div style={{ padding: '2rem', textAlign: 'center' }}>
-        <p style={{ color: '#ef4444', fontSize: '1.125rem', fontWeight: '600' }}>
+        <p style={{ color: 'var(--text-danger)', fontSize: '1.125rem', fontWeight: '600' }}>
           Erro ao carregar Google Maps
         </p>
-        <p style={{ color: '#6b7280', marginTop: '0.5rem' }}>
+        <p style={{ color: 'var(--text-muted)', marginTop: '0.5rem' }}>
           Verifique sua conexão e tente novamente
         </p>
       </div>
@@ -446,7 +446,7 @@ const SpecialZonesMapPage = () => {
         }}>
           🗺️
         </div>
-        <p style={{ color: '#6b7280' }}>Carregando mapa...</p>
+        <p style={{ color: 'var(--text-muted)' }}>Carregando mapa...</p>
       </div>
     );
   }
@@ -533,8 +533,8 @@ const SpecialZonesMapPage = () => {
         {/* Sidebar com lista de zonas */}
         <div style={{ 
           width: '380px', 
-          background: 'white', 
-          borderLeft: '1px solid #e5e7eb',
+          background: 'var(--card-bg)', 
+          borderLeft: '1px solid var(--border-subtle)',
           overflowY: 'auto',
           boxShadow: '-2px 0 8px rgba(0, 0, 0, 0.05)',
           display: 'flex',
@@ -542,14 +542,14 @@ const SpecialZonesMapPage = () => {
         }}>
           {/* Header fixo com botão e tabs */}
           <div style={{ 
-            borderBottom: '1px solid #e5e7eb',
-            background: 'white',
+            borderBottom: '1px solid var(--border-subtle)',
+            background: 'var(--card-bg)',
             flexShrink: 0
           }}>
             {/* Tabs de filtro */}
             <div style={{ 
               display: 'flex',
-              borderBottom: '2px solid #f3f4f6'
+              borderBottom: '2px solid var(--border-subtle)'
             }}>
               <button
                 onClick={() => setFilterTab('DANGER')}
@@ -557,7 +557,7 @@ const SpecialZonesMapPage = () => {
                   flex: 1,
                   padding: '0.75rem',
                   background: filterTab === 'DANGER' ? 'white' : 'transparent',
-                  color: filterTab === 'DANGER' ? '#ef4444' : '#6b7280',
+                  color: filterTab === 'DANGER' ? 'var(--text-danger)' : 'var(--text-muted)',
                   border: 'none',
                   borderBottom: filterTab === 'DANGER' ? '2px solid #ef4444' : '2px solid transparent',
                   fontSize: '0.875rem',
@@ -580,7 +580,7 @@ const SpecialZonesMapPage = () => {
                   flex: 1,
                   padding: '0.75rem',
                   background: filterTab === 'HIGH_INCOME' ? 'white' : 'transparent',
-                  color: filterTab === 'HIGH_INCOME' ? '#3b82f6' : '#6b7280',
+                  color: filterTab === 'HIGH_INCOME' ? 'var(--text-link)' : 'var(--text-muted)',
                   border: 'none',
                   borderBottom: filterTab === 'HIGH_INCOME' ? '2px solid #3b82f6' : '2px solid transparent',
                   fontSize: '0.875rem',
@@ -617,8 +617,8 @@ const SpecialZonesMapPage = () => {
                     width: '100%',
                     padding: '0.75rem',
                     background: selectedType === 'DANGER' 
-                      ? 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)'
-                      : 'linear-gradient(135deg, #f87171 0%, #ef4444 100%)',
+                      ? 'linear-gradient(135deg, #dc2626 0%, #b91c1c 100%)'
+                      : 'linear-gradient(135deg, #dc2626 0%, #dc2626 100%)',
                     color: 'white',
                     border: 'none',
                     borderRadius: '0.5rem',
@@ -658,8 +658,8 @@ const SpecialZonesMapPage = () => {
                     width: '100%',
                     padding: '0.75rem',
                     background: selectedType === 'HIGH_INCOME' 
-                      ? 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)'
-                      : 'linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%)',
+                      ? 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)'
+                      : 'linear-gradient(135deg, #60a5fa 0%, #2563eb 100%)',
                     color: 'white',
                     border: 'none',
                     borderRadius: '0.5rem',
@@ -692,7 +692,7 @@ const SpecialZonesMapPage = () => {
               <div style={{ 
                 textAlign: 'center',
                 padding: '3rem 0',
-                color: '#6b7280'
+                color: 'var(--text-muted)'
               }}>
                 Carregando...
               </div>
@@ -700,7 +700,7 @@ const SpecialZonesMapPage = () => {
               <div style={{ 
                 textAlign: 'center',
                 padding: '3rem 0',
-                color: '#9ca3af'
+                color: 'var(--text-muted)'
               }}>
                 <FaMapMarkedAlt style={{ 
                   fontSize: '3rem',
@@ -758,7 +758,7 @@ const SpecialZonesMapPage = () => {
                       <span style={{ 
                         fontSize: '0.875rem',
                         fontWeight: '600',
-                        color: '#374151',
+                        color: 'var(--text-label)',
                         lineHeight: '1.25rem',
                         flex: 1
                       }}>
@@ -769,7 +769,7 @@ const SpecialZonesMapPage = () => {
                     {/* Coordenadas com botão de localização */}
                     <div style={{ 
                       fontSize: '0.75rem',
-                      color: '#6b7280',
+                      color: 'var(--text-muted)',
                       marginBottom: '0.75rem',
                     }}>
                       <div style={{ 
@@ -781,7 +781,7 @@ const SpecialZonesMapPage = () => {
                         <button
                           onClick={(e) => focusOnZone(zone, e)}
                           style={{
-                            background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                            background: 'linear-gradient(135deg, #5568d8 0%, #6b3fa0 100%)',
                             border: 'none',
                             borderRadius: '0.375rem',
                             padding: '0.375rem 0.5rem',
@@ -820,7 +820,7 @@ const SpecialZonesMapPage = () => {
                           marginTop: '0.25rem',
                           paddingLeft: '0.25rem',
                           fontStyle: 'italic',
-                          color: '#9ca3af'
+                          color: 'var(--text-muted)'
                         }}>
                           💬 {zone.notes}
                         </div>

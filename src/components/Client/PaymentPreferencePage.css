@@ -10,10 +10,10 @@
   align-items: center;
   gap: 6px;
   font-size: 13px;
-  color: #6b7280;
+  color: var(--text-muted);
   margin-bottom: 20px;
 }
-.pref-breadcrumb-current { color: #111827; font-weight: 500; }
+.pref-breadcrumb-current { color: var(--text-strong); font-weight: 500; }
 
 /* Header */
 .pref-header {
@@ -29,20 +29,20 @@
   margin: 0;
   font-size: 1.5rem;
   font-weight: 700;
-  color: #111827;
+  color: var(--text-strong);
 }
 .pref-refresh-btn {
   background: none;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--border-subtle);
   border-radius: 8px;
   padding: 8px 10px;
   cursor: pointer;
-  color: #6b7280;
+  color: var(--text-muted);
   display: flex;
   align-items: center;
   transition: background 0.15s;
 }
-.pref-refresh-btn:hover:not(:disabled) { background: #f3f4f6; }
+.pref-refresh-btn:hover:not(:disabled) { background: var(--table-strip-bg); }
 .spinning { animation: spinIcon 0.8s linear infinite; }
 @keyframes spinIcon { to { transform: rotate(360deg); } }
 
@@ -54,12 +54,12 @@
   justify-content: center;
   padding: 60px;
   gap: 12px;
-  color: #6b7280;
+  color: var(--text-muted);
 }
 .pref-spinner {
   width: 36px;
   height: 36px;
-  border: 4px solid #e5e7eb;
+  border: 4px solid var(--border-subtle);
   border-top-color: #3b82f6;
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
@@ -78,12 +78,12 @@
   margin: 0 0 4px;
   font-size: 15px;
   font-weight: 700;
-  color: #111827;
+  color: var(--text-strong);
 }
 .pref-section-desc {
   margin: 0 0 16px;
   font-size: 13px;
-  color: #6b7280;
+  color: var(--text-muted);
 }
 
 /* Method buttons */
@@ -106,8 +106,8 @@
   transition: all 0.15s;
   width: 100%;
 }
-.pref-method:hover { border-color: #93c5fd; background: #f8faff; }
-.pref-method.selected { border-color: #3b82f6; background: #eff6ff; }
+.pref-method:hover { border-color: #93c5fd; background: var(--surface-selected); }
+.pref-method.selected { border-color: #3b82f6; background: var(--surface-selected); }
 
 .pref-method-icon {
   width: 44px;
@@ -122,12 +122,12 @@
 }
 .pref-method-icon.pix {
   background: #d1fae5;
-  color: #059669;
+  color: #047857;
   font-size: 13px;
   letter-spacing: 1px;
 }
 .pref-method-icon.card {
-  background: #f3f4f6;
+  background: var(--table-strip-bg);
   font-size: 22px;
 }
 
@@ -140,30 +140,30 @@
 .pref-method-name {
   font-size: 14px;
   font-weight: 600;
-  color: #111827;
+  color: var(--text-strong);
 }
 .pref-method-desc {
   font-size: 12px;
-  color: #6b7280;
+  color: var(--text-muted);
 }
 
 .pref-method-check {
-  color: #3b82f6;
+  color: var(--text-link);
   flex-shrink: 0;
 }
 
 /* Card selector */
 .pref-no-cards {
   padding: 12px;
-  background: #f9fafb;
+  background: var(--table-strip-bg);
   border-radius: 8px;
   font-size: 13px;
-  color: #6b7280;
+  color: var(--text-muted);
 }
 .pref-no-cards p {
   margin: 0 0 4px;
   font-weight: 600;
-  color: #374151;
+  color: var(--text-label);
 }
 .pref-no-cards span { font-size: 12px; }
 
@@ -192,8 +192,8 @@
 .pref-card-brand {
   font-size: 11px;
   font-weight: 700;
-  color: #6b7280;
-  background: #f3f4f6;
+  color: var(--text-muted);
+  background: var(--table-strip-bg);
   padding: 3px 8px;
   border-radius: 6px;
   flex-shrink: 0;
@@ -201,16 +201,16 @@
 .pref-card-number {
   font-size: 14px;
   font-weight: 600;
-  color: #111827;
+  color: var(--text-strong);
   flex: 1;
   font-family: monospace;
   letter-spacing: 1px;
 }
 .pref-card-holder {
   font-size: 12px;
-  color: #6b7280;
+  color: var(--text-muted);
 }
-.pref-card-check { color: #3b82f6; }
+.pref-card-check { color: var(--text-link); }
 
 /* Footer */
 .pref-footer {
@@ -219,7 +219,7 @@
 .pref-save-btn {
   width: 100%;
   padding: 14px;
-  background: linear-gradient(135deg, #3b82f6, #6366f1);
+  background: linear-gradient(135deg, #2563eb, #6366f1);
   color: white;
   border: none;
   border-radius: 12px;
@@ -229,7 +229,7 @@
   transition: opacity 0.15s;
 }
 .pref-save-btn:disabled {
-  opacity: 0.5;
+  opacity: 0.75;
   cursor: not-allowed;
 }
 .pref-save-btn:hover:not(:disabled) { opacity: 0.9; }

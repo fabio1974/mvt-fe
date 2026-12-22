@@ -16,6 +16,7 @@ import { registerToast } from "./utils/toast";
 import { installAudioUnlock } from "./utils/newOrderSound";
 import { getUserRole, mustChangePassword, CREATE_PASSWORD_PATH } from "./utils/auth";
 import { isAppOnlyRole } from "./components/AppHandoff/appOnlyRole";
+import { isStoreOwnerRole, STORE_ROUTES } from "./components/StorePanel/storePanelUtils";
 import { useDarkMode } from "./hooks/useDarkMode";
 import { useHeaderCollapsed } from "./hooks/useHeaderCollapsed";
 
@@ -82,6 +83,13 @@ const RepassesPage = lazy(() => import("./components/Repasses/RepassesPage"));
 const PlatformEarningsPage = lazy(() => import("./components/Reports/PlatformEarningsPage"));
 const SupportPage = lazy(() => import("./components/Support/SupportPage"));
 const DownloadsPage = lazy(() => import("./components/Downloads/DownloadsPage"));
+// Painel da loja (só ROLE_CLIENT): pedir entrega, acompanhar, pagar o Pix e histórico.
+const StoreHomePage = lazy(() => import("./components/StorePanel/StoreHomePage"));
+const StoreRequestPage = lazy(() => import("./components/StorePanel/StoreRequestPage"));
+const StoreDeliveriesPage = lazy(() => import("./components/StorePanel/StoreDeliveriesPage"));
+const StorePayPage = lazy(() => import("./components/StorePanel/StorePayPage"));
+const StoreHistoryPage = lazy(() => import("./components/StorePanel/StoreHistoryPage"));
+const StoreAddressPage = lazy(() => import("./components/StorePanel/StoreAddressPage"));
 
 // Loading fallback component
 const PageLoader = () => (
@@ -137,6 +145,8 @@ function App() {
   // via window event "headerCollapsedChange".
   const userRole = getUserRole();
   const isClientRole = userRole === "ROLE_CLIENT" || userRole === "CLIENT";
+  // Painel novo da loja: teste estrito (só "ROLE_CLIENT"). Os outros perfis seguem nas telas de sempre.
+  const isStoreOwner = isLoggedIn && isStoreOwnerRole(userRole);
   const [headerCollapsed, toggleHeaderCollapsed] = useHeaderCollapsed();
 
   useDarkMode(isLoggedIn);
@@ -313,7 +323,7 @@ function App() {
             )}
             <Suspense fallback={<PageLoader />}>
               <Routes>
-                <Route path="/" element={isLoggedIn ? <Dashboard /> : <LandingPage />} />
+                <Route path="/" element={isLoggedIn ? (isStoreOwner ? <StoreHomePage /> : <Dashboard />) : <LandingPage />} />
                 {/* Páginas antigas de parceiro: o cadastro agora é por app, na landing. */}
                 <Route path="/parceiros" element={<Navigate to="/#cadastro" replace />} />
                 <Route path="/parceiro-cliente" element={<Navigate to="/#cadastro" replace />} />
@@ -338,7 +348,12 @@ function App() {
                 <Route path="/motoristas/convidar" element={<AccountInvitesPage kind="courier" />} />
                 <Route path="/garcons/convidar" element={<AccountInvitesPage kind="waiter" />} />
                 <Route path="/motoboy" element={<CourierCRUDPage />} />
-                <Route path="/deliveries" element={<DeliveryCRUDPage />} />
+                <Route path="/deliveries" element={isStoreOwner ? <Navigate to={STORE_ROUTES.deliveries} replace /> : <DeliveryCRUDPage />} />
+                <Route path={STORE_ROUTES.request} element={isStoreOwner ? <StoreRequestPage /> : <Navigate to="/" replace />} />
+                <Route path={STORE_ROUTES.deliveries} element={isStoreOwner ? <StoreDeliveriesPage /> : <Navigate to="/" replace />} />
+                <Route path={STORE_ROUTES.pay} element={isStoreOwner ? <StorePayPage /> : <Navigate to="/" replace />} />
+                <Route path={STORE_ROUTES.history} element={isStoreOwner ? <StoreHistoryPage /> : <Navigate to="/" replace />} />
+                <Route path={STORE_ROUTES.address} element={isStoreOwner ? <StoreAddressPage /> : <Navigate to="/" replace />} />
                 <Route path="/pedidos" element={<FoodOrderCRUDPage />} />
                 <Route path="/mesas" element={<TablesCRUDPage />} />
                 <Route path="/relatorios/caixa" element={<CashReportPage />} />

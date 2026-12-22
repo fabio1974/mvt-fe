@@ -240,7 +240,7 @@
 .cash-modal input[type="text"] {
   width: 100%;
   padding: 0.6rem 0.75rem;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--field-border);
   border-radius: 6px;
   font-size: 1rem;
   margin-bottom: 0.75rem;
@@ -317,11 +317,11 @@
 }
 
 [data-theme="dark"] .cash-btn-primary {
-  background: #0099ff;
+  background: var(--btn-primary-bg);
   color: #fff;
 }
 [data-theme="dark"] .cash-btn-primary:hover:not(:disabled) {
-  background: #00bbff;
+  background: var(--btn-primary-bg-hover);
 }
 
 [data-theme="dark"] .cash-btn-secondary {
@@ -423,6 +423,6 @@
 
 [data-theme="dark"] .cash-modal input[type="text"] {
   background: hsl(220, 25%, 10%);
-  border: 1px solid rgba(0, 153, 255, 0.3);
+  border: 1px solid var(--field-border);
   color: hsl(0, 0%, 92%);
 }

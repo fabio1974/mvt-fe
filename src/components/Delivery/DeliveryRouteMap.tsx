@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
-import { GoogleMap, LoadScript, Marker, DirectionsRenderer, InfoWindow, Polyline } from "@react-google-maps/api";
+import { GoogleMap, Marker, DirectionsRenderer, InfoWindow, Polyline } from "@react-google-maps/api";
 import motoIcon from "../../assets/moto.png";
+import { useGoogleMaps } from "../../services/maps/googleMaps";
 
 export interface DeliveryStop {
   id?: number;
@@ -53,6 +54,9 @@ const DeliveryRouteMap: React.FC<DeliveryRouteMapProps> = ({
   const [_routeInfo, setRouteInfo] = useState<{ distance: string; duration: string } | null>(null);
   const [selectedPin, setSelectedPin] = useState<string | null>(null);
   const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
+  // Carregador comum do Google Maps: o <LoadScript> antigo travava em "Loading..." quando outra
+  // tela (painel da loja, seletor de endereço) já tinha carregado o script pelo carregador comum.
+  const { isLoaded, loadError } = useGoogleMaps();
 
   const center = {
     lat: (fromLatitude + toLatitude) / 2,
@@ -165,7 +169,7 @@ const DeliveryRouteMap: React.FC<DeliveryRouteMapProps> = ({
 
   if (!apiKey) {
     return (
-      <div style={{ height, backgroundColor: "#f3f4f6", display: "flex", alignItems: "center", justifyContent: "center", color: "#6b7280", border: "1px solid #e5e7eb", borderRadius: "8px" }}>
+      <div style={{ height, backgroundColor: "var(--table-strip-bg)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--text-muted)", border: "1px solid var(--border-subtle)", borderRadius: "8px" }}>
         Google Maps API Key não configurada
       </div>
     );
@@ -193,8 +197,12 @@ const DeliveryRouteMap: React.FC<DeliveryRouteMapProps> = ({
         }
       `}</style>
 
-      <div style={{ marginBottom: 0, border: "1px solid #e5e7eb", borderRadius: "12px", overflow: "hidden", boxShadow: "0 1px 3px 0 rgb(0 0 0 / 0.1)", backgroundColor: "white" }}>
-        <LoadScript googleMapsApiKey={apiKey}>
+      <div style={{ marginBottom: 0, border: "1px solid var(--border-subtle)", borderRadius: "12px", overflow: "hidden", boxShadow: "0 1px 3px 0 rgb(0 0 0 / 0.1)", backgroundColor: "var(--card-bg)" }}>
+        {loadError ? (
+          <div style={{ height, display: "flex", alignItems: "center", justifyContent: "center", color: "var(--text-muted)" }}>Não foi possível carregar o mapa.</div>
+        ) : !isLoaded ? (
+          <div style={{ height, display: "flex", alignItems: "center", justifyContent: "center", color: "var(--text-muted)" }}>Carregando mapa...</div>
+        ) : (
           <GoogleMap
             mapContainerStyle={{ width: "100%", height }}
             center={center}
@@ -332,7 +340,7 @@ const DeliveryRouteMap: React.FC<DeliveryRouteMapProps> = ({
               />
             ) : null}
           </GoogleMap>
-        </LoadScript>
+        )}
 
       </div>
     </>

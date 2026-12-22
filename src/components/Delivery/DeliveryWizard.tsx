@@ -1,12 +1,12 @@
 import React, { useState, useCallback, useRef } from "react";
-import { GoogleMap, useJsApiLoader, DirectionsRenderer, Marker, InfoWindow } from "@react-google-maps/api";
+import { GoogleMap, DirectionsRenderer, Marker, InfoWindow } from "@react-google-maps/api";
+import { routeByCar, sumRouteLegs, useGoogleMaps } from "../../services/maps/googleMaps";
 import { FiPlus, FiTrash2, FiChevronRight, FiChevronLeft, FiMapPin, FiCheck } from "react-icons/fi";
 import { AddressFieldWithMap } from "../Common/AddressFieldWithMap";
 import type { AddressData } from "../Common/AddressMapPicker";
 import { api } from "../../services/api";
 import "./DeliveryWizard.css";
 
-const MAPS_LIBRARIES: ("places" | "geometry")[] = ["places", "geometry"];
 
 export interface WizardStop {
   id: string; // local key
@@ -120,10 +120,7 @@ const DeliveryWizard: React.FC<DeliveryWizardProps> = ({
 
   const mapRef = useRef<google.maps.Map | null>(null);
 
-  const { isLoaded } = useJsApiLoader({
-    googleMapsApiKey: import.meta.env.VITE_GOOGLE_MAPS_API_KEY || "",
-    libraries: MAPS_LIBRARIES,
-  });
+  const { isLoaded } = useGoogleMaps();
 
   // -----------------------------------------------------------------------
   // Step 1 helpers
@@ -288,30 +285,8 @@ const DeliveryWizard: React.FC<DeliveryWizardProps> = ({
         stopover: true,
       }));
 
-      const directionsService = new google.maps.DirectionsService();
-      const result = await new Promise<google.maps.DirectionsResult | null>((resolve) => {
-        directionsService.route(
-          {
-            origin,
-            destination,
-            waypoints,
-            travelMode: google.maps.TravelMode.DRIVING,
-            optimizeWaypoints: false,
-          },
-          (res, status) => {
-            resolve(status === google.maps.DirectionsStatus.OK ? res : null);
-          }
-        );
-      });
-
-      let totalDistanceM = 0;
-      let totalDurationS = 0;
-      if (result?.routes[0]?.legs) {
-        for (const leg of result.routes[0].legs) {
-          totalDistanceM += leg.distance?.value ?? 0;
-          totalDurationS += leg.duration?.value ?? 0;
-        }
-      }
+      const result = await routeByCar(origin, destination, waypoints);
+      const { meters: totalDistanceM, seconds: totalDurationS } = sumRouteLegs(result);
 
       const totalDistanceKm = totalDistanceM / 1000;
       const totalDurationMin = Math.ceil(totalDurationS / 60);

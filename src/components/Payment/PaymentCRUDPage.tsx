@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import EntityCRUD from "../Generic/EntityCRUD";
 import { getUserRole, isAdmin, isClient } from "../../utils/auth";
+import { isStoreOwnerRole } from "../StorePanel/storePanelUtils";
 import { FiInfo, FiFileText, FiImage, FiRefreshCw } from "react-icons/fi";
 import { api } from "../../services/api";
 import QRCode from "react-qr-code";
@@ -41,6 +42,19 @@ const PaymentCRUDPage: React.FC = () => {
   const [showQrCode, setShowQrCode] = useState(false);
   const [qrCodeData, setQrCodeData] = useState<any>(null);
   const [loadingQrCode, setLoadingQrCode] = useState(false);
+
+  // O backend devolve "PAID" (não existe "COMPLETED"): sem isto o Pix pago aparecia vermelho,
+  // com o texto cru "PAID". Por ora só no painel da loja (ROLE_CLIENT), sem mexer nos outros perfis.
+  const storeOwner = isStoreOwnerRole(userRole);
+  const qrStatusIsPaid = (status: string) => status === "COMPLETED" || (storeOwner && status === "PAID");
+  const qrStatusLabel = (status: string) => {
+    if (qrStatusIsPaid(status)) return "Pago";
+    if (status === "PENDING") return "Pendente";
+    if (status === "FAILED") return "Falhou";
+    if (storeOwner && status === "EXPIRED") return "Vencido";
+    if (storeOwner && status === "CANCELLED") return "Cancelado";
+    return status;
+  };
   
   // Verifica se um pagamento tem erro no gateway
   const checkIfHasError = (payment: any): boolean => {
@@ -514,26 +528,20 @@ const PaymentCRUDPage: React.FC = () => {
                     fontSize: "14px",
                     fontWeight: 600,
                     backgroundColor:
-                      qrCodeData.status === "COMPLETED"
+                      qrStatusIsPaid(qrCodeData.status)
                         ? "#d1fae5"
                         : qrCodeData.status === "PENDING"
                         ? "#fef3c7"
                         : "#fee2e2",
                     color:
-                      qrCodeData.status === "COMPLETED"
+                      qrStatusIsPaid(qrCodeData.status)
                         ? "#059669"
                         : qrCodeData.status === "PENDING"
                         ? "#92400e"
                         : "#dc2626",
                   }}
                 >
-                  {qrCodeData.status === "COMPLETED"
-                    ? "Pago"
-                    : qrCodeData.status === "PENDING"
-                    ? "Pendente"
-                    : qrCodeData.status === "FAILED"
-                    ? "Falhou"
-                    : qrCodeData.status}
+                  {qrStatusLabel(qrCodeData.status)}
                 </div>
               </div>
             </div>

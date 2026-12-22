@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { FiPackage, FiRefreshCw, FiRotateCcw, FiTrash2 } from "react-icons/fi";
 import { api } from "../../../services/api";
 import { commandLabel } from "./types";
-import { printPackaging } from "../../../services/printBridge";
+import { printOrNotify } from "../../../services/printBridge";
 import type { OrderInfo, RestaurantTable, TableFlowData } from "./types";
 
 type MoveMode =
@@ -160,7 +160,7 @@ export default function ItemsTableSection({
     }
     const groups = Array.from(map.values());
 
-    const r = await printPackaging({
+    await printOrNotify({ type: "packaging", data: {
       orderId: order.id,
       tableNumber: table.number,
       establishmentName: order.storeName ?? "",
@@ -168,8 +168,7 @@ export default function ItemsTableSection({
       storePhone: (order as { storePhone?: string | null }).storePhone ?? null,
       storeAddress: (order as { storeAddress?: string | null }).storeAddress ?? null,
       groups,
-    });
-    if (!r.ok) alert(`Falha ao imprimir empacotamento: ${r.error}`);
+    } }, { label: `Empacotar da mesa ${table.number}`, whenNoBridge: "browser" });
   };
 
   return (

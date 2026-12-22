@@ -15,10 +15,10 @@ const ApprovalTab: React.FC<Props> = ({ campaigns, onChanged }) => {
         style={{
           padding: 32,
           textAlign: "center",
-          color: "#64748b",
-          background: "white",
+          color: "var(--text-muted)",
+          background: "var(--card-bg)",
           borderRadius: 12,
-          border: "1px dashed #cbd5e1",
+          border: "1px dashed var(--border-subtle)",
         }}
       >
         Nada pra aprovar. Crie uma campanha em "Nova campanha" e gere as variações.
@@ -157,7 +157,7 @@ const CampaignApprovalCard: React.FC<{ campaignId: number; onChanged: () => void
 
   if (!detail) {
     return (
-      <div style={{ padding: 16, color: "#64748b" }}>
+      <div style={{ padding: 16, color: "var(--text-muted)" }}>
         Carregando campanha #{campaignId}…
         {error && <div style={{ color: "#991b1b" }}>{error}</div>}
       </div>
@@ -176,10 +176,10 @@ const CampaignApprovalCard: React.FC<{ campaignId: number; onChanged: () => void
     />
     <div
       style={{
-        background: "white",
+        background: "var(--card-bg)",
         padding: 20,
         borderRadius: 12,
-        border: "1px solid #e2e8f0",
+        border: "1px solid var(--border-subtle)",
         marginBottom: 20,
       }}
     >
@@ -227,7 +227,7 @@ const CampaignApprovalCard: React.FC<{ campaignId: number; onChanged: () => void
               </div>
             </div>
           ) : (
-            <div style={{ color: "#64748b", fontSize: 14, marginTop: 2 }}>
+            <div style={{ color: "var(--text-muted)", fontSize: 14, marginTop: 2 }}>
               {campaign.briefing}
             </div>
           )}
@@ -255,7 +255,7 @@ const CampaignApprovalCard: React.FC<{ campaignId: number; onChanged: () => void
             width: 240,
             flexShrink: 0,
             paddingLeft: 14,
-            borderLeft: "1px solid #f1f5f9",
+            borderLeft: "1px solid var(--border-subtle)",
           }}
         >
           {!editingBriefing && (
@@ -265,7 +265,7 @@ const CampaignApprovalCard: React.FC<{ campaignId: number; onChanged: () => void
           )}
 
           <div>
-            <label style={{ fontSize: 11, color: "#64748b", display: "block", marginBottom: 3 }}>
+            <label style={{ fontSize: 11, color: "var(--text-muted)", display: "block", marginBottom: 3 }}>
               Anotar p/ memória global
             </label>
             <textarea
@@ -276,7 +276,7 @@ const CampaignApprovalCard: React.FC<{ campaignId: number; onChanged: () => void
               style={{
                 width: "100%",
                 padding: 6,
-                border: "1px solid #cbd5e1",
+                border: "1px solid var(--border-subtle)",
                 borderRadius: 6,
                 fontSize: 12,
                 fontFamily: "inherit",
@@ -436,7 +436,7 @@ const CreativeCard: React.FC<{
         flexDirection: "column",
       }}
     >
-      <div style={{ position: "relative", width: "100%", aspectRatio: creative.creativeType === "VIDEO" ? "9/16" : "1/1", background: "#f1f5f9" }}>
+      <div style={{ position: "relative", width: "100%", aspectRatio: creative.creativeType === "VIDEO" ? "9/16" : "1/1", background: "var(--table-strip-bg)" }}>
         {creative.assetUrl ? (
           creative.creativeType === "VIDEO" ? (
             <video
@@ -485,7 +485,7 @@ const CreativeCard: React.FC<{
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              color: "#94a3b8",
+              color: "var(--text-muted)",
               fontSize: 13,
             }}
           >
@@ -548,8 +548,8 @@ const CreativeCard: React.FC<{
         </div>
       )}
 
-      <div style={{ padding: 10, fontSize: 12, color: "#475569" }}>
-        <div style={{ fontSize: 11, color: "#94a3b8", marginBottom: 4 }}>
+      <div style={{ padding: 10, fontSize: 12, color: "var(--text-label)" }}>
+        <div style={{ fontSize: 11, color: "var(--text-muted)", marginBottom: 4 }}>
           var #{creative.variationIndex + 1} · {creative.status}
         </div>
         {editing ? (
@@ -560,7 +560,7 @@ const CreativeCard: React.FC<{
             style={{ width: "100%", fontSize: 12, padding: 6, boxSizing: "border-box" }}
           />
         ) : (
-          <div style={{ minHeight: 50 }}>{creative.caption || <em style={{ color: "#94a3b8" }}>sem caption</em>}</div>
+          <div style={{ minHeight: 50 }}>{creative.caption || <em style={{ color: "var(--text-muted)" }}>sem caption</em>}</div>
         )}
         {creative.hashtags && (
           <div style={{ color: "#0891b2", fontSize: 11, marginTop: 4 }}>{creative.hashtags}</div>
@@ -601,7 +601,7 @@ const CreativeCard: React.FC<{
         )}
       </div>
 
-      <div style={{ padding: 8, borderTop: "1px solid #f1f5f9", display: "flex", gap: 4, flexWrap: "wrap" }}>
+      <div style={{ padding: 8, borderTop: "1px solid var(--border-subtle)", display: "flex", gap: 4, flexWrap: "wrap" }}>
         {creative.status === "GENERATED" && !editing && (
           <>
             <button onClick={onApprove} disabled={busy} style={btnSmGreen}>✓ Aprovar</button>
@@ -655,7 +655,7 @@ const btnSmBase: React.CSSProperties = {
 };
 const btnSmGreen: React.CSSProperties = { ...btnSmBase, background: "#dcfce7", color: "#166534" };
 const btnSmBlue: React.CSSProperties = { ...btnSmBase, background: "#dbeafe", color: "#1d4ed8" };
-const btnSmGray: React.CSSProperties = { ...btnSmBase, background: "#f1f5f9", color: "#64748b" };
+const btnSmGray: React.CSSProperties = { ...btnSmBase, background: "var(--table-strip-bg)", color: "var(--text-muted)" };
 const btnSmAmber: React.CSSProperties = { ...btnSmBase, background: "#fef3c7", color: "#92400e" };
 
 // Extrai a mensagem legível de um erro de creative (Graph API costuma vir como
@@ -704,8 +704,8 @@ const btnSecondarySm: React.CSSProperties = {
 const btnGhostSm: React.CSSProperties = {
   ...sidebarBtnBase,
   background: "transparent",
-  color: "#64748b",
-  border: "1px solid #cbd5e1",
+  color: "var(--text-muted)",
+  border: "1px solid var(--border-subtle)",
 };
 const btnDangerSm: React.CSSProperties = {
   ...sidebarBtnBase,

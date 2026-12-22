@@ -29,10 +29,11 @@ export default function Toast({
   }, [calculatedDuration, onClose]);
 
   const colors = {
-    success: { bg: "#10b981", border: "#059669" },
-    error: { bg: "#ef4444", border: "#dc2626" },
-    warning: { bg: "#f59e0b", border: "#d97706" },
-    info: { bg: "#0099ff", border: "#006dc7" },
+    // Fundos com texto branco >= 4.5:1 (os anteriores iam de 2.2:1 a 3.8:1).
+    success: { bg: "#047857", border: "#065f46" },
+    error: { bg: "#b91c1c", border: "#991b1b" },
+    warning: { bg: "#b45309", border: "#92400e" },
+    info: { bg: "#0369a1", border: "#075985" },
   };
 
   return (

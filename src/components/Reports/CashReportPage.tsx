@@ -344,7 +344,7 @@ const CashReportPage: React.FC = () => {
                 </thead>
                 <tbody>
                   {Object.keys(report.paymentMethods).length === 0 ? (
-                    <tr><td colSpan={2} style={{ textAlign: "center", color: "#999" }}>Sem dados</td></tr>
+                    <tr><td colSpan={2} style={{ textAlign: "center", color: "var(--text-muted)" }}>Sem dados</td></tr>
                   ) : (
                     Object.entries(report.paymentMethods).map(([pm, v]) => (
                       <tr key={pm}>
@@ -374,7 +374,7 @@ const CashReportPage: React.FC = () => {
                 </thead>
                 <tbody>
                   {report.items.length === 0 ? (
-                    <tr><td colSpan={3} style={{ textAlign: "center", color: "#999" }}>Sem itens</td></tr>
+                    <tr><td colSpan={3} style={{ textAlign: "center", color: "var(--text-muted)" }}>Sem itens</td></tr>
                   ) : (
                     report.items.map((it) => (
                       <tr key={it.productId}>

@@ -12,9 +12,11 @@ function readMode(): ThemeMode {
 }
 
 function resolveIsDark(mode: ThemeMode, isLoggedIn: boolean): boolean {
+  // Páginas públicas (landing, login, recuperar senha) só têm versão clara: o tema
+  // escuro guardado de uma sessão anterior deixava rótulos claros sobre fundo claro.
+  if (!isLoggedIn) return false;
   if (mode === "dark") return true;
   if (mode === "light") return false;
-  if (!isLoggedIn) return false;
   const role = getUserRole();
   return role === "ROLE_CLIENT" || role === "CLIENT";
 }

@@ -97,10 +97,10 @@ const MemoryTab: React.FC = () => {
       <form
         onSubmit={handleSubmit}
         style={{
-          background: "white",
+          background: "var(--card-bg)",
           padding: 18,
           borderRadius: 12,
-          border: "1px solid #e2e8f0",
+          border: "1px solid var(--border-subtle)",
           marginBottom: 16,
         }}
       >
@@ -109,7 +109,7 @@ const MemoryTab: React.FC = () => {
             display: "block",
             fontSize: 14,
             fontWeight: 500,
-            color: "#1e293b",
+            color: "var(--text-strong)",
             marginBottom: 8,
           }}
         >
@@ -123,7 +123,7 @@ const MemoryTab: React.FC = () => {
           style={{
             width: "100%",
             padding: "10px 12px",
-            border: "1px solid #cbd5e1",
+            border: "1px solid var(--border-subtle)",
             borderRadius: 8,
             fontSize: 14,
             fontFamily: "inherit",
@@ -178,7 +178,7 @@ const MemoryTab: React.FC = () => {
             {busy ? "Integrando…" : "Adicionar à memória"}
           </button>
           {current && (
-            <span style={{ fontSize: 12, color: "#64748b" }}>
+            <span style={{ fontSize: 12, color: "var(--text-muted)" }}>
               {current.observationCount} observações registradas
               {current.updatedAt && ` · última atualização ${new Date(current.updatedAt).toLocaleString("pt-BR")}`}
             </span>
@@ -195,11 +195,11 @@ const MemoryTab: React.FC = () => {
           style={{
             padding: "6px 12px",
             background: "transparent",
-            border: "1px solid #cbd5e1",
+            border: "1px solid var(--border-subtle)",
             borderRadius: 6,
             cursor: "pointer",
             fontSize: 12,
-            color: "#475569",
+            color: "var(--text-label)",
           }}
         >
           {showCurrent ? "Ocultar contexto atual" : "Ver contexto atual (debug)"}
@@ -212,11 +212,11 @@ const MemoryTab: React.FC = () => {
           style={{
             padding: "6px 12px",
             background: "transparent",
-            border: "1px solid #cbd5e1",
+            border: "1px solid var(--border-subtle)",
             borderRadius: 6,
             cursor: "pointer",
             fontSize: 12,
-            color: "#475569",
+            color: "var(--text-label)",
           }}
         >
           {observations.length > 0 ? "Ocultar histórico" : "Ver histórico de observações"}
@@ -243,25 +243,25 @@ const MemoryTab: React.FC = () => {
 
       {observations.length > 0 && (
         <div style={{ marginTop: 12 }}>
-          {loadingObs && <div style={{ fontSize: 12, color: "#64748b" }}>carregando…</div>}
+          {loadingObs && <div style={{ fontSize: 12, color: "var(--text-muted)" }}>carregando…</div>}
           {observations.map((o) => (
             <div
               key={o.id}
               style={{
-                background: "white",
-                border: "1px solid #e2e8f0",
+                background: "var(--card-bg)",
+                border: "1px solid var(--border-subtle)",
                 padding: 10,
                 borderRadius: 8,
                 marginBottom: 6,
                 fontSize: 13,
               }}
             >
-              <div style={{ fontSize: 11, color: "#94a3b8", marginBottom: 4 }}>
+              <div style={{ fontSize: 11, color: "var(--text-muted)", marginBottom: 4 }}>
                 #{o.id} · {new Date(o.createdAt).toLocaleString("pt-BR")}
                 {o.applied ? " · ✅ aplicada" : " · ⚠️ não aplicada"}
                 {o.errorMessage && ` · ${o.errorMessage}`}
               </div>
-              <div style={{ color: "#1e293b" }}>{o.observation}</div>
+              <div style={{ color: "var(--text-strong)" }}>{o.observation}</div>
             </div>
           ))}
         </div>

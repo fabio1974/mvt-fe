@@ -13,10 +13,10 @@ const PublishedTab: React.FC<Props> = ({ creatives }) => {
         style={{
           padding: 32,
           textAlign: "center",
-          color: "#64748b",
-          background: "white",
+          color: "var(--text-muted)",
+          background: "var(--card-bg)",
           borderRadius: 12,
-          border: "1px dashed #cbd5e1",
+          border: "1px dashed var(--border-subtle)",
         }}
       >
         Nenhum creative publicado ainda.
@@ -57,10 +57,10 @@ const PublishedRow: React.FC<{ creative: MarketingCreative }> = ({ creative }) =
   return (
     <div
       style={{
-        background: "white",
+        background: "var(--card-bg)",
         padding: 12,
         borderRadius: 10,
-        border: "1px solid #e2e8f0",
+        border: "1px solid var(--border-subtle)",
         display: "flex",
         gap: 14,
         alignItems: "center",
@@ -106,11 +106,11 @@ const PublishedRow: React.FC<{ creative: MarketingCreative }> = ({ creative }) =
         >
           {creative.caption || "(sem caption)"}
         </div>
-        <div style={{ fontSize: 12, color: "#64748b", marginTop: 4 }}>
+        <div style={{ fontSize: 12, color: "var(--text-muted)", marginTop: 4 }}>
           Publicado em {creative.publishedAt ? new Date(creative.publishedAt).toLocaleString("pt-BR") : "?"}
         </div>
         {latest && (
-          <div style={{ fontSize: 13, marginTop: 6, display: "flex", gap: 12, color: "#475569" }}>
+          <div style={{ fontSize: 13, marginTop: 6, display: "flex", gap: 12, color: "var(--text-label)" }}>
             <span>👁️ {latest.reach}</span>
             <span>❤️ {latest.likes}</span>
             <span>💾 {latest.saves}</span>
@@ -145,8 +145,8 @@ const PublishedRow: React.FC<{ creative: MarketingCreative }> = ({ creative }) =
           style={{
             padding: "6px 10px",
             background: "transparent",
-            color: "#475569",
-            border: "1px solid #cbd5e1",
+            color: "var(--text-label)",
+            border: "1px solid var(--border-subtle)",
             borderRadius: 6,
             fontSize: 12,
             cursor: "pointer",

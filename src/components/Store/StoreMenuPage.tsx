@@ -45,7 +45,7 @@ interface Product {
   category: { id: number; name: string } | null;
 }
 
-const ORANGE = "#f59e0b";
+const ORANGE = "var(--text-warning)"; // #f59e0b como texto dava 2.2:1 no claro
 
 const fmtPrice = (n: number) => `R$ ${n.toFixed(2).replace(".", ",")}`;
 const sortByName = (a: Product, b: Product) =>
@@ -263,11 +263,11 @@ const StoreMenuPage: React.FC = () => {
       <div style={{ flex: 1, padding: "24px", background: "var(--app-bg)", minHeight: "calc(100vh - 180px)" }}>
         <div style={{ maxWidth: 760, margin: "0 auto" }}>
           {loading ? (
-            <p style={{ color: "#64748b", textAlign: "center" }}>Carregando cardápio...</p>
+            <p style={{ color: "var(--text-muted)", textAlign: "center" }}>Carregando cardápio...</p>
           ) : categories.length === 0 && products.length === 0 ? (
-            <div style={{ textAlign: "center", padding: "48px 16px", color: "#64748b" }}>
+            <div style={{ textAlign: "center", padding: "48px 16px", color: "var(--text-muted)" }}>
               <FiImage size={48} />
-              <h3 style={{ margin: "12px 0 4px", color: "#111827" }}>Cardápio vazio</h3>
+              <h3 style={{ margin: "12px 0 4px", color: "var(--text-strong)" }}>Cardápio vazio</h3>
               <p>Comece criando uma categoria e adicionando produtos.</p>
             </div>
           ) : (
@@ -275,16 +275,16 @@ const StoreMenuPage: React.FC = () => {
               {productsByCategory.map((cat) => (
                 <div key={cat.id} style={{ marginBottom: 24 }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
-                    <h3 style={{ fontSize: 18, fontWeight: 700, color: "#111827", margin: 0, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                    <h3 style={{ fontSize: 18, fontWeight: 700, color: "var(--text-strong)", margin: 0, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                       {cat.name}
                     </h3>
                     <div style={{ display: "flex", gap: 12, flexShrink: 0 }}>
                       <IconBtn onClick={() => openCategoryModal(cat)} color="#64748b" title="Editar categoria"><FiEdit2 size={18} /></IconBtn>
-                      <IconBtn onClick={() => deleteCategory(cat)} color="#ef4444" title="Remover categoria"><FiTrash2 size={18} /></IconBtn>
+                      <IconBtn onClick={() => deleteCategory(cat)} color="var(--text-danger)" title="Remover categoria"><FiTrash2 size={18} /></IconBtn>
                     </div>
                   </div>
                   {cat.items.length === 0 && (
-                    <p style={{ fontSize: 13, fontStyle: "italic", color: "#4b5563", marginBottom: 8 }}>
+                    <p style={{ fontSize: 13, fontStyle: "italic", color: "var(--text-label)", marginBottom: 8 }}>
                       Nenhum produto nesta categoria
                     </p>
                   )}
@@ -296,7 +296,7 @@ const StoreMenuPage: React.FC = () => {
 
               {uncategorized.length > 0 && (
                 <div style={{ marginBottom: 24 }}>
-                  <h3 style={{ fontSize: 18, fontWeight: 700, color: "#111827" }}>Sem categoria</h3>
+                  <h3 style={{ fontSize: 18, fontWeight: 700, color: "var(--text-strong)" }}>Sem categoria</h3>
                   {uncategorized.map((prod) => (
                     <ProductCard key={prod.id} prod={prod} onView={() => openProductModal(prod, true)} onToggle={() => toggleProduct(prod)} onEdit={() => openProductModal(prod)} onDelete={() => deleteProduct(prod)} />
                   ))}
@@ -333,7 +333,7 @@ const StoreMenuPage: React.FC = () => {
             <Field label="Preparo (min)"><input style={inputStyle} inputMode="numeric" placeholder="30" value={prodPrepTime} onChange={(e) => setProdPrepTime(e.target.value)} disabled={viewOnly} /></Field>
             <Field label="Preço Zapi-Food"><input style={inputStyle} inputMode="decimal" placeholder="(igual ao balcão)" value={prodDeliveryPrice} onChange={(e) => setProdDeliveryPrice(e.target.value)} disabled={viewOnly} /></Field>
           </div>
-          <p style={{ fontSize: 11, color: "#4b5563", fontStyle: "italic", marginTop: -4 }}>Preço Zapi-Food em branco = usa o preço do balcão.</p>
+          <p style={{ fontSize: 11, color: "var(--text-label)", fontStyle: "italic", marginTop: -4 }}>Preço Zapi-Food em branco = usa o preço do balcão.</p>
 
           <label style={fieldLabelStyle}>Categoria</label>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 12 }}>
@@ -345,8 +345,8 @@ const StoreMenuPage: React.FC = () => {
 
           <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 12 }}>
             <div style={{ flex: 1 }}>
-              <div style={{ fontSize: 13, fontWeight: 600, color: "#374151" }}>Usar como adicional</div>
-              <div style={{ fontSize: 11, color: "#4b5563", fontStyle: "italic" }}>
+              <div style={{ fontSize: 13, fontWeight: 600, color: "var(--text-label)" }}>Usar como adicional</div>
+              <div style={{ fontSize: 11, color: "var(--text-label)", fontStyle: "italic" }}>
                 Some do cardápio principal e aparece como opcional dentro de outros produtos
               </div>
             </div>
@@ -377,24 +377,24 @@ const ProductCard: React.FC<{
       display: "flex",
       alignItems: "center",
       gap: 10,
-      border: "1px solid #e5e7eb",
+      border: "1px solid var(--border-subtle)",
       borderRadius: 10,
       padding: 10,
       marginBottom: 8,
-      background: "#fff",
+      background: "var(--card-bg)",
       opacity: prod.available ? 1 : 0.5,
     }}
   >
     {prod.imageUrl ? (
       <img src={prod.imageUrl} alt="" style={{ width: 50, height: 50, borderRadius: 8, objectFit: "cover", flexShrink: 0 }} />
     ) : (
-      <div style={{ width: 50, height: 50, borderRadius: 8, background: "#f1f5f9", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+      <div style={{ width: 50, height: 50, borderRadius: 8, background: "var(--table-strip-bg)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
         <FiImage size={20} color="#94a3b8" />
       </div>
     )}
     <div style={{ flex: 1, minWidth: 0 }}>
       <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-        <span style={{ fontSize: 14, fontWeight: 600, color: "#111827", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{prod.name}</span>
+        <span style={{ fontSize: 14, fontWeight: 600, color: "var(--text-strong)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{prod.name}</span>
         {prod.isAddon && (
           <span style={{ background: "#dbeafe", color: "#1d4ed8", fontSize: 9, fontWeight: 800, letterSpacing: 0.5, padding: "2px 6px", borderRadius: 4, flexShrink: 0 }}>ADICIONAL</span>
         )}
@@ -402,10 +402,10 @@ const ProductCard: React.FC<{
       <div style={{ fontSize: 14, fontWeight: 700, color: ORANGE, marginTop: 2 }}>{fmtPrice(prod.price)}</div>
     </div>
     <div style={{ display: "flex", gap: 20, alignItems: "center", flexShrink: 0, paddingLeft: 8 }}>
-      <IconBtn onClick={onView} color="#1d4ed8" title="Ver detalhes do produto"><FiInfo size={24} /></IconBtn>
-      <IconBtn onClick={onToggle} color={prod.available ? "#15803d" : "#ef4444"} title={prod.available ? "Esconda esse produto da visão do seu cliente" : "Mostre esse produto para o seu cliente"}>{prod.available ? <FiEye size={24} /> : <FiEyeOff size={24} />}</IconBtn>
+      <IconBtn onClick={onView} color="var(--text-link)" title="Ver detalhes do produto"><FiInfo size={24} /></IconBtn>
+      <IconBtn onClick={onToggle} color={prod.available ? "var(--text-success)" : "var(--text-danger)"} title={prod.available ? "Esconda esse produto da visão do seu cliente" : "Mostre esse produto para o seu cliente"}>{prod.available ? <FiEye size={24} /> : <FiEyeOff size={24} />}</IconBtn>
       <IconBtn onClick={onEdit} color="#64748b" title="Editar produto"><FiEdit2 size={24} /></IconBtn>
-      <IconBtn onClick={onDelete} color="#ef4444" title="Remover produto"><FiTrash2 size={22} /></IconBtn>
+      <IconBtn onClick={onDelete} color="var(--text-danger)" title="Remover produto"><FiTrash2 size={22} /></IconBtn>
     </div>
   </div>
 );
@@ -456,8 +456,8 @@ const IconBtn: React.FC<{ onClick: () => void; color: string; title: string; chi
 
 const ModalShell: React.FC<{ title: string; onClose: () => void; children: React.ReactNode }> = ({ title, children }) => (
   <div style={{ position: "fixed", inset: 0, zIndex: 1000, background: "rgba(15,23,42,0.55)", display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}>
-    <div style={{ background: "#fff", borderRadius: 16, width: "100%", maxWidth: 460, maxHeight: "88vh", overflowY: "auto", padding: 24 }}>
-      <h2 style={{ fontSize: 18, fontWeight: 700, color: "#111827", textAlign: "center", marginTop: 0, marginBottom: 16 }}>{title}</h2>
+    <div style={{ background: "var(--card-bg)", borderRadius: 16, width: "100%", maxWidth: 460, maxHeight: "88vh", overflowY: "auto", padding: 24 }}>
+      <h2 style={{ fontSize: 18, fontWeight: 700, color: "var(--text-strong)", textAlign: "center", marginTop: 0, marginBottom: 16 }}>{title}</h2>
       {children}
     </div>
   </div>
@@ -494,7 +494,7 @@ const Chip: React.FC<{ active: boolean; onClick: () => void; children: React.Rea
 
 const inputStyle: React.CSSProperties = {
   width: "100%",
-  border: "1px solid #cbd5e1",
+  border: "1px solid var(--border-subtle)",
   borderRadius: 10,
   padding: 12,
   fontSize: 14,
@@ -502,7 +502,7 @@ const inputStyle: React.CSSProperties = {
   boxSizing: "border-box",
 };
 
-const fieldLabelStyle: React.CSSProperties = { fontSize: 12, fontWeight: 600, color: "#475569", marginBottom: 4, display: "block" };
+const fieldLabelStyle: React.CSSProperties = { fontSize: 12, fontWeight: 600, color: "var(--text-label)", marginBottom: 4, display: "block" };
 
 const btn = (bg: string, color: string): React.CSSProperties => ({
   display: "flex",

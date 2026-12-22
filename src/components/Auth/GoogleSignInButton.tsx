@@ -245,7 +245,7 @@ const dividerWrap: React.CSSProperties = {
   margin: "16px 0",
 };
 const dividerLine: React.CSSProperties = { flex: 1, height: 1, background: "#e5e7eb" };
-const dividerText: React.CSSProperties = { color: "#9ca3af", fontSize: "0.85rem" };
+const dividerText: React.CSSProperties = { color: "#6b7280", fontSize: "0.85rem" };
 const errorBox: React.CSSProperties = {
   color: "#ef4444",
   textAlign: "center",
@@ -288,7 +288,7 @@ const cpfButton: React.CSSProperties = {
   padding: "12px 0",
   borderRadius: 10,
   border: "none",
-  background: "linear-gradient(90deg, #5b4cfa, #4c9aff)",
+  background: "linear-gradient(90deg, #5b4cfa, #2563eb)",
   color: "#fff",
   fontWeight: 600,
   fontSize: "1rem",

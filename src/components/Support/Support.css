@@ -64,7 +64,7 @@
 }
 
 .support-bubble.from-me {
-  background: #3b82f6;
+  background: var(--btn-primary-bg);
   color: #fff;
   border-bottom-right-radius: 4px;
 }
@@ -102,7 +102,7 @@
 .support-input-bar textarea {
   flex: 1;
   resize: vertical;
-  border: 1px solid var(--card-border);
+  border: 1px solid var(--field-border);
   border-radius: 6px;
   padding: 0.5rem;
   font-family: inherit;
@@ -132,7 +132,7 @@
 }
 
 .support-send-btn:disabled {
-  opacity: 0.5;
+  opacity: 0.75;
   cursor: not-allowed;
 }
 
@@ -195,7 +195,7 @@
 }
 
 .support-filter-tab.active {
-  color: #3b82f6;
+  color: var(--text-link);
   border-bottom-color: #3b82f6;
 }
 
@@ -244,7 +244,7 @@
 }
 
 .support-unread-pill {
-  background: #ef4444;
+  background: var(--btn-danger-bg);
   color: #fff;
   font-size: 0.7rem;
   font-weight: 700;
@@ -268,7 +268,7 @@
 }
 
 .support-conv-resolved {
-  color: #059669;
+  color: var(--text-success);
   font-weight: 600;
 }
 
@@ -356,7 +356,7 @@
 }
 
 .support-chat-header-resolved {
-  color: #059669;
+  color: var(--text-success);
   font-weight: 600;
 }
 

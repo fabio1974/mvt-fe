@@ -59,7 +59,7 @@ const StoreOpenToggle: React.FC<StoreOpenToggleProps> = ({ isOpen, busy, onToggl
             width: 14,
             height: 14,
             borderRadius: "50%",
-            backgroundColor: "#ffffff",
+            backgroundColor: "var(--card-bg)",
             transition: "left 0.15s ease",
           }}
         />

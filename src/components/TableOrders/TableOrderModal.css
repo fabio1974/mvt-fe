@@ -180,7 +180,7 @@
 }
 
 .tom-action-btn.close-bill {
-  background: #f97316;
+  background: var(--btn-warning-bg);
 }
 
 .tom-action-btn.close-bill:hover:not(:disabled) {
@@ -188,7 +188,7 @@
 }
 
 .tom-action-btn.confirm {
-  background: #10b981;
+  background: var(--btn-success-bg);
 }
 
 .tom-action-btn.confirm:hover:not(:disabled) {
@@ -400,7 +400,7 @@
 }
 
 .tom-qty-btn.plus {
-  background: #8b5cf6;
+  background: #7c3aed;
   color: #fff;
 }
 
@@ -462,7 +462,7 @@
   width: 100%;
   box-sizing: border-box;
   padding: 8px 12px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--field-border);
   border-radius: 8px;
   font-size: 14px;
   color: #1e293b;
@@ -513,7 +513,7 @@
   padding: 12px 24px;
   border-radius: 12px;
   border: none;
-  background: #8b5cf6;
+  background: #7c3aed;
   color: #fff;
   font-size: 15px;
   font-weight: 700;
@@ -643,7 +643,7 @@
 }
 
 .tom-cmd-tab.active {
-  background: #8b5cf6;
+  background: #7c3aed;
   border-color: #8b5cf6;
   color: #fff;
   box-shadow: 0 1px 4px rgba(139, 92, 246, 0.3);
@@ -671,7 +671,7 @@
 }
 
 .tom-cmd-tab-del:hover {
-  background: #ef4444 !important;
+  background: var(--btn-danger-bg) !important;
   color: #fff !important;
 }
 
@@ -681,7 +681,7 @@
   padding: 0;
   border: none;
   border-radius: 50%;
-  background: #8b5cf6;
+  background: #7c3aed;
   color: #fff;
   font-size: 18px;
   font-weight: 700;
@@ -721,7 +721,7 @@
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: #10b981;
+  background: var(--btn-success-bg);
   color: #fff;
   font-size: 10px;
   font-weight: 700;
@@ -740,7 +740,7 @@
   padding: 0 14px;
   border: none;
   border-radius: 16px;
-  background: #f97316;
+  background: var(--btn-warning-bg);
   color: #fff;
   font-size: 13px;
   font-weight: 700;
@@ -774,7 +774,7 @@
   display: inline-block;
   margin-left: 8px;
   padding: 2px 8px;
-  background: #10b981;
+  background: var(--btn-success-bg);
   color: #fff;
   font-size: 10px;
   font-weight: 700;
@@ -812,7 +812,7 @@
 }
 
 .tom-move-btn:hover {
-  background: #8b5cf6;
+  background: #7c3aed;
   border-color: #8b5cf6;
   color: #fff;
 }
@@ -999,7 +999,7 @@
   background: rgba(239, 68, 68, 0.4);
 }
 [data-theme="dark"] .tom-qty-btn.plus {
-  background: #8b5cf6;
+  background: #7c3aed;
   color: #fff;
 }
 [data-theme="dark"] .tom-qty-btn.plus:hover {
@@ -1033,7 +1033,7 @@
 [data-theme="dark"] .tom-notes-input {
   background: hsl(220, 25%, 10%);
   color: hsl(0, 0%, 92%);
-  border: 1px solid rgba(0, 153, 255, 0.28);
+  border: 1px solid var(--field-border);
 }
 [data-theme="dark"] .tom-notes-input:focus {
   border-color: #0099ff;
@@ -1124,7 +1124,7 @@
 }
 
 [data-theme="dark"] .tom-cmd-tab.active {
-  background: #8b5cf6;
+  background: #7c3aed;
   border-color: #8b5cf6;
   color: #fff;
 }
@@ -1152,7 +1152,7 @@
   color: hsl(220, 15%, 80%);
 }
 [data-theme="dark"] .tom-move-btn:hover {
-  background: #8b5cf6;
+  background: #7c3aed;
   border-color: #8b5cf6;
   color: #fff;
 }

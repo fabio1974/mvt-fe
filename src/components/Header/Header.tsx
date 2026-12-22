@@ -54,7 +54,7 @@ function SupportHeaderIcon() {
             position: "absolute",
             top: 2,
             right: 2,
-            background: "#ef4444",
+            background: "var(--badge-count-bg)",
             color: "#fff",
             borderRadius: 10,
             minWidth: 18,
@@ -235,7 +235,8 @@ export default function Header({
             className="brand-text-block"
             style={{ alignItems: "flex-start" }}
           >
-            <BrandMark onDark={!isLoggedIn} height={22} style={{ marginBottom: 4 }} />
+            {/* Deslogado o header é sempre escuro; logado, o logo segue o tema do painel. */}
+            <BrandMark onDark={isLoggedIn ? undefined : true} height={22} style={{ marginBottom: 4 }} />
             <span className="brand-sub">Seu Aplicativo de Comida, Corridas e Entregas</span>
           </div>
         </a>
@@ -273,20 +274,20 @@ export default function Header({
                 alignItems: "center",
                 gap: 10,
                 padding: "10px 16px",
-                backgroundColor: "#3b82f6",
+                backgroundColor: "var(--btn-primary-bg)",
                 borderRadius: 24,
-                border: "1px solid #2563eb",
+                border: "1px solid #1d4ed8",
                 boxShadow: "0 2px 8px rgba(59, 130, 246, 0.3)",
                 cursor: "pointer",
                 transition: "all 0.2s ease",
               }}
               onClick={() => setUserMenuOpen(!userMenuOpen)}
               onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = "#2563eb";
+                e.currentTarget.style.backgroundColor = "var(--btn-primary-bg-hover)";
                 e.currentTarget.style.boxShadow = "0 4px 12px rgba(59, 130, 246, 0.4)";
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = "#3b82f6";
+                e.currentTarget.style.backgroundColor = "var(--btn-primary-bg)";
                 e.currentTarget.style.boxShadow = "0 2px 8px rgba(59, 130, 246, 0.3)";
               }}
             >
@@ -331,7 +332,7 @@ export default function Header({
                   style={{
                     fontSize: "0.75rem",
                     fontWeight: 400,
-                    color: "rgba(255, 255, 255, 0.8)",
+                    color: "#ffffff",
                     letterSpacing: "0.02em",
                     whiteSpace: "nowrap",
                     lineHeight: 1,
@@ -569,7 +570,7 @@ export default function Header({
                             width: 14,
                             height: 14,
                             borderRadius: "50%",
-                            backgroundColor: "#ffffff",
+                            backgroundColor: "var(--card-bg)",
                             transition: "left 0.15s ease",
                           }}
                         />
@@ -592,7 +593,7 @@ export default function Header({
                           alignItems: "center",
                           gap: 12,
                           fontSize: "0.95rem",
-                          color: "#374151",
+                          color: "var(--text-label)",
                           transition: "background-color 0.15s ease",
                         }}
                         onClick={() => {

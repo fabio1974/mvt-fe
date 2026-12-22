@@ -27,7 +27,7 @@ export default function PaymentCancelPage() {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        backgroundColor: "#f8f9fa",
+        backgroundColor: "var(--table-strip-bg)",
         padding: "20px",
       }}
     >

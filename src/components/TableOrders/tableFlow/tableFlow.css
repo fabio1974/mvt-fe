@@ -224,7 +224,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  background: #10b981;
+  background: var(--btn-success-bg);
   color: #fff;
   font-weight: 700;
   font-size: 16px;
@@ -341,7 +341,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  background: #8b5cf6;
+  background: #7c3aed;
   color: #fff;
   font-weight: 700;
   font-size: 15px;
@@ -369,7 +369,7 @@
   color: #fff;
 }
 
-.tfe-action-btn.add-item { background: #10b981; }
+.tfe-action-btn.add-item { background: var(--btn-success-bg); }
 
 /* Header buttons da tabela de itens (bulk) */
 .tfe-hd-btn {
@@ -490,7 +490,7 @@
 }
 
 [data-theme="dark"] .tfe-confirm-btn {
-  background: #10b981;
+  background: var(--btn-success-bg);
   color: #fff;
 }
 
@@ -559,7 +559,7 @@
 }
 
 [data-theme="dark"] .tfe-send-btn {
-  background: #8b5cf6;
+  background: #7c3aed;
   color: #fff;
 }
 [data-theme="dark"] .tfe-send-btn:hover:not(:disabled) {
@@ -567,7 +567,7 @@
 }
 
 [data-theme="dark"] .tfe-action-btn.add-item {
-  background: #10b981;
+  background: var(--btn-success-bg);
   color: #fff;
 }
 

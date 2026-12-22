@@ -324,7 +324,7 @@ export default function RegisterForm({ preselectedRole: rawPreselectedRole, onCh
           disabled={isSubmitting}
           style={{
             width: "100%",
-            background: "linear-gradient(90deg, #5b4cfa, #4c9aff)",
+            background: "linear-gradient(90deg, #5b4cfa, #2563eb)",
             color: "#fff",
             padding: "14px 0",
             borderRadius: "10px",
@@ -366,7 +366,7 @@ export default function RegisterForm({ preselectedRole: rawPreselectedRole, onCh
                 type="button"
                 onClick={() => navigate("/reenviar-confirmacao")}
                 style={{
-                  background: "linear-gradient(135deg, #f59e0b 0%, #d97706 100%)",
+                  background: "linear-gradient(135deg, #b45309 0%, #92400e 100%)",
                   color: "white",
                   border: "none",
                   borderRadius: 6,

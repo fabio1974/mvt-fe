@@ -158,7 +158,7 @@ const StoreSettingsPage: React.FC = () => {
       <div style={{ flex: 1, padding: "24px", background: "var(--app-bg)", minHeight: "calc(100vh - 180px)" }}>
         <div style={{ maxWidth: 600, margin: "0 auto" }}>
           {loading ? (
-            <p style={{ color: "#64748b", textAlign: "center" }}>Carregando...</p>
+            <p style={{ color: "var(--text-muted)", textAlign: "center" }}>Carregando...</p>
           ) : (
             <>
               <SectionTitle>Capa</SectionTitle>
@@ -185,10 +185,10 @@ const StoreSettingsPage: React.FC = () => {
               <textarea style={{ ...inputStyle, minHeight: 90, resize: "vertical" }} value={description} onChange={(e) => setDescription(e.target.value)} maxLength={DESCRIPTION_MAX} placeholder="Conte um pouco sobre a sua empresa..." />
 
               <SectionTitle>Atendimento</SectionTitle>
-              <div style={{ display: "flex", alignItems: "center", gap: 12, border: "1px solid #e5e7eb", borderRadius: 10, padding: "12px 14px" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 12, border: "1px solid var(--border-subtle)", borderRadius: 10, padding: "12px 14px" }}>
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontSize: 14, fontWeight: 600, color: "#111827" }}>Retirada no balcão</div>
-                  <div style={{ fontSize: 12, color: "#4b5563", marginTop: 2 }}>
+                  <div style={{ fontSize: 14, fontWeight: 600, color: "var(--text-strong)" }}>Retirada no balcão</div>
+                  <div style={{ fontSize: 12, color: "var(--text-label)", marginTop: 2 }}>
                     Quando ativo, o cliente pode escolher "Retirar no balcão" e o pedido sai sem entregador.
                   </div>
                 </div>
@@ -218,10 +218,10 @@ const StoreSettingsPage: React.FC = () => {
                 const v = hours[day.key] || { start: "", end: "" };
                 return (
                   <div key={day.key} style={{ display: "flex", alignItems: "center", marginBottom: 8 }}>
-                    <span style={{ width: 80, fontSize: 13, fontWeight: 600, color: "#475569" }}>{day.label}</span>
+                    <span style={{ width: 80, fontSize: 13, fontWeight: 600, color: "var(--text-label)" }}>{day.label}</span>
                     <div style={{ flex: 1, display: "flex", alignItems: "center", gap: 8 }}>
                       <input style={timeInputStyle} inputMode="numeric" maxLength={5} placeholder="--:--" value={v.start} onChange={(e) => updateHour(day.key, "start", e.target.value)} />
-                      <span style={{ fontSize: 12, fontWeight: 600, color: "#4b5563" }}>às</span>
+                      <span style={{ fontSize: 12, fontWeight: 600, color: "var(--text-label)" }}>às</span>
                       <input style={timeInputStyle} inputMode="numeric" maxLength={5} placeholder="--:--" value={v.end} onChange={(e) => updateHour(day.key, "end", e.target.value)} />
                     </div>
                   </div>
@@ -256,15 +256,15 @@ const StoreSettingsPage: React.FC = () => {
 };
 
 const SectionTitle: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <h3 style={{ fontSize: 16, fontWeight: 700, color: "#111827", marginTop: 20, marginBottom: 8 }}>{children}</h3>
+  <h3 style={{ fontSize: 16, fontWeight: 700, color: "var(--text-strong)", marginTop: 20, marginBottom: 8 }}>{children}</h3>
 );
 const Label: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <label style={{ fontSize: 12, fontWeight: 600, color: "#475569", marginBottom: 4, display: "block" }}>{children}</label>
+  <label style={{ fontSize: 12, fontWeight: 600, color: "var(--text-label)", marginBottom: 4, display: "block" }}>{children}</label>
 );
 const Hint: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   // Colado no input acima (gap pequeno) e bem afastado do próximo campo abaixo,
   // pra não confundir a qual input o hint se refere.
-  <p style={{ fontSize: 12, color: "#4b5563", fontStyle: "italic", marginTop: 2, marginBottom: 18 }}>{children}</p>
+  <p style={{ fontSize: 12, color: "var(--text-label)", fontStyle: "italic", marginTop: 2, marginBottom: 18 }}>{children}</p>
 );
 
 /** Switch on/off estilizado (verde quando ligado). */
@@ -295,7 +295,7 @@ const Toggle: React.FC<{ checked: boolean; onChange: (v: boolean) => void }> = (
         width: 22,
         height: 22,
         borderRadius: "50%",
-        background: "#fff",
+        background: "var(--card-bg)",
         boxShadow: "0 1px 3px rgba(0,0,0,0.3)",
         transition: "left 0.15s",
       }}
@@ -305,7 +305,7 @@ const Toggle: React.FC<{ checked: boolean; onChange: (v: boolean) => void }> = (
 
 const inputStyle: React.CSSProperties = {
   width: "100%",
-  border: "1px solid #cbd5e1",
+  border: "1px solid var(--field-border)",
   borderRadius: 10,
   padding: 12,
   fontSize: 14,
@@ -314,7 +314,7 @@ const inputStyle: React.CSSProperties = {
 };
 const timeInputStyle: React.CSSProperties = {
   flex: 1,
-  border: "1px solid #cbd5e1",
+  border: "1px solid var(--field-border)",
   borderRadius: 8,
   padding: "10px 12px",
   fontSize: 14,

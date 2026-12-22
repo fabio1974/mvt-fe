@@ -18,7 +18,11 @@ export const BRAND = {
   cyan: "#22d3ee",
   /** laranja de acento de UI (TV/promo, landing) */
   orange: "#f59e0b",
-  /** laranja do "i" do logo/wordmark (usado no BrandName) */
+  /** azul do "i" do Zapi10 em fundo claro (BrandName/BrandMark; igual ao app) */
+  blueMark: "#2563eb",
+  /** azul do "i" do Zapi10 em fundo escuro */
+  blueMarkDark: "#60a5fa",
+  /** laranja de destaque da landing/promo (já não é a cor do "i": essa é azul) */
   orangeMark: "#fb7600",
   /** laranja queimado da marca Zapi10 Food ("i" e "Food"; mesmo do ícone do app) */
   foodMark: "#e8510a",

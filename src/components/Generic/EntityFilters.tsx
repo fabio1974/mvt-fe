@@ -320,7 +320,7 @@ const EntityFilters: React.FC<EntityFiltersProps> = ({
                   disabled
                   placeholder="--"
                   style={{
-                    backgroundColor: "#f3f4f6",
+                    backgroundColor: "var(--field-disabled-bg)",
                     cursor: "not-allowed",
                   }}
                 />

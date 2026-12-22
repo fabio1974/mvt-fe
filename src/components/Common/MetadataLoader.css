@@ -4,7 +4,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #5568d8 0%, #6b3fa0 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -61,7 +61,7 @@
   margin-top: 24px;
   padding: 12px 32px;
   background: var(--card-bg);
-  color: #dc2626;
+  color: var(--text-danger);
   border: none;
   border-radius: 8px;
   font-size: 1rem;

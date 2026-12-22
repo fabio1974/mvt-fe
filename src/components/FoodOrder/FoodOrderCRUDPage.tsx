@@ -3,8 +3,7 @@ import { FiPrinter, FiSearch } from "react-icons/fi";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import EntityCRUD from "../Generic/EntityCRUD";
 import FoodOrderEditPanel from "./FoodOrderEditPanel";
-import printKitchenOrder from "./printKitchenOrder";
-import { api } from "../../services/api";
+import { printOrNotify } from "../../services/printBridge";
 import { getUserRole } from "../../utils/auth";
 import { useNewOrderAlert } from "../../hooks/useNewOrderAlert";
 
@@ -16,16 +15,16 @@ const PAYMENT_STATUS_UI: Record<string, { label: string; bg: string; color: stri
   PAID: { label: "Pago", bg: "#dcfce7", color: "#15803d" },
   PENDING: { label: "Pendente", bg: "#fef3c7", color: "#b45309" },
   FAILED: { label: "Falhou", bg: "#fee2e2", color: "#b91c1c" },
-  CANCELLED: { label: "Cancelado", bg: "#f1f5f9", color: "#475569" },
+  CANCELLED: { label: "Cancelado", bg: "#f1f5f9", color: "var(--text-label)" },
   REFUNDED: { label: "Estornado", bg: "#f3e8ff", color: "#7e22ce" },
   PARTIALLY_REFUNDED: { label: "Estorno parcial", bg: "#f3e8ff", color: "#7e22ce" },
 };
 
 const renderPaymentBadge = (value: any): React.ReactNode => {
   const status = value ? String(value) : null;
-  if (!status) return <span style={{ color: "#94a3b8" }}>—</span>;
+  if (!status) return <span style={{ color: "var(--text-muted)" }}>—</span>;
   const ui =
-    PAYMENT_STATUS_UI[status] ?? { label: status, bg: "#f1f5f9", color: "#475569" };
+    PAYMENT_STATUS_UI[status] ?? { label: status, bg: "#f1f5f9", color: "var(--text-label)" };
   return (
     <span
       style={{
@@ -62,7 +61,7 @@ const renderForma = (_value: any, row: any): React.ReactNode => {
   if (timing === "AT_CHECKOUT") return methodLabel ? `${methodLabel} no checkout` : "No checkout";
   if (timing === "ON_DELIVERY") return methodLabel ? `${methodLabel} na entrega` : "Na entrega";
   if (row?.orderType === "TABLE") return "Mesa";
-  return methodLabel ?? <span style={{ color: "#94a3b8" }}>—</span>;
+  return methodLabel ?? <span style={{ color: "var(--text-muted)" }}>—</span>;
 };
 
 // Estabelecimento (CLIENT) só vê os próprios pedidos no balcão/entrega — colunas que viram ruído
@@ -74,16 +73,9 @@ const isEstablishment = () => {
   return r === "ROLE_CLIENT" || r === "CLIENT";
 };
 
-const handlePrint = async (orderId: number) => {
-  try {
-    const [orderRes, cmdsRes] = await Promise.all([
-      api.get<any>(`/api/orders/${orderId}`),
-      api.get<any[]>(`/api/orders/${orderId}/commands`).catch(() => ({ data: [] })),
-    ]);
-    printKitchenOrder({ ...orderRes.data, commands: cmdsRes.data || [] });
-  } catch (e) {
-    console.error("Erro ao carregar pedido para impressão:", e);
-  }
+// Mesmo caminho do botão "Imprimir" do pedido: térmica deste computador ou, sem ela, o navegador.
+const handlePrint = (orderId: number) => {
+  void printOrNotify({ type: "order", orderId }, { label: `Pedido #${orderId}`, whenNoBridge: "browser" });
 };
 
 /**
