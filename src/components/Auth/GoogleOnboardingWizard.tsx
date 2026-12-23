@@ -2,8 +2,19 @@ import { useEffect, useMemo, useState } from "react";
 import { api } from "../../services/api";
 import BrandName from "../Brand/BrandName";
 import { persistAuthSession, type AuthUser } from "../../utils/auth";
-import { USER_TYPE_OPTIONS, INVITE_ONLY_NOTICE } from "../../config/userTypes";
-import { maskCPF, maskPhone, validateCPF } from "../../utils/masks";
+import { INVITE_ONLY_NOTICE } from "../../config/userTypes";
+import { SIGNUP_HEADING, rememberSignupApp, roleAcceptsCnpj } from "../../config/apps";
+import { maskPhone } from "../../utils/masks";
+import {
+  documentLabelForRole,
+  documentMaxLengthForRole,
+  documentPlaceholderForRole,
+  invalidDocumentMessage,
+  isValidDocumentForRole,
+  maskDocumentForRole,
+} from "../../utils/signupDocument";
+import { joinPendingGroup } from "../../services/groupLinks";
+import SignupChoiceCards from "./SignupChoiceCards";
 
 /**
  * Wizard de onboarding pós "Continuar com Google" para usuário NOVO.
@@ -11,7 +22,9 @@ import { maskCPF, maskPhone, validateCPF } from "../../utils/masks";
  * Fluxo: escolhe o papel → CPF (aqui a conta é CRIADA via /auth/google + grava CPF)
  * → requisitos mínimos do papel escolhido (espelha UserActivationService do BE):
  *   CUSTOMER/WAITER → nenhum (já ativa)
- *   ORGANIZER/CLIENT → chave PIX
+ *   CLIENT (loja) → nenhum além do telefone, pedido junto com o CPF/CNPJ (a chave PIX só é
+ *     exigida quando a loja passa a vender; ela informa depois)
+ *   ORGANIZER → chave PIX
  *   COURIER → chave PIX + veículo + tipo de serviço
  * → confirma a ativação (GET /users/me/activation-status) e entra no app.
  *
@@ -24,7 +37,7 @@ const REQUIREMENTS: Record<string, StepId[]> = {
   CUSTOMER: [],
   WAITER: [],
   ORGANIZER: ["pixKey"],
-  CLIENT: ["pixKey"],
+  CLIENT: [],
   COURIER: ["pixKey", "vehicle", "serviceType"],
 };
 
@@ -54,9 +67,12 @@ const VEHICLE_COLOR_LABELS: Record<string, string> = {
   FANTASIA: "Fantasia", OUTROS: "Outros",
 };
 
-// Cadastro público: o motorista só escolhe Entrega. Passageiro/Ambos só com vínculo de gerente
-// (convite) — o BE recusa com PASSENGER_REQUIRES_MANAGER.
-const SERVICE_TYPES = [{ value: "DELIVERY", label: "Entrega" }];
+// O motorista escolhe o que faz; levar passageiro não depende de gerente (mesmas opções dos apps).
+export const SERVICE_TYPES = [
+  { value: "DELIVERY", label: "Entregas" },
+  { value: "PASSENGER_TRANSPORT", label: "Passageiros" },
+  { value: "BOTH", label: "As duas" },
+];
 
 function extractMsg(e: unknown, fallback: string): string {
   if (e && typeof e === "object" && "response" in e) {
@@ -108,8 +124,8 @@ export default function GoogleOnboardingWizard({ idToken, name, initialRole, onC
   // ou o CPF duplicado, o BE não cria nada e ninguém loga — sem conta órfã.
   const createAccountAndSetCpf = async () => {
     const cleanCpf = cpf.replace(/\D/g, "");
-    if (!validateCPF(cleanCpf)) {
-      throw new Error("CPF inválido. Confira os dígitos e tente novamente.");
+    if (!isValidDocumentForRole(cleanCpf, role)) {
+      throw new Error(invalidDocumentMessage(cleanCpf, role));
     }
     const cleanPhone = phone.replace(/\D/g, "");
     if (cleanPhone.length < 10 || cleanPhone.length > 11) {
@@ -125,6 +141,8 @@ export default function GoogleOnboardingWizard({ idToken, name, initialRole, onC
     persistAuthSession(data.token, data.user);
     setUserId(data.user?.userId || "");
     setCreated(true);
+    // Veio do link do grupo? A conta nova entra no grupo agora (sem troca a confirmar).
+    await joinPendingGroup();
   };
 
   const savePixKey = async () => {
@@ -154,7 +172,7 @@ export default function GoogleOnboardingWizard({ idToken, name, initialRole, onC
   const handleNext = async () => {
     setError("");
     if (current === "role") {
-      if (!role) return setError("Selecione um perfil.");
+      if (!role) return setError("Toque em uma das opções.");
       advance();
       return;
     }
@@ -188,42 +206,42 @@ export default function GoogleOnboardingWizard({ idToken, name, initialRole, onC
         {current === "role" && (
           <>
             <h2 style={styles.title}>Bem-vindo{name ? `, ${name.split(" ")[0]}` : ""}! 👋</h2>
-            <p style={styles.subtitle}>Como você vai usar o <BrandName />?</p>
-            <div style={styles.optionsList}>
-              {USER_TYPE_OPTIONS.map((opt) => (
-                <button
-                  key={opt.value}
-                  type="button"
-                  style={{ ...styles.option, ...(role === opt.value ? styles.optionSelected : {}) }}
-                  onClick={() => setRole(opt.value)}
-                >
-                  <span style={styles.optionIcon}>{opt.icon}</span>
-                  <span style={styles.optionContent}>
-                    <span style={styles.optionLabel}>{opt.label}</span>
-                    <span style={styles.optionDesc}>{opt.description}</span>
-                  </span>
-                </button>
-              ))}
-            </div>
-            <p style={styles.subtitle} data-testid="invite-only-notice">{INVITE_ONLY_NOTICE}</p>
+            <p style={styles.subtitle}>{SIGNUP_HEADING}</p>
+            {/* Mesmos cartões do cadastro com formulário: tocar já avança. */}
+            <SignupChoiceCards
+              note={INVITE_ONLY_NOTICE}
+              onSelect={(choice) => {
+                setError("");
+                rememberSignupApp(choice.app);
+                setRole(choice.role);
+                setStepIndex((i) => i + 1);
+              }}
+            />
           </>
         )}
 
         {current === "cpf" && (
           <>
             <h2 style={styles.title}>Seus dados</h2>
-            <p style={styles.subtitle}>Precisamos do seu CPF e telefone para concluir o cadastro e liberar pedidos.</p>
-            <label style={styles.fieldLabel}>CPF</label>
+            <p style={styles.subtitle}>
+              {roleAcceptsCnpj(role)
+                ? "Precisamos do CPF ou CNPJ da loja e de um telefone de atendimento para concluir o cadastro."
+                : "Precisamos do seu CPF e telefone para concluir o cadastro e liberar pedidos."}
+            </p>
+            <label style={styles.fieldLabel}>{documentLabelForRole(role)}</label>
             <input
               autoFocus
               inputMode="numeric"
-              placeholder="000.000.000-00"
+              data-testid="google-onboarding-document"
+              placeholder={documentPlaceholderForRole(role)}
               value={cpf}
-              onChange={(e) => setCpf(maskCPF(e.target.value))}
-              maxLength={14}
+              onChange={(e) => setCpf(maskDocumentForRole(e.target.value, role))}
+              maxLength={documentMaxLengthForRole(role)}
               style={styles.input}
             />
-            <label style={styles.fieldLabel}>Telefone (com DDD)</label>
+            <label style={styles.fieldLabel}>
+              {roleAcceptsCnpj(role) ? "Telefone de atendimento (com DDD)" : "Telefone (com DDD)"}
+            </label>
             <input
               inputMode="numeric"
               value={phone}
@@ -314,9 +332,9 @@ export default function GoogleOnboardingWizard({ idToken, name, initialRole, onC
 
         {error && <div style={styles.errorBox}>{error}</div>}
 
-        {current !== "done" && (
+        {current !== "done" && current !== "role" && (
           <button onClick={handleNext} disabled={loading} style={styles.primaryButton}>
-            {loading ? "Salvando..." : current === "role" ? "Continuar" : "Continuar"}
+            {loading ? "Salvando..." : "Continuar"}
           </button>
         )}
       </div>

@@ -1,15 +1,19 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Bike, Car, Mail, UtensilsCrossed } from "lucide-react";
+import { ArrowRight, Bike, Car, Store, UtensilsCrossed } from "lucide-react";
 import BrandName from "../Brand/BrandName";
 import FoodBrandName from "../Brand/FoodBrandName";
-import { ROLE_IN_APP, signupPath, type AppId, type PublicRole } from "../../config/apps";
+import { ROLE_IN_APP, SIGNUP_CHOICES, signupPath, type AppId, type SignupChoice } from "../../config/apps";
 import carIcon from "../../assets/icon-car.png";
 import motoIcon from "../../assets/icon-moto.png";
 
-type Option = { app: AppId; role: PublicRole; icon: typeof Car };
+const ICONS = { car: Car, bike: Bike, food: UtensilsCrossed, store: Store } as const;
 
-function SignupOption({ app, role, icon: Icon }: Option) {
+/** Os caminhos de um app, na ordem de SIGNUP_CHOICES (fonte única). */
+const choicesOf = (app: AppId) => SIGNUP_CHOICES.filter((c) => c.app === app);
+
+function SignupOption({ app, role, icon }: SignupChoice) {
   const copy = ROLE_IN_APP[app][role]!;
+  const Icon = ICONS[icon];
   return (
     <Link to={signupPath(app, role)} className={`zl-signup-option zl-signup-option-${app}`} data-testid={`signup-${app}-${role}`}>
       <span className="zl-signup-option-icon">
@@ -35,8 +39,8 @@ export default function SignupSection() {
         <span className="zl-eyebrow zl-eyebrow-rides">Cadastro grátis</span>
         <h2 className="zl-section-title">Crie sua conta</h2>
         <p className="zl-section-lead">
-          Escolha o app e o que você quer fazer. Depois do cadastro, é só baixar o app e entrar com o
-          mesmo e-mail e senha.
+          Escolha como você vai usar. Depois do cadastro, é só baixar o app e entrar com o mesmo
+          e-mail e senha.
         </p>
 
         <div className="zl-signup-grid">
@@ -50,8 +54,9 @@ export default function SignupSection() {
                 <div className="zl-signup-card-kind">Corridas e entregas</div>
               </div>
             </div>
-            <SignupOption app="zapi10" role="CUSTOMER" icon={Car} />
-            <SignupOption app="zapi10" role="COURIER" icon={Bike} />
+            {choicesOf("zapi10").map((c) => (
+              <SignupOption key={c.role} {...c} />
+            ))}
           </div>
 
           <div className="zl-signup-card zl-signup-card-food">
@@ -64,18 +69,12 @@ export default function SignupSection() {
                 <div className="zl-signup-card-kind">Comida e delivery</div>
               </div>
             </div>
-            <SignupOption app="food" role="CUSTOMER" icon={UtensilsCrossed} />
+            {choicesOf("food").map((c) => (
+              <SignupOption key={c.role} {...c} />
+            ))}
             <p className="zl-signup-note">
-              Quer entregar os pedidos do Food? Cadastre-se como <strong>motorista ou entregador</strong> no{" "}
+              Quer entregar os pedidos do Food? Cadastre-se como <strong>motorista ou motoboy</strong> no{" "}
               <BrandName onDark />: as entregas chegam por lá.
-            </p>
-            <p className="zl-signup-note">
-              <Mail size={15} /> Restaurante, lanchonete, farmácia ou mercado? Lojas e garçons entram por
-              convite.{" "}
-              <a href="/apresentacao-restaurantes.html" target="_blank" rel="noreferrer">
-                Conheça
-              </a>
-              .
             </p>
           </div>
         </div>

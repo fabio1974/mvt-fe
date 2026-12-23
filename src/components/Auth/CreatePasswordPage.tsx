@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { api } from "../../services/api";
 import { FormField, FormButton, FormPasswordInput } from "../Common/FormComponents";
+import { PASSWORD_MIN_LENGTH } from "../../config/passwordPolicy";
 import { persistAuthSession, type AuthUser } from "../../utils/auth";
 import "./LoginRegisterPage.css";
 
@@ -11,8 +12,8 @@ interface CreatePasswordFormData {
   confirmPassword: string;
 }
 
-/** Mínimo de caracteres da senha (mesmo do cadastro; o BE valida igual). */
-const MIN_LENGTH = 6;
+/** Mínimo de caracteres da senha: regra única (config/passwordPolicy; o BE valida igual). */
+const MIN_LENGTH = PASSWORD_MIN_LENGTH;
 
 function errorMessage(err: unknown): string {
   const data = (err as { response?: { data?: unknown } })?.response?.data;

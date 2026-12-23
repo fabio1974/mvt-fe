@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { api } from "../../services/api";
 import { useState } from "react";
 import { FormField, FormButton, FormPasswordInput } from "../Common/FormComponents";
+import { passwordFieldRules, PASSWORD_RULES_HINT } from "../../config/passwordPolicy";
 import "./LoginRegisterPage.css";
 
 interface ChangePasswordFormData {
@@ -75,13 +76,8 @@ export default function ChangePasswordPage() {
           <FormField label="Nova Senha" required error={errors.newPassword?.message}>
             <FormPasswordInput
               placeholder="Digite a nova senha"
-              {...register("newPassword", {
-                required: "Nova senha é obrigatória",
-                minLength: {
-                  value: 6,
-                  message: "Senha deve ter no mínimo 6 caracteres",
-                },
-              })}
+              title={PASSWORD_RULES_HINT}
+              {...register("newPassword", { ...passwordFieldRules, required: "Nova senha é obrigatória" })}
             />
           </FormField>
 

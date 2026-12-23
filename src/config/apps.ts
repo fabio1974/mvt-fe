@@ -4,9 +4,10 @@
  * cliente/motorista vê depois de entrar pela web (pela web ele não usa o sistema:
  * é encaminhado para o app).
  *
- * Regra dos apps (espelha zapi10-food/src/config/foodApp.ts):
- *  - Zapi10: cliente (corrida/entrega) e motorista/motoboy — inclusive quem entrega pedidos do Food.
- *  - Zapi10 Food: cliente (comida), loja e garçom (loja e garçom só por convite).
+ * Regra dos apps (espelha src/config/signupProfiles.ts de cada app):
+ *  - Zapi10: quem pede corrida/entrega de objeto e motorista/motoboy — inclusive quem entrega pedidos do Food.
+ *  - Zapi10 Food: quem pede comida e a loja (que vende pelo app e pede motoboy).
+ * Os quatro caminhos de cadastro do site saem de SIGNUP_CHOICES: é a única lista.
  */
 import {
   APP_STORE_URL,
@@ -16,7 +17,7 @@ import {
 } from "../components/PublicMenu/platform";
 
 export type AppId = "zapi10" | "food";
-export type PublicRole = "CUSTOMER" | "COURIER";
+export type PublicRole = "CUSTOMER" | "COURIER" | "CLIENT";
 
 export type AppInfo = {
   id: AppId;
@@ -43,7 +44,7 @@ export const APPS: Record<AppId, AppInfo> = {
     tagline: "Comida e delivery",
     appStoreUrl: FOOD_APP_STORE_URL,
     playStoreUrl: FOOD_PLAY_STORE_URL,
-    roles: ["CUSTOMER"],
+    roles: ["CUSTOMER", "CLIENT"],
   },
 };
 
@@ -51,26 +52,64 @@ export const APPS: Record<AppId, AppInfo> = {
 export const ROLE_IN_APP: Record<AppId, Partial<Record<PublicRole, { title: string; text: string }>>> = {
   zapi10: {
     CUSTOMER: {
-      title: "Quero pedir corridas e entregas",
-      text: "Corrida de carro ou de moto e entrega de objetos e encomendas.",
+      title: "Quero pedir uma corrida",
+      text: "Corrida ou entrega de objeto",
     },
     COURIER: {
-      title: "Quero ser motorista ou entregador",
-      text: "Atenda corridas e entregas com seu carro ou sua moto, inclusive os pedidos do Food.",
+      title: "Sou motorista",
+      text: "Levo passageiros ou faço entregas, de carro ou de moto",
     },
   },
   food: {
     CUSTOMER: {
       title: "Quero pedir comida",
-      text: "Restaurantes, lanchonetes, farmácias e mercados, com entrega ou retirada.",
+      text: "Peça das lojas perto de você",
+    },
+    CLIENT: {
+      title: "Tenho uma loja",
+      text: "Venda pelo app e peça motoboy",
     },
   },
 };
 
 export const ROLE_LABEL: Record<PublicRole, string> = {
   CUSTOMER: "Cliente",
-  COURIER: "Motorista / Entregador",
+  COURIER: "Motorista ou motoboy",
+  CLIENT: "Loja",
 };
+
+/** Um caminho de cadastro: o app e o perfil. */
+export type SignupChoice = { app: AppId; role: PublicRole; icon: "car" | "bike" | "food" | "store" };
+
+/**
+ * Os quatro caminhos de cadastro, na ordem em que aparecem. Fonte única da landing, do
+ * "Como você vai usar?" do cadastro e do cadastro com Google.
+ */
+export const SIGNUP_CHOICES: SignupChoice[] = [
+  { app: "zapi10", role: "CUSTOMER", icon: "car" },
+  { app: "zapi10", role: "COURIER", icon: "bike" },
+  { app: "food", role: "CUSTOMER", icon: "food" },
+  { app: "food", role: "CLIENT", icon: "store" },
+];
+
+export const SIGNUP_HEADING = "Como você vai usar o Zapi10?";
+
+export function signupChoiceKey(app?: AppId, role?: string): string {
+  return `${app ?? ""}-${role ?? ""}`;
+}
+
+/** App em que o perfil é usado: motorista só no Zapi10, loja só no Food; cliente, o que escolheu. */
+export function appForRole(role: string | null | undefined, chosen?: AppId): AppId {
+  const r = (role || "").replace(/^ROLE_/, "").toUpperCase();
+  if (r === "COURIER") return "zapi10";
+  if (r === "CLIENT") return "food";
+  return chosen ?? "zapi10";
+}
+
+/** O perfil aceita CNPJ além de CPF? Só a loja. */
+export function roleAcceptsCnpj(role: string | null | undefined): boolean {
+  return (role || "").replace(/^ROLE_/, "").toUpperCase() === "CLIENT";
+}
 
 export function parseAppId(value?: string | null): AppId | undefined {
   return value === "zapi10" || value === "food" ? value : undefined;
@@ -105,9 +144,7 @@ export function getSignupApp(): AppId | undefined {
   }
 }
 
-/** App indicado para o perfil: motorista só no Zapi10; cliente, o que escolheu no cadastro. */
+/** App indicado para o perfil: motorista só no Zapi10, loja só no Food; cliente, o que escolheu no cadastro. */
 export function preferredAppFor(role: string | null | undefined): AppId {
-  const r = (role || "").replace(/^ROLE_/, "").toUpperCase();
-  if (r === "COURIER") return "zapi10";
-  return getSignupApp() ?? "zapi10";
+  return appForRole(role, getSignupApp());
 }

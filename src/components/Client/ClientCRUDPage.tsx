@@ -1,5 +1,6 @@
 import React from "react";
 import EntityCRUD from "../Generic/EntityCRUD";
+import { useGroupAdminTools } from "../Groups/useGroupAdminTools";
 
 /**
  * Página de CRUD para Clientes (estabelecimentos).
@@ -14,15 +15,21 @@ import EntityCRUD from "../Generic/EntityCRUD";
  * fallback pro site_configurations (hoje 10% = 4% gerente + 6% plataforma).
  */
 const ClientCRUDPage: React.FC = () => {
+  // ADMIN: filtro "Sem grupo" e vínculo direto da loja a um grupo.
+  const group = useGroupAdminTools("CLIENT");
   return (
+    <>
+    {group.toolbar}
     <EntityCRUD
+      key={group.tableKey}
+      customActions={group.customActions}
       entityName="user"
       hideArrayFields={false}
       hideFields={["employmentContracts", "employmentContract", "vehicles", "storeProfile"]}
       hiddenFields={["employmentContracts", "employmentContract", "vehicles", "clientContracts", "bankAccount"]}
       pageTitle="Clientes"
       pageDescription="Gerencie os clientes cadastrados na plataforma"
-      initialFilters={{ role: "CLIENT" }}
+      initialFilters={group.initialFilters}
       showFields={["foodNegotiatedPercentage"]}
       customRenderers={{
         foodNegotiatedPercentage: (value: unknown) => {
@@ -42,6 +49,8 @@ const ClientCRUDPage: React.FC = () => {
         },
       }}
     />
+    {group.modal}
+    </>
   );
 };
 

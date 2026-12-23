@@ -1,33 +1,22 @@
 // Papéis que o cadastro público pode criar (espelha a whitelist do BE em
-// AuthController.PUBLIC_SIGNUP_ROLES): só Cliente PF e Motorista/Entregador. Gerente
-// (ORGANIZER), Estabelecimento (CLIENT) e Garçom (WAITER) só entram por convite. Fonte única usada pelo wizard de cadastro
-// (AuthTabs) e pelo seletor de perfil do login com Google (GoogleSignInButton).
+// AuthController.PUBLIC_SIGNUP_ROLES): quem pede (CUSTOMER), motorista/motoboy (COURIER) e loja
+// (CLIENT). Gerente (ORGANIZER) entra por convite. A lista de caminhos (app + perfil) fica em
+// config/apps.ts (SIGNUP_CHOICES); aqui ficam só os papéis.
+import { ROLE_LABEL, SIGNUP_CHOICES } from "./apps";
+
 export type UserTypeOption = {
   value: string;
   label: string;
-  description: string;
-  icon: string;
 };
 
-export const USER_TYPE_OPTIONS: UserTypeOption[] = [
-  {
-    value: "CUSTOMER",
-    label: "Cliente Pessoa Física",
-    description: "Quero pedir comida, fazer uma corrida ou uma entrega de objeto",
-    icon: "👤",
-  },
-  {
-    value: "COURIER",
-    label: "Motorista / Entregador",
-    description: "Faço entregas ou levo passageiros, de moto ou de carro",
-    icon: "🏍️",
-  },
-];
+export const USER_TYPE_OPTIONS: UserTypeOption[] = Array.from(new Set(SIGNUP_CHOICES.map((c) => c.role))).map(
+  (role) => ({ value: role, label: ROLE_LABEL[role] }),
+);
 
-/** Aviso mostrado no cadastro: os outros perfis entram por convite. */
-export const INVITE_ONLY_NOTICE = "Gerente, loja ou garçom? Essas contas entram por convite.";
+/** Aviso discreto no cadastro: o único perfil que não se cadastra sozinho. */
+export const INVITE_ONLY_NOTICE = "Gerente entra por convite.";
 
-/** Papéis aceitos no cadastro público (o resto — ADMIN, ORGANIZER, CLIENT, WAITER — é recusado pelo BE). */
+/** Papéis aceitos no cadastro público (o resto é recusado pelo BE). */
 export const PUBLIC_SIGNUP_ROLE_VALUES = USER_TYPE_OPTIONS.map((o) => o.value);
 
 /** Papel pedido por link (?role=) só vale se for de cadastro público; senão, ignora. */

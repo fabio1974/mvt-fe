@@ -35,6 +35,7 @@ const PromotionsPage = lazy(() => import("./components/Promotions/PromotionsPage
 const LandingPage = lazy(() => import("./components/LandingPage/LandingPage"));
 const GetTheAppPage = lazy(() => import("./components/AppHandoff/GetTheAppPage"));
 const DownloadRedirectPage = lazy(() => import("./components/AppHandoff/DownloadRedirectPage"));
+const GroupLinkPage = lazy(() => import("./components/Groups/GroupLinkPage"));
 const Dashboard = lazy(() => import("./components/Dashboard/Dashboard"));
 const LoginRegisterPage = lazy(() => import("./components/Auth/LoginRegisterPage"));
 const ResetPasswordPage = lazy(() => import("./components/Auth/ResetPasswordPage"));
@@ -260,6 +261,17 @@ function App() {
       <Suspense fallback={<PageLoader />}>
         <Routes>
           <Route path="/baixar/:app" element={<DownloadRedirectPage />} />
+        </Routes>
+      </Suspense>
+    );
+  }
+
+  // Link do grupo (o gerente manda no WhatsApp): página própria, com ou sem login, para qualquer perfil.
+  if (location.pathname.startsWith("/g/")) {
+    return (
+      <Suspense fallback={<PageLoader />}>
+        <Routes>
+          <Route path="/g/:code" element={<GroupLinkPage />} />
         </Routes>
       </Suspense>
     );

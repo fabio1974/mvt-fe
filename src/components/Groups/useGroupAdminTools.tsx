@@ -1,0 +1,66 @@
+import { useState, type ReactNode } from "react";
+import { isAdmin } from "../../utils/auth";
+import GroupAssignModal from "./GroupAssignModal";
+import "./GroupLinksCard.css";
+
+/** Situação de grupo: lista pequena e fixa. */
+const GROUP_FILTER_OPTIONS = [
+  { value: "", label: "Todos" },
+  { value: "true", label: "Sem grupo" },
+];
+
+/**
+ * Ferramentas de grupo do ADMIN nas listas de lojas e de motoristas: o filtro "Sem grupo" (os
+ * avulsos) e a ação "Grupo" de cada linha, que abre o vínculo direto. Para os outros perfis não
+ * muda nada.
+ */
+export function useGroupAdminTools(role: "CLIENT" | "COURIER") {
+  const admin = isAdmin();
+  const [withoutGroup, setWithoutGroup] = useState("");
+  const [target, setTarget] = useState<{ id: string; name: string } | null>(null);
+  const [version, setVersion] = useState(0);
+
+  const initialFilters: Record<string, string> = { role, ...(withoutGroup ? { withoutGroup } : {}) };
+
+  const toolbar: ReactNode = admin ? (
+    <div style={{ padding: "0 20px" }}>
+      <label className="glc-field" style={{ maxWidth: 220 }}>
+        <span>Grupo</span>
+        <select value={withoutGroup} onChange={(e) => setWithoutGroup(e.target.value)} data-testid="filter-without-group">
+          {GROUP_FILTER_OPTIONS.map((o) => (
+            <option key={o.value} value={o.value}>{o.label}</option>
+          ))}
+        </select>
+      </label>
+    </div>
+  ) : null;
+
+  const customActions = admin
+    ? (row: { id?: string; name?: string }) => (
+        <button
+          type="button"
+          className="glc-btn"
+          style={{ height: 32, padding: "0 10px", fontSize: "0.82rem" }}
+          data-testid={`group-action-${row.id}`}
+          onClick={() => row.id && setTarget({ id: row.id, name: row.name || "conta" })}
+        >
+          Grupo
+        </button>
+      )
+    : undefined;
+
+  const modal: ReactNode = target ? (
+    <GroupAssignModal
+      userId={target.id}
+      userName={target.name}
+      onClose={() => setTarget(null)}
+      onChanged={() => setVersion((v) => v + 1)}
+    />
+  ) : null;
+
+  // A tabela guarda os filtros iniciais na montagem: a chave remonta quando o filtro muda ou quando
+  // um vínculo muda com "Sem grupo" ligado (a linha precisa sair da lista).
+  const tableKey = `${role}-${withoutGroup}-${withoutGroup ? version : 0}`;
+
+  return { initialFilters, toolbar, customActions, modal, tableKey };
+}

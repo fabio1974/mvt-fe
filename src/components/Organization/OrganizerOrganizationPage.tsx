@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import EntityCRUD from "../Generic/EntityCRUD";
 import { getUserId } from "../../utils/auth";
+import GroupLinksCard from "../Groups/GroupLinksCard";
 
 /**
  * Página de CRUD de Organização para o perfil ORGANIZER
@@ -29,6 +30,10 @@ const OrganizerOrganizationPage: React.FC = () => {
   }
 
   return (
+    <>
+    <div style={{ padding: "0 20px" }}>
+      <GroupLinksCard />
+    </div>
     <EntityCRUD
       entityName="organization"
       hideArrayFields={false}
@@ -44,6 +49,7 @@ const OrganizerOrganizationPage: React.FC = () => {
       disableCreate={true}
       disableDelete={true}
     />
+    </>
   );
 };
 

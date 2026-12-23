@@ -4,6 +4,8 @@ import { useNavigate } from "react-router-dom";
 import { api } from "../../services/api";
 import { useState } from "react";
 import { FormField, FormInput, FormButton, FormPasswordInput } from "../Common/FormComponents";
+import { identifierError, identifierForServer, maskIdentifier } from "../../utils/signupDocument";
+import { getPendingGroupCode, groupLinkPath } from "../../config/groupLink";
 
 interface LoginFormData {
   username: string;
@@ -41,7 +43,8 @@ export default function LoginForm() {
           mustChangePassword?: boolean;
         };
       }>("/auth/login", {
-        username: data.username,
+        // E-mail como digitado; CPF/CNPJ só com os números.
+        username: identifierForServer(data.username),
         password: data.password,
       });
       if (response.data && response.data.token) {
@@ -83,6 +86,14 @@ export default function LoginForm() {
         if (response.data.user?.mustChangePassword) {
           setTimeout(() => {
             window.location.href = "/criar-senha";
+          }, 500);
+          return;
+        }
+        // Veio de um link de grupo (/g/CODIGO)? Volta para ele já logado, para entrar no grupo.
+        const pendingGroup = getPendingGroupCode();
+        if (pendingGroup) {
+          setTimeout(() => {
+            window.location.href = groupLinkPath(pendingGroup);
           }, 500);
           return;
         }
@@ -199,28 +210,16 @@ export default function LoginForm() {
       }}
       onSubmit={handleSubmit(onSubmit)}
     >
-      <FormField label="Email ou CPF" required error={errors.username?.message}>
+      <FormField label="E-mail, CPF ou CNPJ" required error={errors.username?.message}>
         <FormInput
           type="text"
-          placeholder="Digite seu email ou CPF"
+          autoComplete="username"
+          data-testid="login-identifier"
+          placeholder="Digite seu e-mail, CPF ou CNPJ"
           {...register("username", {
-            required: "Email ou CPF é obrigatório",
-            validate: (value) => {
-              // Remove espaços em branco
-              const cleanValue = value.trim();
-              
-              // Verifica se é email
-              const isEmail = /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(cleanValue);
-              
-              // Verifica se é CPF (11 dígitos, com ou sem formatação)
-              const cpfDigits = cleanValue.replace(/\D/g, '');
-              const isCPF = cpfDigits.length === 11 && /^\d{11}$/.test(cpfDigits);
-              
-              if (!isEmail && !isCPF) {
-                return "Email ou CPF inválido";
-              }
-              
-              return true;
+            validate: (value) => identifierError(value) ?? true,
+            onChange: (e) => {
+              e.target.value = maskIdentifier(e.target.value);
             },
           })}
         />
@@ -230,11 +229,8 @@ export default function LoginForm() {
         <FormPasswordInput
           placeholder="Digite sua senha"
           {...register("password", {
+            // Quem valida a senha é o servidor: aqui só não pode ficar vazia.
             required: "Senha é obrigatória",
-            minLength: {
-              value: 6,
-              message: "Senha deve ter no mínimo 6 caracteres",
-            },
           })}
         />
       </FormField>
@@ -283,6 +279,7 @@ export default function LoginForm() {
             <div style={{ marginTop: 12 }}>
               <button
                 type="button"
+                data-testid="login-resend-confirmation"
                 onClick={() => navigate("/reenviar-confirmacao")}
                 style={{
                   background: "linear-gradient(135deg, #b45309 0%, #92400e 100%)",
@@ -296,8 +293,18 @@ export default function LoginForm() {
                   boxShadow: "0 2px 8px rgba(245, 158, 11, 0.3)",
                 }}
               >
-                Reenviar Email de Confirmação
+                Reenviar o link
               </button>
+              <div style={{ marginTop: 10 }}>
+                <button
+                  type="button"
+                  data-testid="login-fix-email"
+                  onClick={() => navigate("/reenviar-confirmacao?modo=corrigir")}
+                  style={{ background: "none", border: "none", color: "#92400e", textDecoration: "underline", cursor: "pointer", fontSize: "0.88rem", padding: 0 }}
+                >
+                  Errei o e-mail no cadastro
+                </button>
+              </div>
             </div>
           )}
         </div>

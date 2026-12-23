@@ -1,5 +1,6 @@
 import React from "react";
 import EntityCRUD from "../Generic/EntityCRUD";
+import { useGroupAdminTools } from "../Groups/useGroupAdminTools";
 
 /**
  * Página de CRUD completo para Motoboys
@@ -18,16 +19,24 @@ import EntityCRUD from "../Generic/EntityCRUD";
  * permanece no repo se admin precisar acessar via outra via.
  */
 const CourierCRUDPage: React.FC = () => {
+  // ADMIN: filtro "Sem grupo" e vínculo direto do motorista a um grupo.
+  const group = useGroupAdminTools("COURIER");
   return (
+    <>
+    {group.toolbar}
     <EntityCRUD
+      key={group.tableKey}
+      customActions={group.customActions}
       entityName="user"
       hideArrayFields={false}
       hideFields={["clientContracts", "clientContract", "storeProfile"]}
       hiddenFields={["clientContracts", "clientContract", "storeProfile"]}
       pageTitle="Motoristas / Entregadores"
       pageDescription="Gerencie os motoboys da plataforma"
-      initialFilters={{ role: "COURIER" }}
+      initialFilters={group.initialFilters}
     />
+    {group.modal}
+    </>
   );
 };
 

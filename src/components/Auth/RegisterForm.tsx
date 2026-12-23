@@ -9,10 +9,31 @@ import {
   FormButton,
   FormPasswordInput,
 } from "../Common/FormComponents";
-import { validateCPF } from "../../utils/masks";
 import AppDownloadCard from "../AppHandoff/AppDownloadCard";
 import "../LandingPage/AppsLanding.css";
-import { APPS, ROLE_LABEL, rememberSignupApp, type AppId, type PublicRole } from "../../config/apps";
+import { APPS, ROLE_LABEL, appForRole, rememberSignupApp, type AppId, type PublicRole } from "../../config/apps";
+import { passwordFieldRules, PASSWORD_RULES_HINT } from "../../config/passwordPolicy";
+import {
+  documentKindOf,
+  documentLabelForRole,
+  documentMaxLengthForRole,
+  documentPlaceholderForRole,
+  invalidDocumentMessage,
+  isValidDocumentForRole,
+  maskDocumentForRole,
+} from "../../utils/signupDocument";
+import { getPendingGroupCode } from "../../config/groupLink";
+
+/** Nomes técnicos dos campos nunca aparecem para a pessoa: viram o rótulo da tela. */
+const FIELD_LABELS: Record<string, string> = {
+  name: "Nome",
+  username: "E-mail",
+  email: "E-mail",
+  password: "Senha",
+  documentNumber: "Documento",
+  cpf: "Documento",
+  role: "Perfil",
+};
 
 interface RegisterFormData {
   name: string;
@@ -33,7 +54,7 @@ interface RegisterFormProps {
 }
 
 export default function RegisterForm({ preselectedRole: rawPreselectedRole, onChangeRole, app }: RegisterFormProps) {
-  // Gerente (ORGANIZER) não se cadastra sozinho — só por convite do admin.
+  // Gerente (ORGANIZER) não se cadastra sozinho: entra por convite.
   const preselectedRole = sanitizePublicRole(rawPreselectedRole);
   const {
     register,
@@ -50,6 +71,7 @@ export default function RegisterForm({ preselectedRole: rawPreselectedRole, onCh
   const [success, setSuccess] = useState("");
   const [isEmailAlreadyRegistered, setIsEmailAlreadyRegistered] = useState(false);
   const [registeredEmail, setRegisteredEmail] = useState("");
+  const [pendingGroup, setPendingGroup] = useState("");
   const navigate = useNavigate();
 
   // Atualiza o role quando preselectedRole muda
@@ -62,15 +84,9 @@ export default function RegisterForm({ preselectedRole: rawPreselectedRole, onCh
   const password = watch("password");
   const role = watch("role");
 
-  // Apenas CPF é aceito — Pessoa Jurídica não é suportada
-  // (Pagar.me exige KYC corporativo completo que não capturamos).
-  const formatCPF = (value: string) => {
-    const numbers = value.replace(/\D/g, "").slice(0, 11);
-    return numbers
-      .replace(/(\d{3})(\d)/, "$1.$2")
-      .replace(/(\d{3})(\d)/, "$1.$2")
-      .replace(/(\d{3})(\d{1,2})$/, "$1-$2");
-  };
+  // A loja aceita CPF ou CNPJ; os demais perfis, só CPF (utils/signupDocument).
+  const isStore = role === "CLIENT";
+  const targetApp: AppId = appForRole(role, app);
 
   const onSubmit = async (data: RegisterFormData) => {
     setError("");
@@ -80,16 +96,20 @@ export default function RegisterForm({ preselectedRole: rawPreselectedRole, onCh
       // Remover formatação do CPF antes de enviar
       const cpfNumbers = data.cpf.replace(/\D/g, "");
 
-      await api.post("/auth/register", {
+      // Veio do link do grupo (/g/CODIGO)? O cadastro já termina no grupo.
+      const groupCode = getPendingGroupCode();
+      const { data: created } = await api.post<{ pendingGroup?: string }>("/auth/register", {
         name: data.name,
         username: data.username,
         cpf: cpfNumbers,
         password: data.password,
         role: data.role || "COURIER",
+        ...(groupCode ? { groupCode } : {}),
       });
+      setPendingGroup(created?.pendingGroup || "");
       // O app do cadastro fica guardado: a confirmação do e-mail e a tela "Continue no
-      // app" mostram primeiro o app certo. Motorista/entregador é sempre Zapi10.
-      rememberSignupApp(data.role === "COURIER" ? "zapi10" : app ?? "zapi10");
+      // app" mostram primeiro o app certo. Motorista é sempre Zapi10; loja, sempre Food.
+      rememberSignupApp(appForRole(data.role, app));
       setRegisteredEmail(data.username);
       setSuccess("ok");
     } catch (err) {
@@ -115,7 +135,7 @@ export default function RegisterForm({ preselectedRole: rawPreselectedRole, onCh
           // Prioridade 1: fieldErrors - erros específicos de cada campo
           if (fieldErrors && Object.keys(fieldErrors).length > 0) {
             errorMessage = Object.entries(fieldErrors)
-              .map(([field, msg]) => `${field}: ${msg}`)
+              .map(([field, msg]) => (FIELD_LABELS[field] ? `${FIELD_LABELS[field]}: ${msg}` : msg))
               .join("; ");
           }
           // Prioridade 2: message - mensagem geral
@@ -138,6 +158,11 @@ export default function RegisterForm({ preselectedRole: rawPreselectedRole, onCh
         errorMessage = "Erro ao registrar usuário.";
       }
 
+      // "CPF já cadastrado" numa loja que digitou CNPJ: fala do documento certo.
+      if (documentKindOf(data.cpf) === "CNPJ") {
+        errorMessage = errorMessage.replace(/\bCPF já cadastrado\b/i, "CNPJ já cadastrado").replace(/^Este CPF\b/, "Este CNPJ");
+      }
+
       // Detectar se é erro de email já cadastrado
       const errorLower = errorMessage.toLowerCase();
       if (errorLower.includes("já está cadastrado") || errorLower.includes("already registered") || errorLower.includes("already exists") || errorLower.includes("já existe")) {
@@ -149,9 +174,8 @@ export default function RegisterForm({ preselectedRole: rawPreselectedRole, onCh
     }
   };
 
-  // Cadastro concluído: passo a passo claro até o app (a web não é usada por cliente/motorista).
+  // Cadastro concluído: passo a passo claro até o app. A loja também pode seguir pelo site.
   if (success) {
-    const targetApp: AppId = role === "COURIER" ? "zapi10" : app ?? "zapi10";
     return (
       <div data-testid="signup-next-steps" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
         <div
@@ -165,6 +189,11 @@ export default function RegisterForm({ preselectedRole: rawPreselectedRole, onCh
           }}
         >
           <strong>Conta criada!</strong> Enviamos um link de confirmação para <strong>{registeredEmail}</strong>.
+          {pendingGroup && (
+            <span data-testid="signup-pending-group">
+              {" "}Ao confirmar o e-mail, {isStore ? "sua loja" : "você"} entra no <strong>{pendingGroup}</strong>.
+            </span>
+          )}
         </div>
         <ol style={{ margin: 0, paddingLeft: 20, color: "#374151", lineHeight: 1.7, fontSize: "0.95rem", textAlign: "left" }}>
           <li>Abra o e-mail e toque no link para confirmar sua conta (veja também o spam).</li>
@@ -172,6 +201,30 @@ export default function RegisterForm({ preselectedRole: rawPreselectedRole, onCh
           <li>Entre no app com o mesmo e-mail e senha.</li>
         </ol>
         <AppDownloadCard app={targetApp} role={(role as PublicRole) || "CUSTOMER"} light highlight />
+        {isStore && (
+          <p data-testid="signup-store-web" style={{ margin: 0, textAlign: "center", fontSize: "0.92rem", color: "#4b5563" }}>
+            Prefere o computador? Depois de confirmar o e-mail,{" "}
+            <button
+              type="button"
+              onClick={() => navigate("/login")}
+              style={{ background: "none", border: "none", color: "#2563eb", textDecoration: "underline", cursor: "pointer", padding: 0, font: "inherit" }}
+            >
+              entre aqui pelo site
+            </button>
+            .
+          </p>
+        )}
+        <p style={{ margin: 0, textAlign: "center", fontSize: "0.88rem", color: "#6b7280" }}>
+          Errou o e-mail?{" "}
+          <button
+            type="button"
+            data-testid="signup-fix-email"
+            onClick={() => navigate(`/reenviar-confirmacao?modo=corrigir&email=${encodeURIComponent(registeredEmail)}`)}
+            style={{ background: "none", border: "none", color: "#2563eb", textDecoration: "underline", cursor: "pointer", padding: 0, font: "inherit" }}
+          >
+            Corrigir e reenviar o link
+          </button>
+        </p>
       </div>
     );
   }
@@ -188,7 +241,7 @@ export default function RegisterForm({ preselectedRole: rawPreselectedRole, onCh
     >
       {/* Primeira linha - 2 colunas */}
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
-        <FormField label="Nome" required error={errors.name?.message}>
+        <FormField label={isStore ? "Nome do responsável" : "Nome"} required error={errors.name?.message}>
           <FormInput
             type="text"
             placeholder="Nome e sobrenome"
@@ -211,20 +264,18 @@ export default function RegisterForm({ preselectedRole: rawPreselectedRole, onCh
           />
         </FormField>
 
-        <FormField label="CPF" required error={errors.cpf?.message}>
+        <FormField label={documentLabelForRole(role)} required error={errors.cpf?.message}>
           <FormInput
             type="text"
-            placeholder="000.000.000-00"
-            maxLength={14}
+            inputMode="numeric"
+            data-testid="register-document"
+            placeholder={documentPlaceholderForRole(role)}
+            maxLength={documentMaxLengthForRole(role)}
             {...register("cpf", {
-              required: "CPF é obrigatório",
-              pattern: {
-                value: /^\d{3}\.\d{3}\.\d{3}-\d{2}$/,
-                message: "CPF inválido",
-              },
-              validate: (value) => validateCPF(value) || "CPF inválido",
+              required: `${documentLabelForRole(role)} é obrigatório`,
+              validate: (value) => isValidDocumentForRole(value, role) || invalidDocumentMessage(value, role),
               onChange: (e) => {
-                e.target.value = formatCPF(e.target.value);
+                e.target.value = maskDocumentForRole(e.target.value, role);
               },
             })}
           />
@@ -251,20 +302,8 @@ export default function RegisterForm({ preselectedRole: rawPreselectedRole, onCh
         <FormField label="Senha" required error={errors.password?.message}>
           <FormPasswordInput
             placeholder="••••••"
-            {...register("password", {
-              required: "Senha é obrigatória",
-              minLength: {
-                value: 6,
-                message: "Senha deve ter no mínimo 6 caracteres",
-              },
-              // Mesmas regras do app (mvt-mobile/src/utils/passwordValidation.ts).
-              validate: {
-                hasNumber: (value) =>
-                  /\d/.test(value) || "Senha deve conter pelo menos um número",
-                hasSpecialChar: (value) =>
-                  /[!@#$%^&*(),.?":{}|<>]/.test(value) || "Senha deve conter um caractere especial (!@#$%&*...)",
-              }
-            })}
+            title={PASSWORD_RULES_HINT}
+            {...register("password", passwordFieldRules)}
           />
         </FormField>
 
@@ -304,7 +343,7 @@ export default function RegisterForm({ preselectedRole: rawPreselectedRole, onCh
         <span>
           Cadastro como <strong>{ROLE_LABEL[(role as PublicRole) || "CUSTOMER"] ?? "Cliente"}</strong>
           {" · app "}
-          <strong>{APPS[role === "COURIER" ? "zapi10" : app ?? "zapi10"].name}</strong>
+          <strong>{APPS[targetApp].name}</strong>
         </span>
         {onChangeRole && (
           <button

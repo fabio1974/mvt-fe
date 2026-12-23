@@ -19,25 +19,25 @@ function fakeJwt(payload: Record<string, unknown>): string {
   return `${b64({ alg: "HS256" })}.${b64(payload)}.sig`;
 }
 
-describe("Cadastro público: só Cliente e Motorista / Entregador", () => {
-  it("opções do cadastro não oferecem loja, garçom nem gerente", () => {
-    expect(USER_TYPE_OPTIONS.map((o) => o.value)).toEqual(["CUSTOMER", "COURIER"]);
+describe("Cadastro público: quem pede, motorista ou motoboy e loja", () => {
+  it("opções do cadastro oferecem a loja e não oferecem gerente", () => {
+    expect(USER_TYPE_OPTIONS.map((o) => o.value)).toEqual(["CUSTOMER", "COURIER", "CLIENT"]);
   });
 
-  it("COURIER aparece como 'Motorista / Entregador' com a descrição nova", () => {
-    const courier = USER_TYPE_OPTIONS.find((o) => o.value === "COURIER");
-    expect(courier?.label).toBe("Motorista / Entregador");
-    expect(courier?.description).toBe("Faço entregas ou levo passageiros, de moto ou de carro");
+  it("rótulos em palavras fáceis", () => {
+    expect(USER_TYPE_OPTIONS.find((o) => o.value === "COURIER")?.label).toBe("Motorista ou motoboy");
+    expect(USER_TYPE_OPTIONS.find((o) => o.value === "CLIENT")?.label).toBe("Loja");
+    expect(USER_TYPE_OPTIONS.map((o) => o.label).join(" ")).not.toMatch(/Pessoa Física|CLIENT|COURIER/);
   });
 
-  it("?role=CLIENT / WAITER (links antigos) são ignorados", () => {
-    expect(sanitizePublicRole("CLIENT")).toBeUndefined();
+  it("?role=CLIENT vale; papéis que não são de cadastro público são ignorados", () => {
+    expect(sanitizePublicRole("CLIENT")).toBe("CLIENT");
     expect(sanitizePublicRole("waiter")).toBeUndefined();
     expect(sanitizePublicRole("customer")).toBe("CUSTOMER");
   });
 
   it("aviso de convite", () => {
-    expect(INVITE_ONLY_NOTICE).toBe("Gerente, loja ou garçom? Essas contas entram por convite.");
+    expect(INVITE_ONLY_NOTICE).toBe("Gerente entra por convite.");
   });
 });
 

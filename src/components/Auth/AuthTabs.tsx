@@ -6,25 +6,24 @@ import RegisterForm from "./RegisterForm";
 import GoogleSignInButton from "./GoogleSignInButton";
 import { buildSupportWhatsappUrl } from "../../config/support";
 
-// Tipos de usuário para o wizard — fonte única (só Cliente e Motorista: loja, garçom e gerente só por convite).
+// Perfis do cadastro: fonte única em config/apps (SIGNUP_CHOICES). Gerente entra por convite.
 import { INVITE_ONLY_NOTICE, sanitizePublicRole } from "../../config/userTypes";
-import { APPS, ROLE_IN_APP, parseAppId, type AppId, type PublicRole } from "../../config/apps";
-
-// Opções do "Qual é o seu perfil?": as mesmas três da landing (app + perfil).
-const SIGNUP_CHOICES: { app: AppId; role: PublicRole; icon: string }[] = [
-  { app: "zapi10", role: "CUSTOMER", icon: "🚗" },
-  { app: "zapi10", role: "COURIER", icon: "🏍️" },
-  { app: "food", role: "CUSTOMER", icon: "🍔" },
-];
+import { APPS, SIGNUP_HEADING, appForRole, parseAppId, type AppId, type SignupChoice } from "../../config/apps";
+import SignupChoiceCards from "./SignupChoiceCards";
 
 export default function AuthTabs() {
   const [searchParams] = useSearchParams();
   // ?role=ORGANIZER (link antigo) é ignorado: gerente só entra por convite do admin.
-  // ?app=zapi10|food: cadastro vindo da landing para um app específico. No Food o
-  // cadastro público é só de cliente (motorista/entregador usa o Zapi10).
+  // ?app=zapi10|food: cadastro vindo da landing para um app específico. Cada app só aceita os
+  // perfis dele (APPS[app].roles): perfil de outro app no link cai no "quem pede" daquele app.
   const signupApp = parseAppId(searchParams.get("app"));
+  const requestedRole = sanitizePublicRole(searchParams.get("role"));
   const preselectedRole =
-    signupApp === "food" ? "CUSTOMER" : sanitizePublicRole(searchParams.get("role"));
+    signupApp && requestedRole && !(APPS[signupApp].roles as string[]).includes(requestedRole)
+      ? "CUSTOMER"
+      : signupApp === "food" && !requestedRole
+        ? "CUSTOMER"
+        : requestedRole;
   const lockRole = searchParams.get("lockRole") === "true";
   // Sem role no link de cadastro → tela de escolha (Google vs formulário). Com role
   // (links de parceiro) → vai direto pro formulário manual com o papel travado.
@@ -39,8 +38,6 @@ export default function AuthTabs() {
   // App escolhido no "Qual é o seu perfil?" (quando não veio no link).
   const [chosenApp, setChosenApp] = useState<AppId | undefined>(signupApp);
   const activeApp = signupApp ?? chosenApp;
-  const choiceKey = (app?: AppId, role?: string) => `${app ?? ""}-${role ?? ""}`;
-  const [selectedChoice, setSelectedChoice] = useState<string>("");
   const [isMobile, setIsMobile] = useState(false);
 
   // Detecta se é mobile
@@ -77,16 +74,13 @@ export default function AuthTabs() {
     setShowWizard(true);
   };
 
-  // Handler para confirmar seleção no wizard
-  const handleConfirmRole = () => {
-    const choice = SIGNUP_CHOICES.find((c) => choiceKey(c.app, c.role) === selectedChoice);
-    if (choice) {
-      setSelectedRole(choice.role);
-      setChosenApp(choice.app);
-      setIsRoleLocked(true);
-      setShowWizard(false);
-      setActiveView("register");
-    }
+  // Tocar no cartão do perfil já avança para o formulário.
+  const handleChoice = (choice: SignupChoice) => {
+    setSelectedRole(choice.role);
+    setChosenApp(choice.app);
+    setIsRoleLocked(true);
+    setShowWizard(false);
+    setActiveView("register");
   };
 
   // Handler para fechar o wizard
@@ -165,68 +159,6 @@ export default function AuthTabs() {
       color: "#374151",
       marginBottom: "1.5rem",
       textAlign: "center",
-    },
-    optionsList: {
-      display: "flex",
-      flexDirection: "column",
-      gap: "0.75rem",
-    },
-    optionButton: {
-      display: "flex",
-      alignItems: "center",
-      gap: "1rem",
-      padding: "1rem",
-      backgroundColor: "#f9fafb",
-      border: "2px solid #e5e7eb",
-      borderRadius: "0.75rem",
-      cursor: "pointer",
-      transition: "all 0.2s",
-      textAlign: "left",
-    },
-    optionButtonSelected: {
-      backgroundColor: "#eff6ff",
-      borderColor: "#3b82f6",
-    },
-    optionIcon: {
-      fontSize: "1.75rem",
-      width: "48px",
-      height: "48px",
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center",
-      backgroundColor: "#ffffff",
-      borderRadius: "0.5rem",
-      boxShadow: "0 1px 3px rgba(0, 0, 0, 0.1)",
-    },
-    optionContent: {
-      flex: 1,
-    },
-    optionLabel: {
-      fontSize: "1rem",
-      fontWeight: 600,
-      color: "#111827",
-      marginBottom: "0.25rem",
-    },
-    optionDescription: {
-      fontSize: "0.875rem",
-      color: "#6b7280",
-    },
-    continueButton: {
-      marginTop: "1.5rem",
-      width: "100%",
-      padding: "0.875rem",
-      backgroundColor: "#3b82f6",
-      color: "#ffffff",
-      border: "none",
-      borderRadius: "0.5rem",
-      fontSize: "1rem",
-      fontWeight: 600,
-      cursor: "pointer",
-      transition: "background-color 0.2s",
-    },
-    continueButtonDisabled: {
-      backgroundColor: "#9ca3af",
-      cursor: "not-allowed",
     },
   };
 
@@ -351,14 +283,14 @@ export default function AuthTabs() {
         <>
           <div className="auth-tabs">
             <div className="auth-tab active" style={{ cursor: "default", flex: 1 }}>
-              {activeApp ? `CRIAR CONTA · ${APPS[activeApp].name.toUpperCase()}` : "CRIAR CONTA"}
+              {`CRIAR CONTA · ${APPS[appForRole(selectedRole || preselectedRole, activeApp)].name.toUpperCase()}`}
             </div>
           </div>
           <RegisterForm
             onSuccess={() => setActiveView("login")}
             preselectedRole={selectedRole || preselectedRole}
             lockRole={isRoleLocked}
-            app={activeApp}
+            app={appForRole(selectedRole || preselectedRole, activeApp)}
             onChangeRole={signupApp ? undefined : () => {
               setSelectedRole("");
               setIsRoleLocked(false);
@@ -384,10 +316,11 @@ export default function AuthTabs() {
         <div style={{...modalStyles.overlay, width: "100%", maxWidth: "none"}} onClick={handleCloseWizard}>
           <div style={modalStyles.modal} onClick={(e) => e.stopPropagation()}>
             <div style={modalStyles.header}>
-              <h2 style={modalStyles.title}>Qual é o seu perfil?</h2>
+              <h2 style={modalStyles.title}>Criar conta</h2>
               <button
                 style={modalStyles.closeButton}
                 onClick={handleCloseWizard}
+                aria-label="Fechar"
                 onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#f3f4f6")}
                 onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "transparent")}
               >
@@ -396,51 +329,8 @@ export default function AuthTabs() {
             </div>
 
             <div style={modalStyles.body}>
-              <p style={modalStyles.question}>Selecione a opção que melhor descreve você:</p>
-              <div style={modalStyles.optionsList}>
-                {SIGNUP_CHOICES.map((c) => {
-                  const key = choiceKey(c.app, c.role);
-                  const copy = ROLE_IN_APP[c.app][c.role]!;
-                  return (
-                    <button
-                      key={key}
-                      data-testid={`choice-${key}`}
-                      style={{
-                        ...modalStyles.optionButton,
-                        ...(selectedChoice === key ? modalStyles.optionButtonSelected : {}),
-                      }}
-                      onClick={() => setSelectedChoice(key)}
-                    >
-                      <div style={modalStyles.optionIcon}>{c.icon}</div>
-                      <div style={modalStyles.optionContent}>
-                        <div style={modalStyles.optionLabel}>{copy.title}</div>
-                        <div style={modalStyles.optionDescription}>
-                          App {APPS[c.app].name} · {copy.text}
-                        </div>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-              <p style={{ ...modalStyles.question, fontSize: 13, marginTop: 12 }} data-testid="invite-only-notice">
-                {INVITE_ONLY_NOTICE}
-              </p>
-              <button
-                style={{
-                  ...modalStyles.continueButton,
-                  ...(selectedChoice ? {} : modalStyles.continueButtonDisabled),
-                }}
-                onClick={handleConfirmRole}
-                disabled={!selectedChoice}
-                onMouseEnter={(e) => {
-                  if (selectedChoice) e.currentTarget.style.backgroundColor = "#2563eb";
-                }}
-                onMouseLeave={(e) => {
-                  if (selectedChoice) e.currentTarget.style.backgroundColor = "#3b82f6";
-                }}
-              >
-                Continuar
-              </button>
+              <p style={modalStyles.question}>{SIGNUP_HEADING}</p>
+              <SignupChoiceCards onSelect={handleChoice} app={signupApp} note={INVITE_ONLY_NOTICE} />
             </div>
           </div>
         </div>

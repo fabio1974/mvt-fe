@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { api } from "../../services/api";
 import { FormField, FormInput, FormButton } from "../Common/FormComponents";
 import { FiCheckCircle } from "react-icons/fi";
+import { identifierError, identifierForServer, looksLikeDocument, maskIdentifier } from "../../utils/signupDocument";
 import "./LoginRegisterPage.css";
 
 interface ForgotPasswordFormData {
@@ -20,19 +21,31 @@ export default function ForgotPasswordPage() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
   const [submittedEmail, setSubmittedEmail] = useState("");
+  // Pelo CPF/CNPJ o servidor diz para qual e-mail (mascarado) o link foi.
+  const [maskedEmail, setMaskedEmail] = useState("");
+  const [byDocument, setByDocument] = useState(false);
 
   const onSubmit = async (data: ForgotPasswordFormData) => {
     setError("");
+    setMaskedEmail("");
+    setByDocument(looksLikeDocument(data.email));
 
     try {
-      await api.post("/auth/forgot-password", {
-        email: data.email,
+      // O campo continua se chamando "email" no servidor, mas aceita e-mail, CPF ou CNPJ.
+      const { data: res } = await api.post<{ maskedEmail?: string }>("/auth/forgot-password", {
+        email: identifierForServer(data.email),
       });
+      setMaskedEmail(res?.maskedEmail || "");
       setSubmittedEmail(data.email);
       setSuccess(true);
-    } catch {
-      // Mesmo que o email não exista, mostramos sucesso por segurança
-      // para não revelar quais emails estão cadastrados
+    } catch (err) {
+      const status = (err as { response?: { status?: number } })?.response?.status;
+      if (status === 429) {
+        setError("Muitas tentativas. Aguarde alguns minutos antes de tentar de novo.");
+        return;
+      }
+      // Mesmo que a conta não exista, mostramos sucesso por segurança
+      // para não revelar quais e-mails estão cadastrados
       setSubmittedEmail(data.email);
       setSuccess(true);
     }
@@ -82,10 +95,20 @@ export default function ForgotPasswordPage() {
               }}
             >
               <FiCheckCircle size={48} color="#10b981" />
-              <h3 style={{ color: "#10b981", margin: 0 }}>Email enviado!</h3>
-              <p style={{ color: "#666", textAlign: "center", margin: 0, lineHeight: 1.5 }}>
-                Se o email <strong>{submittedEmail}</strong> estiver cadastrado,
-                você receberá um link para redefinir sua senha.
+              <h3 style={{ color: "#10b981", margin: 0 }}>Link enviado!</h3>
+              <p data-testid="forgot-result" style={{ color: "#666", textAlign: "center", margin: 0, lineHeight: 1.5 }}>
+                {maskedEmail ? (
+                  <>
+                    Enviamos o link para <strong>{maskedEmail}</strong>.
+                  </>
+                ) : byDocument ? (
+                  <>Se houver um cadastro com esse documento, enviamos o link para o e-mail dele.</>
+                ) : (
+                  <>
+                    Se o e-mail <strong>{submittedEmail}</strong> estiver cadastrado, você receberá um link para
+                    redefinir sua senha.
+                  </>
+                )}
               </p>
               <p style={{ color: "#94a3b8", textAlign: "center", margin: 0, fontSize: "0.85rem" }}>
                 Verifique também sua caixa de spam.
@@ -101,15 +124,16 @@ export default function ForgotPasswordPage() {
               }}
               onSubmit={handleSubmit(onSubmit)}
             >
-              <FormField label="E-mail" required error={errors.email?.message}>
+              <FormField label="E-mail, CPF ou CNPJ" required error={errors.email?.message}>
                 <FormInput
-                  type="email"
-                  placeholder="seu@email.com"
+                  type="text"
+                  autoComplete="username"
+                  data-testid="forgot-identifier"
+                  placeholder="Digite seu e-mail, CPF ou CNPJ"
                   {...register("email", {
-                    required: "E-mail é obrigatório",
-                    pattern: {
-                      value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-                      message: "E-mail inválido",
+                    validate: (value) => identifierError(value) ?? true,
+                    onChange: (e) => {
+                      e.target.value = maskIdentifier(e.target.value);
                     },
                   })}
                 />

@@ -1,0 +1,98 @@
+.signup-choices-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Todos os cartões com a MESMA altura, tenha o texto uma ou duas linhas. */
+.signup-choice {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  height: 96px;
+  padding: 0 16px;
+  background: #ffffff;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 14px;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+.signup-choice:hover,
+.signup-choice:focus-visible {
+  border-color: var(--choice-accent);
+  box-shadow: 0 6px 18px rgba(17, 24, 39, 0.08);
+  outline: none;
+}
+
+.signup-choice:active {
+  transform: scale(0.99);
+}
+
+.signup-choice-zapi10 {
+  --choice-accent: #5b21b6;
+  --choice-soft: #f5f3ff;
+}
+
+.signup-choice-food {
+  --choice-accent: #c2410c;
+  --choice-soft: #fff7ed;
+}
+
+.signup-choice-icon {
+  flex: 0 0 52px;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--choice-soft);
+  color: var(--choice-accent);
+}
+
+.signup-choice-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.signup-choice-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #111827;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.signup-choice-text {
+  font-size: 0.875rem;
+  color: #4b5563;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.signup-choice-app {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--choice-accent);
+}
+
+.signup-choice-arrow {
+  flex: 0 0 auto;
+  color: #9ca3af;
+}
+
+.signup-choices-note {
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: 0.8125rem;
+  color: #6b7280;
+}

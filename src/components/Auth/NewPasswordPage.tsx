@@ -4,6 +4,10 @@ import { useSearchParams, useNavigate } from "react-router-dom";
 import { api } from "../../services/api";
 import { FormField, FormPasswordInput, FormButton } from "../Common/FormComponents";
 import { FiCheckCircle } from "react-icons/fi";
+import { passwordFieldRules, PASSWORD_RULES_HINT } from "../../config/passwordPolicy";
+import AppDownloadCard from "../AppHandoff/AppDownloadCard";
+import { getSignupApp } from "../../config/apps";
+import "../LandingPage/AppsLanding.css";
 import "./LoginRegisterPage.css";
 
 interface NewPasswordFormData {
@@ -41,8 +45,8 @@ export default function NewPasswordPage() {
         token, 
         newPassword: data.password 
       });
+      // Sem redirecionar sozinho: quem usa só o app precisa ver o caminho de volta para ele.
       setSuccess(true);
-      setTimeout(() => navigate("/login"), 3000);
     } catch (err: unknown) {
       if (err && typeof err === "object" && "response" in err) {
         const axiosError = err as { response?: { data?: { message?: string } } };
@@ -99,8 +103,20 @@ export default function NewPasswordPage() {
               <FiCheckCircle size={48} color="#10b981" />
               <h3 style={{ color: "#10b981", margin: 0 }}>Senha alterada com sucesso!</h3>
               <p style={{ color: "#666", textAlign: "center", margin: 0 }}>
-                Você será redirecionado para o login em instantes...
+                Agora é só entrar com a senha nova, no app ou aqui pelo site.
               </p>
+              {/* Quem usa o Zapi10 pelo app volta para ele daqui (o card abre a loja certa). */}
+              <div data-testid="new-password-open-app" style={{ width: "100%" }}>
+                <AppDownloadCard app={getSignupApp() ?? "zapi10"} light highlight highlightLabel="Abrir o app" />
+              </div>
+              <button
+                type="button"
+                data-testid="new-password-login"
+                onClick={() => navigate("/login")}
+                style={{ background: "none", border: "none", color: "#1d4ed8", textDecoration: "underline", cursor: "pointer", fontSize: "0.95rem", padding: 0 }}
+              >
+                Entrar pelo site
+              </button>
             </div>
           ) : (
             <form
@@ -119,21 +135,8 @@ export default function NewPasswordPage() {
               >
                 <FormPasswordInput
                   placeholder="Digite sua nova senha"
-                  {...register("password", {
-                    required: "Senha é obrigatória",
-                    minLength: {
-                      value: 6,
-                      message: "Senha deve ter no mínimo 6 caracteres",
-                    },
-                    validate: {
-                      hasLetter: (value) =>
-                        /[a-zA-Z]/.test(value) || "Senha deve conter pelo menos uma letra",
-                      hasNumber: (value) =>
-                        /[0-9]/.test(value) || "Senha deve conter pelo menos um número",
-                      hasSpecial: (value) =>
-                        /[@#$%!&*]/.test(value) || "Senha deve conter pelo menos um caractere especial (@#$%!&*)",
-                    },
-                  })}
+                  title={PASSWORD_RULES_HINT}
+                  {...register("password", passwordFieldRules)}
                 />
               </FormField>
 

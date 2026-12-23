@@ -5,14 +5,15 @@
 
 /**
  * Resultado de cada e-mail do POST de convite. {@code vinculo}: VINCULADO (conta no grupo/loja),
- * CONVITE_PENDENTE (já tinha conta: foi gerado o convite de vínculo, aceito no app) ou nulo.
+ * ENTROU_NO_GRUPO (já tinha conta de loja/motorista: entrou no grupo na hora, sem aceite, e foi
+ * avisada), CONVITE_PENDENTE (já tinha conta: foi gerado o convite de vínculo, aceito no app) ou nulo.
  */
 export interface InviteResult {
   email: string;
   contaNova: boolean;
   enviado: boolean;
   erro: string | null;
-  vinculo?: "VINCULADO" | "CONVITE_PENDENTE" | null;
+  vinculo?: "VINCULADO" | "ENTROU_NO_GRUPO" | "CONVITE_PENDENTE" | null;
 }
 
 export type InviteKind = "organizer" | "store" | "courier" | "waiter";
@@ -128,6 +129,9 @@ const NOT_SENT = /enviar o e-mail/i;
 export function resultLabel(r: InviteResult): { text: string; color: string } {
   // Erro de conta (outro papel / falha ao criar): nada foi feito pra este e-mail.
   if (r.erro && !r.enviado && !NOT_SENT.test(r.erro)) return { text: r.erro, color: "#dc2626" };
+  if (r.vinculo === "ENTROU_NO_GRUPO") {
+    return { text: "Já tem conta: entrou no grupo na hora e foi avisado", color: "#16a34a" };
+  }
   if (r.vinculo === "CONVITE_PENDENTE") {
     return { text: "Já tem conta — convite de vínculo enviado (aceite no app)", color: "#2563eb" };
   }
