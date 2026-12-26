@@ -1,4 +1,5 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { api } from "../../services/api";
 import { isAdmin } from "../../utils/auth";
 import GroupAssignModal from "./GroupAssignModal";
 import "./GroupLinksCard.css";
@@ -11,8 +12,8 @@ const GROUP_FILTER_OPTIONS = [
 
 /**
  * Ferramentas de grupo do ADMIN nas listas de lojas e de motoristas: o filtro "Sem grupo" (os
- * avulsos) e a ação "Grupo" de cada linha, que abre o vínculo direto. Para os outros perfis não
- * muda nada.
+ * avulsos), o tipo de estabelecimento (só na lista de lojas) e a ação "Grupo" de cada linha, que
+ * abre o vínculo direto. Para os outros perfis não muda nada.
  */
 export function useGroupAdminTools(role: "CLIENT" | "COURIER") {
   const admin = isAdmin();
@@ -20,10 +21,30 @@ export function useGroupAdminTools(role: "CLIENT" | "COURIER") {
   const [target, setTarget] = useState<{ id: string; name: string } | null>(null);
   const [version, setVersion] = useState(0);
 
-  const initialFilters: Record<string, string> = { role, ...(withoutGroup ? { withoutGroup } : {}) };
+  const [storeType, setStoreType] = useState("");
+  const [storeTypes, setStoreTypes] = useState<{ value: string; label: string }[]>([]);
+  const showStoreType = admin && role === "CLIENT";
+
+  useEffect(() => {
+    if (!showStoreType) return;
+    let active = true;
+    api
+      .get<{ value: string; label: string }[]>("/app/store-types")
+      .then((r) => active && setStoreTypes(Array.isArray(r.data) ? r.data : []))
+      .catch(() => active && setStoreTypes([]));
+    return () => {
+      active = false;
+    };
+  }, [showStoreType]);
+
+  const initialFilters: Record<string, string> = {
+    role,
+    ...(withoutGroup ? { withoutGroup } : {}),
+    ...(storeType ? { storeType } : {}),
+  };
 
   const toolbar: ReactNode = admin ? (
-    <div style={{ padding: "0 20px" }}>
+    <div style={{ padding: "0 20px", display: "flex", flexWrap: "wrap", gap: 12 }}>
       <label className="glc-field" style={{ maxWidth: 220 }}>
         <span>Grupo</span>
         <select value={withoutGroup} onChange={(e) => setWithoutGroup(e.target.value)} data-testid="filter-without-group">
@@ -32,6 +53,18 @@ export function useGroupAdminTools(role: "CLIENT" | "COURIER") {
           ))}
         </select>
       </label>
+      {showStoreType && (
+        <label className="glc-field" style={{ maxWidth: 240 }}>
+          <span>Tipo de estabelecimento</span>
+          <select value={storeType} onChange={(e) => setStoreType(e.target.value)} data-testid="filter-store-type">
+            <option value="">Todos</option>
+            {storeTypes.map((o) => (
+              <option key={o.value} value={o.value}>{o.label}</option>
+            ))}
+            <option value="NONE">Não informado</option>
+          </select>
+        </label>
+      )}
     </div>
   ) : null;
 
@@ -60,7 +93,7 @@ export function useGroupAdminTools(role: "CLIENT" | "COURIER") {
 
   // A tabela guarda os filtros iniciais na montagem: a chave remonta quando o filtro muda ou quando
   // um vínculo muda com "Sem grupo" ligado (a linha precisa sair da lista).
-  const tableKey = `${role}-${withoutGroup}-${withoutGroup ? version : 0}`;
+  const tableKey = `${role}-${withoutGroup}-${storeType}-${withoutGroup ? version : 0}`;
 
   return { initialFilters, toolbar, customActions, modal, tableKey };
 }

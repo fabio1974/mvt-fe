@@ -11,7 +11,7 @@ for (const role of ROLES) {
   setup(`login UI — ${role}`, async ({ page }) => {
     const mon = monitor(page);
     await page.goto('/login');
-    await page.getByPlaceholder('Digite seu email ou CPF').fill(USERS[role]);
+    await page.getByPlaceholder('Digite seu e-mail, CPF ou CNPJ').fill(USERS[role]);
     await page.getByPlaceholder('Digite sua senha').fill(PASSWORD);
     await page.locator('button[type="submit"]').first().click();
     await expect.poll(() => page.evaluate(() => localStorage.getItem('authToken')), { timeout: 20_000 }).toBeTruthy();
